@@ -1,0 +1,35 @@
+[
+  {
+    "code": "BNS",
+    "full_name": "Bharatiya Nyaya Sanhita",
+    "year": 2023,
+    "description": "The Bharatiya Nyaya Sanhita, 2023 replaces the Indian Penal Code, 1860 as the principal substantive criminal law of India.",
+    "commencement_date": "2024-07-01",
+    "commencement_notification": "S.O. 2680(E), dated 23rd June 2024",
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/20062",
+    "access_date": "2024-09-01",
+    "document_version": "As passed — No. 45 of 2023"
+  },
+  {
+    "code": "BNSS",
+    "full_name": "Bharatiya Nagarik Suraksha Sanhita",
+    "year": 2023,
+    "description": "The Bharatiya Nagarik Suraksha Sanhita, 2023 replaces the Code of Criminal Procedure, 1973 and governs procedure in criminal matters.",
+    "commencement_date": "2024-07-01",
+    "commencement_notification": "S.O. 2681(E), dated 23rd June 2024",
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/20063",
+    "access_date": "2024-09-01",
+    "document_version": "As passed — No. 46 of 2023"
+  },
+  {
+    "code": "BSA",
+    "full_name": "Bharatiya Sakshya Adhiniyam",
+    "year": 2023,
+    "description": "The Bharatiya Sakshya Adhiniyam, 2023 replaces the Indian Evidence Act, 1872 and governs admissibility and proof of evidence in legal proceedings.",
+    "commencement_date": "2024-07-01",
+    "commencement_notification": "S.O. 2682(E), dated 23rd June 2024",
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/20064",
+    "access_date": "2024-09-01",
+    "document_version": "As passed — No. 47 of 2023"
+  }
+]

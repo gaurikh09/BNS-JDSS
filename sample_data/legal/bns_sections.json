@@ -1,0 +1,233 @@
+[
+  {
+    "act_code": "BNS",
+    "section_number": "2",
+    "heading": "Definitions",
+    "statutory_text": "In this Sanhita, unless the context otherwise requires,— (1) 'act' denotes as well a series of acts as a single act; (2) 'animal' denotes any living creature, other than a human being; (3) 'bail' has the same meaning as assigned to it in clause (b) of sub-section (1) of section 478 of the Bharatiya Nagarik Suraksha Sanhita, 2023; (4) 'charge' has the same meaning as assigned to it in clause (b) of sub-section (1) of section 2 of the Bharatiya Nagarik Suraksha Sanhita, 2023; (5) 'counterfeit' — A person is said to 'counterfeit' who causes one thing to resemble another thing, intending by means of that resemblance to practise deception, or knowing it to be likely that deception will thereby be practised.",
+    "punishment": null,
+    "bailable": null,
+    "cognizable": null,
+    "replaces_ipc_section": "2",
+    "ingredients": [],
+    "exceptions": [],
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/20062",
+    "verification_status": "EXTRACTED"
+  },
+  {
+    "act_code": "BNS",
+    "section_number": "3",
+    "heading": "General explanations",
+    "statutory_text": "Throughout this Sanhita, every definition of an offence, every penal provision, and every illustration of every such definition or penal provision, shall be understood subject to the exceptions contained in the Chapter entitled 'General Exceptions', though those exceptions are not repeated in such definition, penal provision, or illustration.",
+    "punishment": null,
+    "bailable": null,
+    "cognizable": null,
+    "replaces_ipc_section": "6",
+    "ingredients": [],
+    "exceptions": [],
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/20062",
+    "verification_status": "EXTRACTED"
+  },
+  {
+    "act_code": "BNS",
+    "section_number": "100",
+    "heading": "Murder",
+    "statutory_text": "Except in the cases hereinafter excepted, culpable homicide is murder, if the act by which the death is caused is done— (Firstly) with the intention of causing death; or (Secondly) with the intention of causing such bodily injury as the offender knows to be likely to cause the death of the person to whom the harm is caused; or (Thirdly) with the intention of causing bodily injury to any person and the bodily injury intended to be inflicted is sufficient in the ordinary course of nature to cause death; or (Fourthly) with the knowledge that the act is so imminently dangerous that it must, in all probability, cause death or such bodily injury as is likely to cause death, and commits such act without any excuse for incurring the risk of causing death or such injury as aforesaid.",
+    "punishment": "Death, or imprisonment for life, and shall also be liable to fine.",
+    "bailable": false,
+    "cognizable": true,
+    "replaces_ipc_section": "300",
+    "ingredients": [
+      "Culpable homicide is the genus; murder is the species",
+      "Intention of causing death; OR",
+      "Intention of causing bodily injury likely to cause death; OR",
+      "Intention of causing bodily injury sufficient in ordinary course of nature to cause death; OR",
+      "Knowledge that act is imminently dangerous and must in all probability cause death"
+    ],
+    "exceptions": [
+      "Exception 1: Grave and sudden provocation",
+      "Exception 2: Right of private defence exceeded in good faith",
+      "Exception 3: Public servant acting in good faith",
+      "Exception 4: Sudden fight without premeditation",
+      "Exception 5: Consent of victim above 18 years to risk of death"
+    ],
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/20062",
+    "verification_status": "EXTRACTED"
+  },
+  {
+    "act_code": "BNS",
+    "section_number": "101",
+    "heading": "Culpable homicide not amounting to murder",
+    "statutory_text": "Whoever commits culpable homicide not amounting to murder shall be punished with imprisonment for life, or imprisonment of either description for a term which may extend to ten years, and shall also be liable to fine, if the act by which the death is caused is done with the intention of causing death, or of causing such bodily injury as is likely to cause death; or with imprisonment of either description for a term which may extend to ten years, or with fine, or with both, if the act is done with the knowledge that it is likely to cause death, but without any intention to cause death, or to cause such bodily injury as is likely to cause death.",
+    "punishment": "Imprisonment for life, or imprisonment which may extend to ten years, and fine.",
+    "bailable": false,
+    "cognizable": true,
+    "replaces_ipc_section": "304",
+    "ingredients": [
+      "Culpable homicide as defined in section 99",
+      "Not amounting to murder (exceptions under section 100 apply)",
+      "Act done with intention of causing death OR causing bodily injury likely to cause death; OR",
+      "Act done with knowledge that it is likely to cause death but without intention"
+    ],
+    "exceptions": [],
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/20062",
+    "verification_status": "EXTRACTED"
+  },
+  {
+    "act_code": "BNS",
+    "section_number": "109",
+    "heading": "Hurt",
+    "statutory_text": "Whoever causes bodily pain, disease or infirmity to any person is said to cause hurt.",
+    "punishment": null,
+    "bailable": null,
+    "cognizable": null,
+    "replaces_ipc_section": "319",
+    "ingredients": [
+      "Causing bodily pain, disease or infirmity",
+      "To any person"
+    ],
+    "exceptions": [],
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/20062",
+    "verification_status": "EXTRACTED"
+  },
+  {
+    "act_code": "BNS",
+    "section_number": "114",
+    "heading": "Voluntarily causing hurt",
+    "statutory_text": "Whoever voluntarily causes hurt to any person shall be punished with imprisonment of either description for a term which may extend to one year, or with fine which may extend to ten thousand rupees, or with both.",
+    "punishment": "Imprisonment which may extend to one year, or fine which may extend to ten thousand rupees, or both.",
+    "bailable": true,
+    "cognizable": true,
+    "replaces_ipc_section": "323",
+    "ingredients": [
+      "Voluntarily causing hurt",
+      "To any person"
+    ],
+    "exceptions": [],
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/20062",
+    "verification_status": "EXTRACTED"
+  },
+  {
+    "act_code": "BNS",
+    "section_number": "115",
+    "heading": "Voluntarily causing grievous hurt",
+    "statutory_text": "(1) Whoever voluntarily causes grievous hurt to any person shall be punished with imprisonment of either description for a term which may extend to seven years, and shall also be liable to fine. (2) Whoever commits an offence under sub-section (1) using any instrument, weapon or any other means which causes permanent or partial damage or deformity or insanity or renders any person an object of permanent pity shall be punished with imprisonment of either description for a term which shall not be less than ten years but which may extend to imprisonment for life, and with fine.",
+    "punishment": "Sub-section (1): Imprisonment up to seven years and fine. Sub-section (2): Imprisonment not less than ten years and up to imprisonment for life, and fine.",
+    "bailable": false,
+    "cognizable": true,
+    "replaces_ipc_section": "325",
+    "ingredients": [
+      "Voluntarily causing grievous hurt",
+      "To any person",
+      "For sub-section (2): use of instrument or means causing permanent or partial damage, deformity, insanity, or rendering victim an object of permanent pity"
+    ],
+    "exceptions": [],
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/20062",
+    "verification_status": "EXTRACTED"
+  },
+  {
+    "act_code": "BNS",
+    "section_number": "116",
+    "heading": "Grievous hurt",
+    "statutory_text": "The following kinds of hurt only are designated as 'grievous':— (First) Emasculation. (Secondly) Permanent privation of the sight of either eye. (Thirdly) Permanent privation of the hearing of either ear. (Fourthly) Privation of any member or joint. (Fifthly) Destruction or permanent impairing of the powers of any member or joint. (Sixthly) Permanent disfiguration of the head or face. (Seventhly) Fracture or dislocation of a bone or tooth. (Eighthly) Any hurt which endangers life or which causes the sufferer to be during the space of twenty days in severe bodily pain, or unable to follow his ordinary pursuits.",
+    "punishment": null,
+    "bailable": null,
+    "cognizable": null,
+    "replaces_ipc_section": "320",
+    "ingredients": [
+      "Must fall within one of the eight enumerated categories of grievous hurt"
+    ],
+    "exceptions": [],
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/20062",
+    "verification_status": "EXTRACTED"
+  },
+  {
+    "act_code": "BNS",
+    "section_number": "303",
+    "heading": "Theft",
+    "statutory_text": "(1) Whoever, intending to take dishonestly any movable property out of the possession of any person without that person's consent, moves that property in order to such taking, is said to commit theft. Explanation 1.— A thing so long as it is attached to the earth, not being movable property, cannot be the subject of theft; but it becomes capable of being the subject of theft as soon as it is severed from the earth. Explanation 2.— A moving effected by the same act which effects the severance may be a theft. Explanation 3.— A person is said to cause a thing to move by removing an obstacle which prevented it from moving or by separating it from any other thing, as well as by actually moving it. Explanation 4.— A person, who by any means causes an animal to move, is said to move that animal, and to move everything which, in consequence of the motion so caused, is moved by that animal. Explanation 5.— The consent mentioned in this section may be express or implied, and may be given either by the person in possession, or by any person having for that purpose authority either express or implied. (2) Whoever commits theft shall be punished with rigorous imprisonment for a term which shall not be less than one year but which may extend to three years and shall also be liable to fine.",
+    "punishment": "Rigorous imprisonment not less than one year and up to three years, and fine.",
+    "bailable": false,
+    "cognizable": true,
+    "replaces_ipc_section": "378",
+    "ingredients": [
+      "Intention to take dishonestly",
+      "Movable property",
+      "Out of possession of any person",
+      "Without that person's consent",
+      "Moving of property in order to effect such taking"
+    ],
+    "exceptions": [],
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/20062",
+    "verification_status": "EXTRACTED"
+  },
+  {
+    "act_code": "BNS",
+    "section_number": "304",
+    "heading": "Punishment for theft in dwelling house, etc.",
+    "statutory_text": "Whoever commits theft in any building, tent or vessel, which building, tent or vessel is used as a human dwelling, or used for the custody of property, shall be punished with rigorous imprisonment for a term which shall not be less than one year but which may extend to seven years and shall also be liable to fine.",
+    "punishment": "Rigorous imprisonment not less than one year and up to seven years, and fine.",
+    "bailable": false,
+    "cognizable": true,
+    "replaces_ipc_section": "380",
+    "ingredients": [
+      "Commits theft as defined in section 303",
+      "In a building, tent or vessel",
+      "Which is used as a human dwelling or for custody of property"
+    ],
+    "exceptions": [],
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/20062",
+    "verification_status": "EXTRACTED"
+  },
+  {
+    "act_code": "BNS",
+    "section_number": "309",
+    "heading": "Robbery",
+    "statutory_text": "(1) In all robbery there is either theft or extortion. (2) Theft is 'robbery' if, in order to the committing of the theft, or in committing the theft, or in carrying away or attempting to carry away property obtained by the theft, the offender, for that end, voluntarily causes or attempts to cause to any person death or hurt or wrongful restraint, or fear of instant death or of instant hurt, or of instant wrongful restraint. (3) Extortion is 'robbery' if the offender, at the time of committing the extortion, is in the presence of the person put in fear, and commits the extortion by putting that person in fear of instant death, of instant hurt, or of instant wrongful restraint to that person or to some other person, and, by so putting in fear, induces the person so put in fear then and there to deliver up the thing extorted. Explanation.— The offender is said to be present if he is sufficiently near to put the other person in fear of instant death, of instant hurt, or of instant wrongful restraint.",
+    "punishment": null,
+    "bailable": null,
+    "cognizable": null,
+    "replaces_ipc_section": "390",
+    "ingredients": [
+      "Either theft or extortion must be present",
+      "For theft component: offender voluntarily causes or attempts to cause death, hurt, wrongful restraint, or fear thereof",
+      "Causation of hurt must be for the purpose of committing or completing the theft"
+    ],
+    "exceptions": [],
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/20062",
+    "verification_status": "EXTRACTED"
+  },
+  {
+    "act_code": "BNS",
+    "section_number": "310",
+    "heading": "Punishment for robbery",
+    "statutory_text": "(1) Whoever commits robbery shall be punished with rigorous imprisonment for a term which shall not be less than three years but which may extend to ten years and shall also be liable to fine. (2) If the robbery is committed on the highway between sunset and sunrise, the imprisonment may be extended to fourteen years.",
+    "punishment": "Rigorous imprisonment not less than three years and up to ten years, and fine. On highway between sunset and sunrise: up to fourteen years.",
+    "bailable": false,
+    "cognizable": true,
+    "replaces_ipc_section": "392",
+    "ingredients": [
+      "Commits robbery as defined in section 309"
+    ],
+    "exceptions": [],
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/20062",
+    "verification_status": "EXTRACTED"
+  },
+  {
+    "act_code": "BNS",
+    "section_number": "351",
+    "heading": "Criminal intimidation",
+    "statutory_text": "(1) Whoever threatens another with any injury to his person, reputation or property, or to the person or reputation of any one in whom that person is interested, with intent to cause alarm to that person, or to cause that person to do any act which he is not legally bound to do, or to omit to do any act which that person is legally entitled to do, as the means of avoiding the execution of such threat, commits criminal intimidation. (2) Whoever commits criminal intimidation shall be punished with imprisonment of either description for a term which may extend to two years, or with fine, or with both; (3) and if the threat be to cause death or grievous hurt, or to cause the destruction of any property by fire, or to cause an offence punishable with death or imprisonment for life, or with imprisonment for a term which may extend to seven years, or to impute unchastity to a woman, shall be punished with imprisonment of either description for a term which may extend to seven years, or with fine, or with both.",
+    "punishment": "Up to two years, or fine, or both. Aggravated threats (death, grievous hurt, etc.): up to seven years, or fine, or both.",
+    "bailable": true,
+    "cognizable": false,
+    "replaces_ipc_section": "503",
+    "ingredients": [
+      "Threat of injury to person, reputation or property",
+      "Of another person or a person in whom that person is interested",
+      "Intent to cause alarm OR to compel or restrain an act"
+    ],
+    "exceptions": [],
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/20062",
+    "verification_status": "EXTRACTED"
+  }
+]

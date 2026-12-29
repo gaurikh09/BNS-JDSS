@@ -1,0 +1,269 @@
+[
+  {
+    "chapter_number": "I",
+    "chapter_heading": "PRELIMINARY",
+    "start_page": 3,
+    "end_page": 3,
+    "source_pages": [
+      3
+    ]
+  },
+  {
+    "chapter_number": "II",
+    "chapter_heading": "RELEVANCY OF FACTS",
+    "start_page": 3,
+    "end_page": 5,
+    "source_pages": [
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "chapter_number": "III",
+    "chapter_heading": "FACTS WHICH NEED NOT BE PROVED",
+    "start_page": 5,
+    "end_page": 5,
+    "source_pages": [
+      5
+    ]
+  },
+  {
+    "chapter_number": "IV",
+    "chapter_heading": "OF ORAL EVIDENCE",
+    "start_page": 5,
+    "end_page": 5,
+    "source_pages": [
+      5
+    ]
+  },
+  {
+    "chapter_number": "V",
+    "chapter_heading": "OF DOCUMENTARY EVIDENCE",
+    "start_page": 5,
+    "end_page": 6,
+    "source_pages": [
+      5,
+      6
+    ]
+  },
+  {
+    "chapter_number": "VI",
+    "chapter_heading": "OF THE EXCLUSION OF ORAL EVIDENCE BY DOCUMENTARY EVIDENCE",
+    "start_page": 6,
+    "end_page": 7,
+    "source_pages": [
+      6,
+      7
+    ]
+  },
+  {
+    "chapter_number": "VII",
+    "chapter_heading": "OF THE BURDEN OF PROOF",
+    "start_page": 7,
+    "end_page": 7,
+    "source_pages": [
+      7
+    ]
+  },
+  {
+    "chapter_number": "VIII",
+    "chapter_heading": "ESTOPPEL",
+    "start_page": 7,
+    "end_page": 7,
+    "source_pages": [
+      7
+    ]
+  },
+  {
+    "chapter_number": "IX",
+    "chapter_heading": "OF WITNESSES",
+    "start_page": 7,
+    "end_page": 8,
+    "source_pages": [
+      7,
+      8
+    ]
+  },
+  {
+    "chapter_number": "X",
+    "chapter_heading": "OF EXAMINATION OF WITNESSES",
+    "start_page": 8,
+    "end_page": 9,
+    "source_pages": [
+      8,
+      9
+    ]
+  },
+  {
+    "chapter_number": "XI",
+    "chapter_heading": "OF IMPROPER ADMISSION AND REJECTION OF EVIDENCE",
+    "start_page": 9,
+    "end_page": 9,
+    "source_pages": [
+      9
+    ]
+  },
+  {
+    "chapter_number": "XII",
+    "chapter_heading": "REPEAL AND SAVINGS",
+    "start_page": 9,
+    "end_page": 10,
+    "source_pages": [
+      9,
+      10
+    ]
+  },
+  {
+    "chapter_number": "I",
+    "chapter_heading": "PRELIMINARY",
+    "start_page": 10,
+    "end_page": 12,
+    "source_pages": [
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "chapter_number": "II",
+    "chapter_heading": "RELEVANCY OF FACTS",
+    "start_page": 12,
+    "end_page": 26,
+    "source_pages": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+    ]
+  },
+  {
+    "chapter_number": "III",
+    "chapter_heading": "FACTS WHICH NEED NOT BE PROVED",
+    "start_page": 26,
+    "end_page": 27,
+    "source_pages": [
+      26,
+      27
+    ]
+  },
+  {
+    "chapter_number": "IV",
+    "chapter_heading": "OF ORAL EVIDENCE",
+    "start_page": 27,
+    "end_page": 28,
+    "source_pages": [
+      27,
+      28
+    ]
+  },
+  {
+    "chapter_number": "V",
+    "chapter_heading": "OF DOCUMENTARY EVIDENCE",
+    "start_page": 28,
+    "end_page": 35,
+    "source_pages": [
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35
+    ]
+  },
+  {
+    "chapter_number": "VI",
+    "chapter_heading": "OF THE EXCLUSION OF ORAL EVIDENCE BY DOCUMENTARY EVIDENCE",
+    "start_page": 35,
+    "end_page": 38,
+    "source_pages": [
+      35,
+      36,
+      37,
+      38
+    ]
+  },
+  {
+    "chapter_number": "VII",
+    "chapter_heading": "OF THE BURDEN OF PROOF",
+    "start_page": 38,
+    "end_page": 42,
+    "source_pages": [
+      38,
+      39,
+      40,
+      41,
+      42
+    ]
+  },
+  {
+    "chapter_number": "VIII",
+    "chapter_heading": "ESTOPPEL",
+    "start_page": 42,
+    "end_page": 43,
+    "source_pages": [
+      42,
+      43
+    ]
+  },
+  {
+    "chapter_number": "IX",
+    "chapter_heading": "OF WITNESSES",
+    "start_page": 43,
+    "end_page": 45,
+    "source_pages": [
+      43,
+      44,
+      45
+    ]
+  },
+  {
+    "chapter_number": "X",
+    "chapter_heading": "OF EXAMINATION OF WITNESSES",
+    "start_page": 45,
+    "end_page": 51,
+    "source_pages": [
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ]
+  },
+  {
+    "chapter_number": "XI",
+    "chapter_heading": "OF IMPROPER ADMISSION AND REJECTION OF EVIDENCE",
+    "start_page": 51,
+    "end_page": 51,
+    "source_pages": [
+      51
+    ]
+  },
+  {
+    "chapter_number": "XII",
+    "chapter_heading": "REPEAL AND SAVINGS",
+    "start_page": 51,
+    "end_page": 54,
+    "source_pages": [
+      51,
+      52,
+      53,
+      54
+    ]
+  }
+]

@@ -1,0 +1,130 @@
+[
+  {
+    "act_code": "BSA",
+    "section_number": "2",
+    "heading": "Definitions",
+    "statutory_text": "In this Adhiniyam, unless the context otherwise requires,— (1) 'Court' includes all Judges and Magistrates, and all persons, except arbitrators, legally authorised to take evidence; (2) 'fact' means and includes— (i) any thing, state of things, or relation of things, capable of being perceived by the senses; (ii) any mental condition of which any person is conscious; (3) 'relevant' — one fact is said to be relevant to another when the one is connected with the other in any of the ways referred to in the provisions of this Adhiniyam relating to the relevancy of facts; (4) 'facts in issue' means and includes any fact from which, either by itself or in connection with other facts, the existence, non-existence, nature, or extent of any right, liability, or disability, asserted or denied in any suit or proceeding, necessarily follows.",
+    "punishment": null,
+    "bailable": null,
+    "cognizable": null,
+    "replaces_ipc_section": "3 Evidence Act",
+    "ingredients": [],
+    "exceptions": [],
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/20064",
+    "verification_status": "EXTRACTED"
+  },
+  {
+    "act_code": "BSA",
+    "section_number": "23",
+    "heading": "Admissions in civil cases when relevant",
+    "statutory_text": "In civil cases no admission is relevant, if it is made either upon an express condition that evidence of it is not to be given, or under circumstances from which the Court can infer that the parties agreed together that evidence of it should not be given.",
+    "punishment": null,
+    "bailable": null,
+    "cognizable": null,
+    "replaces_ipc_section": "23 Evidence Act",
+    "ingredients": [],
+    "exceptions": [],
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/20064",
+    "verification_status": "EXTRACTED"
+  },
+  {
+    "act_code": "BSA",
+    "section_number": "25",
+    "heading": "Confession caused by inducement, threat or promise when irrelevant in criminal proceeding",
+    "statutory_text": "A confession made by an accused person is irrelevant in a criminal proceeding, if the making of the confession appears to the Court to have been caused by any inducement, threat or promise having reference to the charge against the accused person, proceeding from a person in authority and sufficient, in the opinion of the Court, to give the accused person grounds which would appear to him reasonable for supposing that by making it he would gain any advantage or avoid any evil of a temporal nature in reference to the proceedings against him.",
+    "punishment": null,
+    "bailable": null,
+    "cognizable": null,
+    "replaces_ipc_section": "24 Evidence Act",
+    "ingredients": [
+      "Confession by accused",
+      "Caused by inducement, threat, or promise",
+      "Proceeding from a person in authority",
+      "Having reference to the charge",
+      "Sufficient to give accused reasonable grounds for believing benefit or avoiding harm"
+    ],
+    "exceptions": [],
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/20064",
+    "verification_status": "EXTRACTED"
+  },
+  {
+    "act_code": "BSA",
+    "section_number": "26",
+    "heading": "Confession to police officer not to be proved",
+    "statutory_text": "No confession made to a police officer shall be proved as against a person accused of any offence.",
+    "punishment": null,
+    "bailable": null,
+    "cognizable": null,
+    "replaces_ipc_section": "25 Evidence Act",
+    "ingredients": [],
+    "exceptions": [],
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/20064",
+    "verification_status": "EXTRACTED"
+  },
+  {
+    "act_code": "BSA",
+    "section_number": "27",
+    "heading": "How much of information received from accused may be proved",
+    "statutory_text": "Provided that, when any fact is deposed to as discovered in consequence of information received from a person accused of any offence, in the custody of a police officer, so much of such information, whether it amounts to a confession or not, as relates distinctly to the fact thereby discovered, may be proved.",
+    "punishment": null,
+    "bailable": null,
+    "cognizable": null,
+    "replaces_ipc_section": "27 Evidence Act",
+    "ingredients": [
+      "Accused in custody of police officer",
+      "Information received from accused",
+      "Fact discovered in consequence of that information",
+      "Only the part of information relating distinctly to the discovered fact may be proved"
+    ],
+    "exceptions": [],
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/20064",
+    "verification_status": "EXTRACTED"
+  },
+  {
+    "act_code": "BSA",
+    "section_number": "57",
+    "heading": "Burden of proof",
+    "statutory_text": "The burden of proof in a suit or proceeding lies on that person who would fail if no evidence at all were given on either side.",
+    "punishment": null,
+    "bailable": null,
+    "cognizable": null,
+    "replaces_ipc_section": "101 Evidence Act",
+    "ingredients": [],
+    "exceptions": [],
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/20064",
+    "verification_status": "EXTRACTED"
+  },
+  {
+    "act_code": "BSA",
+    "section_number": "63",
+    "heading": "Proof of documents by primary evidence",
+    "statutory_text": "Documents must be proved by primary evidence except in the cases hereinafter mentioned.",
+    "punishment": null,
+    "bailable": null,
+    "cognizable": null,
+    "replaces_ipc_section": "64 Evidence Act",
+    "ingredients": [],
+    "exceptions": [
+      "Secondary evidence is admissible in cases specified in sections 60-62 and 65"
+    ],
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/20064",
+    "verification_status": "EXTRACTED"
+  },
+  {
+    "act_code": "BSA",
+    "section_number": "79",
+    "heading": "Electronic records",
+    "statutory_text": "Notwithstanding anything contained in this Adhiniyam, any information contained in an electronic record which is printed on a paper, stored, recorded or copied in optical or magnetic media produced by a computer shall be deemed to be also a document, if the conditions mentioned in this section are satisfied in relation to the information and computer in question and shall be admissible in any proceedings, without further proof or production of the original, as evidence of any contents of the original or of any fact stated therein of which direct evidence would be admissible.",
+    "punishment": null,
+    "bailable": null,
+    "cognizable": null,
+    "replaces_ipc_section": "65B Evidence Act",
+    "ingredients": [
+      "Information in electronic record printed, stored, or copied by computer",
+      "Conditions for admissibility satisfied (regularity of use, proper working order, input in ordinary course of activities)"
+    ],
+    "exceptions": [],
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/20064",
+    "verification_status": "EXTRACTED"
+  }
+]

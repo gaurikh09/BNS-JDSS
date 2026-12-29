@@ -1,0 +1,91 @@
+[
+  {
+    "act_code": "BNSS",
+    "section_number": "2",
+    "heading": "Definitions",
+    "statutory_text": "In this Sanhita, unless the context otherwise requires,— (a) 'bail' means release of a person accused of or suspected of commission of an offence from the custody of law upon certain conditions imposed by an officer or Court on execution by such person of a bond or a bail bond; (b) 'bailable offence' means an offence which is shown as bailable in the First Schedule or which is made bailable by any other law for the time being in force, and 'non-bailable offence' means any other offence; (c) 'charge' includes any head of charge when the charge contains more heads than one; (d) 'cognizable offence' means an offence for which, and 'cognizable case' means a case in which, a police officer may, in accordance with the First Schedule or under any other law for the time being in force, arrest without warrant.",
+    "punishment": null,
+    "bailable": null,
+    "cognizable": null,
+    "replaces_ipc_section": "2 CrPC",
+    "ingredients": [],
+    "exceptions": [],
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/20063",
+    "verification_status": "EXTRACTED"
+  },
+  {
+    "act_code": "BNSS",
+    "section_number": "35",
+    "heading": "Arrest how made",
+    "statutory_text": "(1) In making an arrest the police officer or other person making the arrest shall actually touch or confine the body of the person to be arrested, unless there be a submission to the custody by word or action: Provided that where a woman is to be arrested, unless the circumstances indicate to the contrary, her submission to custody on an oral intimation of arrest shall be presumed and, unless the circumstances otherwise require or unless the police officer is a female officer, the police officer shall not touch the person of the woman for making her arrest. (2) If such person forcibly resists the endeavour to arrest him, or attempts to evade the arrest, such police officer or other person may use all means necessary to effect the arrest: Provided that nothing in this sub-section gives a right to cause the death of a person who is not accused of an offence punishable with death or imprisonment for life.",
+    "punishment": null,
+    "bailable": null,
+    "cognizable": null,
+    "replaces_ipc_section": "46 CrPC",
+    "ingredients": [],
+    "exceptions": [
+      "A person accused of an offence not punishable with death or life imprisonment cannot be killed to effect arrest"
+    ],
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/20063",
+    "verification_status": "EXTRACTED"
+  },
+  {
+    "act_code": "BNSS",
+    "section_number": "173",
+    "heading": "Information in cognizable cases",
+    "statutory_text": "(1) Every information relating to the commission of a cognizable offence, if given orally to an officer in charge of a police station, shall be reduced to writing by him or under his direction, and be read over to the informant; and every such information, whether given in writing or reduced to writing as aforesaid, shall be signed by the person giving it, and the substance thereof shall be entered in a book to be kept by such officer in such form as the State Government may prescribe in this behalf: Provided that if the information is given by the woman against whom an offence under section 64, section 65, section 66, section 67, section 68, section 69, section 70, section 71, section 74, section 75, section 76, section 77, section 78, section 79 or section 124 of the Bharatiya Nyaya Sanhita, 2023 is alleged to have been committed or attempted, then such information shall be recorded, by a woman police officer or any woman officer. (2) A copy of the information as recorded under sub-section (1) shall be given forthwith, free of cost, to the informant.",
+    "punishment": null,
+    "bailable": null,
+    "cognizable": null,
+    "replaces_ipc_section": "154 CrPC",
+    "ingredients": [],
+    "exceptions": [],
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/20063",
+    "verification_status": "EXTRACTED"
+  },
+  {
+    "act_code": "BNSS",
+    "section_number": "478",
+    "heading": "In what cases bail to be taken",
+    "statutory_text": "(1) When any person other than a person accused of a non-bailable offence is arrested or detained without warrant by an officer in charge of a police station, or appears or is brought before a Court, and is prepared at any time while in the custody of such officer or at any stage of the proceeding before such Court to give bail, such person shall be released on bail: Provided that such officer or Court, if he or it thinks fit, may, instead of taking bail from such person, discharge him on his executing a bond without sureties for his appearance as hereinafter provided. Explanation.— Where a person is unable to give bail within a week of the date of his arrest, it shall be a sufficient ground for the officer or the Court to presume that he is an indigent person for the purposes of this sub-section. (2) Notwithstanding anything contained in sub-section (1), where a person has been arrested by a police officer and is detained in custody without bail, the officer in charge of the police station shall, on the application of the accused, forthwith issue a bail bond.",
+    "punishment": null,
+    "bailable": null,
+    "cognizable": null,
+    "replaces_ipc_section": "436 CrPC",
+    "ingredients": [],
+    "exceptions": [],
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/20063",
+    "verification_status": "EXTRACTED"
+  },
+  {
+    "act_code": "BNSS",
+    "section_number": "480",
+    "heading": "Bail in case of non-bailable offence",
+    "statutory_text": "(1) When any person accused of, or suspected of, the commission of any non-bailable offence is arrested or detained without warrant by an officer in charge of a police station or appears or is brought before a Court other than the High Court or Court of Session, he may be released on bail, but— (i) such person shall not be so released if there appear reasonable grounds for believing that he has been guilty of an offence punishable with death or imprisonment for life; (ii) such person shall not be so released if such offence is a cognizable offence and he had been previously convicted of an offence punishable with death, imprisonment for life or imprisonment for seven years or more, or he had been previously convicted on two or more occasions of a cognizable offence punishable with imprisonment for three years or more but not less than seven years.",
+    "punishment": null,
+    "bailable": null,
+    "cognizable": null,
+    "replaces_ipc_section": "437 CrPC",
+    "ingredients": [],
+    "exceptions": [
+      "Bail may be refused if there are reasonable grounds for believing the person is guilty of an offence punishable with death or imprisonment for life",
+      "Bail may be refused for repeat offenders with prior convictions as specified"
+    ],
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/20063",
+    "verification_status": "EXTRACTED"
+  },
+  {
+    "act_code": "BNSS",
+    "section_number": "193",
+    "heading": "Police officer's power to require attendance of witnesses",
+    "statutory_text": "(1) A police officer making an investigation under this Chapter may, by order in writing, require the attendance before himself of any person being within the limits of his own or any adjoining station who, from the information given or otherwise, appears to be acquainted with the facts and circumstances of the case; and such person shall attend as so required: Provided that no male person under the age of fifteen years or woman shall be required to attend at any place other than the place in which such male person or woman resides.",
+    "punishment": null,
+    "bailable": null,
+    "cognizable": null,
+    "replaces_ipc_section": "160 CrPC",
+    "ingredients": [],
+    "exceptions": [],
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/20063",
+    "verification_status": "EXTRACTED"
+  }
+]
