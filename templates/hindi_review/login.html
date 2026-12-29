@@ -1,0 +1,24 @@
+{% extends "frontend/base.html" %}
+{% block title %}Hindi review sign-in · BNS-JDSS{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5 col-lg-4">
+    <h1 class="h4 mb-3">Hindi review sign-in</h1>
+    <p class="text-muted small">Reviewer and admin accounts only. This screen uses its own session login.</p>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+      <div class="mb-3">
+        <label class="form-label" for="id_username">Username</label>
+        <input class="form-control" id="id_username" name="username" autofocus autocomplete="username" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="id_password">Password</label>
+        <input class="form-control" id="id_password" type="password" name="password" autocomplete="current-password" required>
+      </div>
+      <input type="hidden" name="next" value="{{ next }}">
+      <button class="btn btn-primary" type="submit">Sign in</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

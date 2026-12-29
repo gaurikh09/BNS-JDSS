@@ -1,0 +1,89 @@
+{% extends "frontend/base.html" %}
+{% block title %}Hindi review queue · BNS-JDSS{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h4 mb-0"><i class="bi bi-translate me-2"></i>Hindi text review</h1>
+  <div class="d-flex gap-2 align-items-center">
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'hindi_review:export' %}"><i class="bi bi-download me-1"></i>Export CSV</a>
+    <form method="post" action="{% url 'hindi_review:logout' %}" class="d-inline">{% csrf_token %}
+      <button class="btn btn-outline-secondary btn-sm" type="submit">Sign out ({{ request.user.username }})</button></form>
+  </div>
+</div>
+
+{% for m in messages %}<div class="alert alert-{% if m.tags == 'error' %}danger{% else %}{{ m.tags|default:'info' }}{% endif %}">{{ m }}</div>{% endfor %}
+
+{% if index_dirty %}
+<div class="alert alert-warning d-flex justify-content-between align-items-center">
+  <span><strong>Index needs rebuild.</strong> Approved Hindi text shows in search results now, but Hindi search ranking uses the old index until it is rebuilt
+    (<code>manage.py rebuild_hindi_index</code>).</span>
+  {% if is_admin %}
+  <form method="post" action="{% url 'hindi_review:rebuild_index' %}">{% csrf_token %}
+    <button class="btn btn-warning btn-sm" type="submit" {% if rebuilding %}disabled{% endif %}>{% if rebuilding %}Rebuilding…{% else %}Rebuild Hindi index{% endif %}</button>
+  </form>
+  {% endif %}
+</div>
+{% endif %}
+
+<div class="card mb-3"><div class="card-body">
+  <div class="d-flex justify-content-between">
+    <strong id="progress-label">Human verified {{ progress.approved }} / {{ progress.total }}</strong>
+    <span class="text-muted small">{{ progress.percent }}% · flagged sections done {{ progress.flagged_approved }} / {{ progress.flagged }}</span>
+  </div>
+  <div class="progress my-2" style="height:14px" role="progressbar" aria-label="Human verified"
+       aria-valuenow="{{ progress.approved }}" aria-valuemin="0" aria-valuemax="{{ progress.total }}">
+    <div class="progress-bar bg-success" style="width:{{ progress.percent }}%"></div>
+  </div>
+  <div class="row g-2 small">
+    {% for a in progress.per_act %}
+    <div class="col-md-4"><span class="badge text-bg-secondary">{{ a.act }}</span>
+      verified {{ a.approved }} / {{ a.total }} · flagged {{ a.flagged_approved }} / {{ a.flagged }}</div>
+    {% endfor %}
+  </div>
+</div></div>
+
+<form method="get" class="row g-2 mb-3 align-items-end">
+  <div class="col-6 col-md-2"><label class="form-label small mb-0" for="f-act">Act</label>
+    <select id="f-act" name="act" class="form-select form-select-sm"><option value="">All</option>
+      {% for a in acts %}<option value="{{ a }}" {% if filters.act == a %}selected{% endif %}>{{ a }}</option>{% endfor %}</select></div>
+  <div class="col-6 col-md-3"><label class="form-label small mb-0" for="f-status">Status</label>
+    <select id="f-status" name="status" class="form-select form-select-sm"><option value="">All</option>
+      {% for v, l in statuses %}<option value="{{ v }}" {% if filters.status == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+  <div class="col-6 col-md-3"><label class="form-label small mb-0" for="f-reason">Reason</label>
+    <select id="f-reason" name="reason" class="form-select form-select-sm"><option value="">All</option>
+      {% for v, l in reasons %}<option value="{{ v }}" {% if filters.reason == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+  <div class="col-6 col-md-2"><label class="form-label small mb-0" for="f-q">Section no.</label>
+    <input id="f-q" name="q" value="{{ filters.q }}" class="form-control form-control-sm" placeholder="e.g. 103"></div>
+  <div class="col-12 col-md-2 d-flex gap-2"><button class="btn btn-primary btn-sm" type="submit">Filter</button>
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'hindi_review:queue' %}">Reset</a></div>
+</form>
+
+<div class="table-responsive">
+<table class="table table-sm table-hover align-middle">
+  <thead><tr><th>Act</th><th>Section</th><th>Reason</th><th>Code</th><th>Pages</th><th>Status</th><th>Reviewer</th><th></th></tr></thead>
+  <tbody>
+  {% for r in page %}
+  <tr>
+    <td>{{ r.section.act.code }}</td>
+    <td>{{ r.section.section_number }} <span class="text-muted small">{{ r.section.heading|truncatechars:50 }}</span></td>
+    <td>{% if r.is_flagged %}<span class="badge text-bg-warning">{{ r.get_reason_group_display }}</span>
+        {% else %}<span class="badge text-bg-light border">optional check</span>{% endif %}</td>
+    <td class="small text-muted">{{ r.reason_code }}</td>
+    <td class="small">{% if r.page_start %}{{ r.page_start }}{% if r.page_end and r.page_end != r.page_start %}–{{ r.page_end }}{% endif %}{% else %}?{% endif %}</td>
+    <td><span class="badge {% if r.status == 'approved' %}text-bg-success{% elif r.status == 'rejected' %}text-bg-danger{% elif r.status == 'needs_second_look' %}text-bg-info{% else %}text-bg-secondary{% endif %}">{{ r.get_status_display }}</span>
+        {% if r.status == 'pending' and r.edited %}<span class="badge text-bg-light border">draft</span>{% endif %}</td>
+    <td class="small">{{ r.reviewer.username|default:"" }}</td>
+    <td><a class="btn btn-outline-primary btn-sm" href="{% url 'hindi_review:review' r.pk %}">Review</a></td>
+  </tr>
+  {% empty %}<tr><td colspan="8" class="text-center text-muted py-4">No sections match these filters.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>
+
+<nav class="d-flex justify-content-between align-items-center" aria-label="Pages">
+  <span class="small text-muted">{{ page.paginator.count }} sections · page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+  <div class="btn-group btn-group-sm">
+    {% if page.has_previous %}<a class="btn btn-outline-secondary" href="?{{ querystring }}&page={{ page.previous_page_number }}">Previous</a>{% endif %}
+    {% if page.has_next %}<a class="btn btn-outline-secondary" href="?{{ querystring }}&page={{ page.next_page_number }}">Next</a>{% endif %}
+  </div>
+</nav>
+{% endblock %}

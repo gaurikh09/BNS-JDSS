@@ -1,0 +1,15 @@
+{
+  "retrieved": "2026-12-09",
+  "note": "India Code (indiacode.nic.in now redirects to indiacode.gov.in, the same Legislative Department repository). Files are the ORIGINAL bitstreams attached to the central Act records of the Ministry of Home Affairs. The Gazette of India Extraordinary editions on egazette.gov.in (250882/250883/250884) were checked first: they carry the English text only.",
+  "acts": {
+    "BNS": {"file": "bns_hi.pdf", "url": "https://indiacode.gov.in/server/api/core/bitstreams/6fbf2dcc-065a-4f99-870b-7dc4b9e5d5eb/content",
+            "record": "https://indiacode.gov.in/handle/123456789/496548", "bitstream_name": "Hh202345.pdf",
+            "act": "भारतीय न्याय संहिता, 2023 (2023 का अधिनियम संख्यांक 45)"},
+    "BNSS": {"file": "bnss_hi.pdf", "url": "https://indiacode.gov.in/server/api/core/bitstreams/db9d80cb-c213-4f84-8282-b798fdf530e6/content",
+             "record": "https://indiacode.gov.in/handle/123456789/496550", "bitstream_name": "202346.pdf",
+             "act": "भारतीय नागरिक सुरक्षा संहिता, 2023 (2023 का अधिनियम संख्यांक 46)"},
+    "BSA": {"file": "bsa_hi.pdf", "url": "https://indiacode.gov.in/server/api/core/bitstreams/8030a10a-410a-4a11-9a00-4dcc432242b9/content",
+            "record": "https://indiacode.gov.in/handle/123456789/496549", "bitstream_name": "hh202347.pdf",
+            "act": "भारतीय साक्ष्य अधिनियम, 2023 (2023 का अधिनियम संख्यांक 47)"}
+  }
+}

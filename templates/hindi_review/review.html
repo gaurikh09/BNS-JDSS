@@ -1,0 +1,173 @@
+{% extends "frontend/base.html" %}
+{% block title %}Review {{ section.act.code }} s.{{ section.section_number }} · Hindi review{% endblock %}
+{% block content %}
+<style>
+  .hi-text { font-family: "Noto Sans Devanagari", "Nirmala UI", "Mangal", "Kokila", sans-serif; font-size: 1.05rem; line-height: 1.75; }
+  .pdf-frame { height: 78vh; overflow: auto; background: #e9ecef; border: 1px solid #ced4da; border-radius: .375rem; text-align: center; }
+  .pdf-frame img { display: block; margin: 0 auto; max-width: none; }
+  .en-pane { max-height: 78vh; overflow: auto; }
+  textarea.hi-text { min-height: 48vh; }
+  .hint-ok { color: #198754; } .hint-warn { color: #b02a37; font-weight: 600; }
+</style>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+  <div>
+    <a href="{% url 'hindi_review:queue' %}" class="small">&larr; Queue</a>
+    <h1 class="h5 mb-0">{{ section.act.code }} section {{ section.section_number }}
+      <span class="text-muted fw-normal">{{ section.heading }}</span></h1>
+  </div>
+  <div>
+    <span class="badge text-bg-secondary">{{ r.get_status_display }}</span>
+    {% if r.is_flagged %}<span class="badge text-bg-warning">{{ r.get_reason_group_display }}{% if r.reason_code %} · {{ r.reason_code }}{% endif %}</span>
+    {% else %}<span class="badge text-bg-light border">optional human check</span>{% endif %}
+    {% if r.reviewer %}<span class="small text-muted ms-2">last by {{ r.reviewer.username }} {{ r.reviewed_at|date:"d M Y H:i" }}</span>{% endif %}
+  </div>
+</div>
+{% for m in messages %}<div class="alert alert-{% if m.tags == 'error' %}danger{% else %}{{ m.tags|default:'info' }}{% endif %} py-2">{{ m }}</div>{% endfor %}
+
+<form method="post" id="review-form">
+  {% csrf_token %}
+  <div class="row g-3">
+    <!-- (a) PDF page image -->
+    <div class="col-xl-5">
+      <div class="d-flex flex-wrap gap-1 align-items-center mb-1" id="pdf-controls">
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="pg-prev" title="Previous page">&laquo;</button>
+        <label class="small mb-0" for="pg-now">Page</label>
+        <input type="number" id="pg-now" class="form-control form-control-sm" style="width:5.5rem" min="1" {% if total_pages %}max="{{ total_pages }}"{% endif %} value="{{ first_page }}">
+        <span class="small text-muted">/ {{ total_pages|default:"?" }}</span>
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="pg-next" title="Next page">&raquo;</button>
+        <span class="ms-2"></span>
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="zoom-out" title="Zoom out">&minus;</button>
+        <span class="small" id="zoom-label">100%</span>
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="zoom-in" title="Zoom in">+</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="zoom-fit">Fit width</button>
+      </div>
+      <div class="small mb-1">
+        {% if pages_known %}Section is on PDF page(s) <strong>{{ r.page_start }}{% if r.page_end and r.page_end != r.page_start %}–{{ r.page_end }}{% endif %}</strong>
+          <span class="text-muted">({{ r.ocr_source }})</span>.
+        {% else %}<span class="text-danger">Pages unknown for this section. Find it in the PDF with the page box, then record the range below.</span>{% endif %}
+      </div>
+      <div class="pdf-frame" id="pdf-frame"><img id="pdf-img" alt="Official Hindi PDF page" src=""></div>
+      <div class="row g-2 mt-1">
+        <div class="col-6"><label class="small" for="page_start">Section starts on page</label>
+          <input class="form-control form-control-sm" id="page_start" name="page_start" inputmode="numeric" value="{{ r.page_start|default_if_none:'' }}"></div>
+        <div class="col-6"><label class="small" for="page_end">Section ends on page</label>
+          <input class="form-control form-control-sm" id="page_end" name="page_end" inputmode="numeric" value="{{ r.page_end|default_if_none:'' }}"></div>
+      </div>
+    </div>
+
+    <!-- (b) Editable Hindi -->
+    <div class="col-xl-4">
+      <label class="form-label small mb-0" for="title_hi">Hindi title</label>
+      <input class="form-control hi-text mb-2" lang="hi" id="title_hi" name="title_hi" maxlength="500" value="{{ r.title_hi }}">
+      <label class="form-label small mb-0" for="text_hi">Hindi text <span class="text-muted">(preloaded from OCR; fix it against the page image)</span></label>
+      <textarea class="form-control hi-text" lang="hi" id="text_hi" name="text_hi" spellcheck="false">{{ r.text_hi }}</textarea>
+      <div class="d-flex flex-wrap gap-1 mt-1">
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="reset-ocr">Reset to original</button>
+        {% if can_merge_trim %}<button type="button" class="btn btn-outline-secondary btn-sm" id="keep-selection"
+          title="Select the part that belongs to this section, then click">Keep only selected text</button>{% endif %}
+      </div>
+      {% if can_merge_trim %}<div class="form-text">This section was not matched cleanly (missing or merged). Paste or keep only the part that belongs to section {{ section.section_number }}.</div>{% endif %}
+
+      <div class="card mt-2"><div class="card-body py-2 small" id="hints" aria-live="polite">
+        <div class="fw-semibold mb-1">Quality hints <span class="text-muted fw-normal">(advisory, never blocks)</span></div>
+        <div id="hints-body"></div>
+      </div></div>
+
+      <label class="form-label small mb-0 mt-2" for="note">Note <span class="text-muted">(required to reject or mark needs second look)</span></label>
+      <textarea class="form-control" id="note" name="note" rows="2">{{ r.notes }}</textarea>
+
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        <button class="btn btn-outline-primary btn-sm" name="action" value="save" type="submit">Save draft</button>
+        <button class="btn btn-success btn-sm" name="action" value="approve" type="submit"
+                onclick="return confirm('Approve this Hindi text? It will be written to the section and used in search.');">Approve</button>
+        <button class="btn btn-outline-danger btn-sm" name="action" value="reject" type="submit">Reject</button>
+        <button class="btn btn-outline-info btn-sm" name="action" value="second_look" type="submit">Needs second look</button>
+        <button class="btn btn-outline-secondary btn-sm" name="action" value="skip" type="submit" formnovalidate>Skip / Next</button>
+      </div>
+    </div>
+
+    <!-- (c) English reference -->
+    <div class="col-xl-3">
+      <div class="fw-semibold small mb-1">English (reference, read-only)</div>
+      <div class="en-pane border rounded p-2 bg-light">
+        <div class="fw-semibold">{{ section.heading }}</div>
+        <div style="white-space:pre-wrap" class="small mt-1">{{ section.statutory_text }}</div>
+      </div>
+      <details class="mt-2"><summary class="small">Original OCR / auto text (read-only)</summary>
+        <div class="hi-text small border rounded p-2 mt-1" lang="hi" style="white-space:pre-wrap;max-height:30vh;overflow:auto" id="orig-text">{{ r.ocr_title }}
+{{ r.ocr_text }}</div></details>
+      <details class="mt-2"><summary class="small">History ({{ revisions|length }})</summary>
+        <ul class="small ps-3 mb-0">
+          {% for v in revisions %}<li>{{ v.created_at|date:"d M H:i" }} · {{ v.actor.username|default:"system" }} · {{ v.action }} → {{ v.status_after }}{% if v.note %} · “{{ v.note|truncatechars:60 }}”{% endif %}</li>
+          {% empty %}<li class="text-muted list-unstyled">No changes yet.</li>{% endfor %}
+        </ul></details>
+    </div>
+  </div>
+</form>
+{{ orig|json_script:"orig-data" }}
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+(function () {
+  var imgBase = "{% url 'hindi_review:page_image' r.pk 1 %}".replace(/1\.png$/, '');
+  var dpi = {{ dpi }}, total = {{ total_pages|default:0 }}, zoom = 100;
+  var img = document.getElementById('pdf-img'), now = document.getElementById('pg-now');
+  var frame = document.getElementById('pdf-frame');
+  function show() {
+    var n = parseInt(now.value, 10);
+    if (!n || n < 1) n = 1;
+    if (total && n > total) n = total;
+    now.value = n;
+    img.src = imgBase + n + '.png?dpi=' + dpi;
+  }
+  function applyZoom() {
+    img.style.width = zoom + '%';
+    document.getElementById('zoom-label').textContent = zoom + '%';
+  }
+  document.getElementById('pg-prev').onclick = function () { now.value = (parseInt(now.value, 10) || 1) - 1; show(); };
+  document.getElementById('pg-next').onclick = function () { now.value = (parseInt(now.value, 10) || 1) + 1; show(); };
+  now.onchange = show;
+  document.getElementById('zoom-in').onclick = function () { zoom = Math.min(300, zoom + 25); applyZoom(); };
+  document.getElementById('zoom-out').onclick = function () { zoom = Math.max(50, zoom - 25); applyZoom(); };
+  document.getElementById('zoom-fit').onclick = function () { zoom = 100; applyZoom(); frame.scrollTop = 0; };
+  img.style.width = '100%'; applyZoom(); show();
+
+  var orig = JSON.parse(document.getElementById('orig-data').textContent);
+  var title = document.getElementById('title_hi'), text = document.getElementById('text_hi');
+  document.getElementById('reset-ocr').onclick = function () {
+    if (confirm('Replace the editor contents with the original text?')) { title.value = orig.title; text.value = orig.text; hint(); }
+  };
+  var keep = document.getElementById('keep-selection');
+  if (keep) keep.onclick = function () {
+    var s = text.value.substring(text.selectionStart, text.selectionEnd);
+    if (!s.trim()) { alert('Select the part of the text that belongs to this section first.'); return; }
+    text.value = s.trim(); hint();
+  };
+
+  var timer = null, csrf = document.querySelector('[name=csrfmiddlewaretoken]').value;
+  function row(ok, label, value, limit, extra) {
+    return '<div class="' + (ok ? 'hint-ok' : 'hint-warn') + '">' + (ok ? '\u2713 ' : '\u26A0 ') + label + ': ' + value +
+      ' <span class="text-muted fw-normal">(' + limit + ')</span>' + (extra || '') + '</div>';
+  }
+  function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]; }); }
+  function hint() {
+    var body = new URLSearchParams({title_hi: title.value, text_hi: text.value});
+    fetch("{% url 'hindi_review:hints' r.pk %}", {method: 'POST', headers: {'X-CSRFToken': csrf}, body: body})
+      .then(function (r) { return r.json(); }).then(function (h) {
+        var n = h.number_match, extra = '';
+        if (n.missing_in_hindi && n.missing_in_hindi.length) extra += '<br><span class="fw-normal">English numbers not in Hindi: ' + esc(n.missing_in_hindi.join(', ')) + '</span>';
+        if (n.extra_in_hindi && n.extra_in_hindi.length) extra += '<br><span class="fw-normal">Hindi numbers not in English: ' + esc(n.extra_in_hindi.join(', ')) + '</span>';
+        document.getElementById('hints-body').innerHTML =
+          row(h.devanagari_share.ok, 'Devanagari share', Math.round(h.devanagari_share.value * 100) + '%', h.devanagari_share.limit) +
+          row(n.ok, 'Number match', n.value === null ? 'n/a' : n.value, n.limit, extra) +
+          row(h.length_ratio.ok, 'Length ratio to English', h.length_ratio.value === null ? 'n/a' : h.length_ratio.value, h.length_ratio.limit) +
+          (h.flags.length ? '<div class="mt-1 text-muted">Checks that would flag it: ' + h.flags.map(function (f) { return esc(f.label); }).join('; ') + '</div>' : '');
+      }).catch(function () {});
+  }
+  function later() { clearTimeout(timer); timer = setTimeout(hint, 400); }
+  title.addEventListener('input', later); text.addEventListener('input', later);
+  hint();
+})();
+</script>
+{% endblock %}

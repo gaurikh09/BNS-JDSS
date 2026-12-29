@@ -1,0 +1,11 @@
+# Official Hindi texts of BNS, BNSS and BSA, 2023
+
+Retrieved 2026-12-09. India Code (indiacode.nic.in now redirects to indiacode.gov.in, the same Legislative Department repository). Files are the ORIGINAL bitstreams attached to the central Act records of the Ministry of Home Affairs. The Gazette of India Extraordinary editions on egazette.gov.in (250882/250883/250884) were checked first: they carry the English text only.
+
+| Act | File | Source URL | SHA-256 | Size | Pages | Text layer (probe) |
+|---|---|---|---|---|---|---|
+| BNS | bns_hi.pdf | https://indiacode.gov.in/server/api/core/bitstreams/6fbf2dcc-065a-4f99-870b-7dc4b9e5d5eb/content (record https://indiacode.gov.in/handle/123456789/496548, file Hh202345.pdf) | `02af343dbfd075b4be249b5dcd93858a4395c8528fa44581a9a22fc6a4bd1dde` | 40,958,522 B | 145 | {'empty': 143, 'broken': 2}; 0 Devanagari code points in the text layer. Producer 'Microsoft: Print To PDF': glyphs without a ToUnicode map, so the Devanagari has no usable text layer (only Latin digits and punctuation). Extracted with Tesseract 5 OCR (hin, tessdata_best). |
+| BNSS | bnss_hi.pdf | https://indiacode.gov.in/server/api/core/bitstreams/db9d80cb-c213-4f84-8282-b798fdf530e6/content (record https://indiacode.gov.in/handle/123456789/496550, file 202346.pdf) | `5122f3cabbe62ef1d585ad42fc9973c4d8df013f9d448faac276f900fb6ff5a1` | 76,501,811 B | 319 | {'empty': 312, 'broken': 7}; 0 Devanagari code points in the text layer. Producer 'Microsoft: Print To PDF': glyphs without a ToUnicode map, so the Devanagari has no usable text layer (only Latin digits and punctuation). Extracted with Tesseract 5 OCR (hin, tessdata_best). |
+| BSA | bsa_hi.pdf | https://indiacode.gov.in/server/api/core/bitstreams/8030a10a-410a-4a11-9a00-4dcc432242b9/content (record https://indiacode.gov.in/handle/123456789/496549, file hh202347.pdf) | `9cd13942f9fd0a31c6389b02f55466061d06289ef707baf4afbc123c3ddd392a` | 17,258,498 B | 61 | {'empty': 56, 'broken': 5}; 0 Devanagari code points in the text layer. Producer 'Microsoft: Print To PDF': glyphs without a ToUnicode map, so the Devanagari has no usable text layer (only Latin digits and punctuation). Extracted with Tesseract 5 OCR (hin, tessdata_best). |
+
+No third-party mirror was used. The PDFs are not modified.
