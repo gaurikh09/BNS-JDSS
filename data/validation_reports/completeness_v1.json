@@ -1,0 +1,13 @@
+{
+  "validation_date": "2026-11-01",
+  "total_warnings": 154,
+  "total_sections": 915,
+  "total_acts": 3,
+  "total_judgments": 1,
+  "by_status": {
+    "EXTRACTED": 915,
+    "HUMAN_REVIEWED": 0,
+    "UNVERIFIED": 0,
+    "SUPERSEDED": 0
+  }
+}

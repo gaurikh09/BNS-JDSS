@@ -1,0 +1,572 @@
+[
+  {
+    "case": "SYN/2024/001",
+    "title": "State vs. Amit Verma — Simple Theft with Recovered Property",
+    "submissions": [
+      {
+        "party": "DEFENCE",
+        "claims": 0,
+        "citations": 0,
+        "verified": 0,
+        "not_found": 0,
+        "errors": []
+      },
+      {
+        "party": "PROSECUTION",
+        "claims": 0,
+        "citations": 1,
+        "verified": 1,
+        "not_found": 0,
+        "errors": []
+      }
+    ],
+    "extraction_seconds": 19.1,
+    "analysis_seconds": 40.2,
+    "status": "COMPLETED",
+    "error": "",
+    "missing_keys": [],
+    "findings": {
+      "UNCERTAINTY": 1
+    },
+    "findings_total": 1,
+    "label_ok": true,
+    "verdict_phrases": [],
+    "refs_matched": 0,
+    "refs_not_retrieved": [],
+    "refs_auto_attached": 0,
+    "with_prosecution_position": 0,
+    "with_defence_position": 0,
+    "truncated": false,
+    "analysis_raw": {
+      "agreed_facts": [],
+      "disputed_facts": [],
+      "evidence_links": [],
+      "legal_ingredients": [],
+      "exceptions": [],
+      "procedural_questions": [],
+      "legal_authorities": [],
+      "counterarguments": [],
+      "missing_information_items": [],
+      "uncertainty_items": [],
+      "executive_summary": "AI-GENERATED DECISION SUPPORT — This case is at the Under Investigation stage with no prosecution or defence claims, no evidence registered, and no witnesses or disputed facts recorded. Legal provisions retrieved are not directly applicable to the alleged incident of simple theft with recovered property under BNS, BNSS, or BSA. No actionable legal ingredients or procedural questions can be derived without further factual input.",
+      "key_questions": [],
+      "missing_information": "No information provided regarding the nature of the alleged theft, the identity of the accused, the recovery of property, or any witness statements. No evidence or witness details are recorded. No legal claims or allegations have been formally submitted by either side.",
+      "uncertainty": "No legal provisions from the retrieved corpus directly address simple theft with recovered property under BNS, BNSS, or BSA. No facts, evidence, or claims are recorded to enable legal analysis. All allegations remain unverified. Legal citations are unverified unless explicitly cited in the retrieved provisions. No procedural or substantive legal ingredients can be derived without further input."
+    },
+    "executive_summary": "AI-GENERATED DECISION SUPPORT — This case is at the Under Investigation stage with no prosecution or defence claims, no evidence registered, and no witnesses or disputed facts recorded. Legal provisions retrieved are not directly applicable to the alleged incident of simple theft with recovered property under BNS, BNSS, or BSA. No actionable legal ingredients or procedural questions can be derived without further factual input.",
+    "key_questions": []
+  },
+  {
+    "case": "SYN/2024/002",
+    "title": "State vs. Rajesh Sharma — Missing Evidence Chain",
+    "submissions": [
+      {
+        "party": "DEFENCE",
+        "claims": 0,
+        "citations": 0,
+        "verified": 0,
+        "not_found": 0,
+        "errors": []
+      },
+      {
+        "party": "PROSECUTION",
+        "claims": 0,
+        "citations": 1,
+        "verified": 1,
+        "not_found": 0,
+        "errors": []
+      }
+    ],
+    "extraction_seconds": 10.5,
+    "analysis_seconds": 52.8,
+    "status": "COMPLETED",
+    "error": "",
+    "missing_keys": [],
+    "findings": {
+      "UNCERTAINTY": 1
+    },
+    "findings_total": 1,
+    "label_ok": true,
+    "verdict_phrases": [],
+    "refs_matched": 0,
+    "refs_not_retrieved": [],
+    "refs_auto_attached": 0,
+    "with_prosecution_position": 0,
+    "with_defence_position": 0,
+    "truncated": false,
+    "analysis_raw": {
+      "agreed_facts": [],
+      "disputed_facts": [],
+      "evidence_links": [],
+      "legal_ingredients": [],
+      "exceptions": [],
+      "procedural_questions": [],
+      "legal_authorities": [],
+      "counterarguments": [],
+      "missing_information_items": [],
+      "uncertainty_items": [],
+      "executive_summary": "AI-GENERATED DECISION SUPPORT — This case is at the Under Investigation stage with no evidence, witnesses, or claims recorded. Legal provisions retrieved are not directly applicable to the current facts. No factual or legal determinations can be made without further data.",
+      "key_questions": [],
+      "missing_information": "",
+      "uncertainty": "No factual or legal data is available to support analysis. All claims remain allegations. Legal provisions retrieved do not directly address the incident or its legal implications. No evidence or witness data has been entered. Analysis is limited to structural and procedural identification."
+    },
+    "executive_summary": "AI-GENERATED DECISION SUPPORT — This case is at the Under Investigation stage with no evidence, witnesses, or claims recorded. Legal provisions retrieved are not directly applicable to the current facts. No factual or legal determinations can be made without further data.",
+    "key_questions": []
+  },
+  {
+    "case": "SYN/2024/003",
+    "title": "State vs. Ravi Nair — Conflicting Witness Statements",
+    "submissions": [
+      {
+        "party": "DEFENCE",
+        "claims": 0,
+        "citations": 0,
+        "verified": 0,
+        "not_found": 0,
+        "errors": []
+      },
+      {
+        "party": "PROSECUTION",
+        "claims": 0,
+        "citations": 1,
+        "verified": 1,
+        "not_found": 0,
+        "errors": []
+      }
+    ],
+    "extraction_seconds": 18.2,
+    "analysis_seconds": 54.2,
+    "status": "COMPLETED",
+    "error": "",
+    "missing_keys": [],
+    "findings": {
+      "UNCERTAINTY": 1
+    },
+    "findings_total": 1,
+    "label_ok": true,
+    "verdict_phrases": [],
+    "refs_matched": 0,
+    "refs_not_retrieved": [],
+    "refs_auto_attached": 0,
+    "with_prosecution_position": 0,
+    "with_defence_position": 0,
+    "truncated": false,
+    "analysis_raw": {
+      "agreed_facts": [],
+      "disputed_facts": [],
+      "evidence_links": [],
+      "legal_ingredients": [],
+      "exceptions": [],
+      "procedural_questions": [],
+      "legal_authorities": [],
+      "counterarguments": [],
+      "missing_information_items": [],
+      "uncertainty_items": [],
+      "executive_summary": "AI-GENERATED DECISION SUPPORT — This case is at the Under Investigation stage with no recorded prosecution or defence claims, no evidence registered, and no witnesses or disputed facts identified. Legal provisions retrieved are not directly applicable to the current factual allegations or procedural status. No legal analysis can be performed without further data or court findings.",
+      "key_questions": [],
+      "missing_information": "No information is available regarding the nature of the alleged offence, witness statements, evidence, or procedural steps taken. No claims or evidence have been recorded by either side. No court findings or legal citations have been provided to anchor analysis.",
+      "uncertainty": "No factual or legal basis exists to perform analysis due to absence of recorded claims, evidence, or witness data. All retrieved provisions are unverified and not directly applicable. Legal analysis cannot be conducted without further input from the human reviewer."
+    },
+    "executive_summary": "AI-GENERATED DECISION SUPPORT — This case is at the Under Investigation stage with no recorded prosecution or defence claims, no evidence registered, and no witnesses or disputed facts identified. Legal provisions retrieved are not directly applicable to the current factual allegations or procedural status. No legal analysis can be performed without further data or court findings.",
+    "key_questions": []
+  },
+  {
+    "case": "SYN/2024/004",
+    "title": "State vs. Deepak Singh — Disputed Identification (No TI Parade)",
+    "submissions": [
+      {
+        "party": "DEFENCE",
+        "claims": 0,
+        "citations": 0,
+        "verified": 0,
+        "not_found": 0,
+        "errors": []
+      },
+      {
+        "party": "PROSECUTION",
+        "claims": 0,
+        "citations": 1,
+        "verified": 1,
+        "not_found": 0,
+        "errors": []
+      }
+    ],
+    "extraction_seconds": 12.0,
+    "analysis_seconds": 56.9,
+    "status": "COMPLETED",
+    "error": "",
+    "missing_keys": [],
+    "findings": {
+      "UNCERTAINTY": 1
+    },
+    "findings_total": 1,
+    "label_ok": true,
+    "verdict_phrases": [],
+    "refs_matched": 0,
+    "refs_not_retrieved": [],
+    "refs_auto_attached": 0,
+    "with_prosecution_position": 0,
+    "with_defence_position": 0,
+    "truncated": false,
+    "analysis_raw": {
+      "agreed_facts": [],
+      "disputed_facts": [],
+      "evidence_links": [],
+      "legal_ingredients": [],
+      "exceptions": [],
+      "procedural_questions": [],
+      "legal_authorities": [],
+      "counterarguments": [],
+      "missing_information_items": [],
+      "uncertainty_items": [],
+      "executive_summary": "AI-GENERATED DECISION SUPPORT — This case is at the Under Investigation stage with no allegations, evidence, or witnesses recorded. Legal provisions retrieved are not directly applicable to the reported incident of theft. No disputes or legal ingredients identified. No procedural or evidentiary questions raised. Analysis limited to retrieved provisions and case status.",
+      "key_questions": [],
+      "missing_information": "No information provided on the nature of the alleged offence, witness statements, evidence collected, or procedural steps taken. No identification of the accused or any legal filings (e.g., complaint, FIR, or investigation report).",
+      "uncertainty": "No legal provisions directly applicable to the reported theft. No evidence or witness data available. No prosecution or defence claims recorded. All claims remain allegations. Legal analysis cannot proceed without factual or procedural data."
+    },
+    "executive_summary": "AI-GENERATED DECISION SUPPORT — This case is at the Under Investigation stage with no allegations, evidence, or witnesses recorded. Legal provisions retrieved are not directly applicable to the reported incident of theft. No disputes or legal ingredients identified. No procedural or evidentiary questions raised. Analysis limited to retrieved provisions and case status.",
+    "key_questions": []
+  },
+  {
+    "case": "SYN/2024/005",
+    "title": "State vs. Amit Verma — Scanned FIR (Incomplete Text)",
+    "submissions": [
+      {
+        "party": "DEFENCE",
+        "claims": 0,
+        "citations": 0,
+        "verified": 0,
+        "not_found": 0,
+        "errors": []
+      },
+      {
+        "party": "PROSECUTION",
+        "claims": 0,
+        "citations": 1,
+        "verified": 1,
+        "not_found": 0,
+        "errors": []
+      }
+    ],
+    "extraction_seconds": 11.8,
+    "analysis_seconds": 57.9,
+    "status": "COMPLETED",
+    "error": "",
+    "missing_keys": [],
+    "findings": {
+      "UNCERTAINTY": 1
+    },
+    "findings_total": 1,
+    "label_ok": true,
+    "verdict_phrases": [],
+    "refs_matched": 0,
+    "refs_not_retrieved": [],
+    "refs_auto_attached": 0,
+    "with_prosecution_position": 0,
+    "with_defence_position": 0,
+    "truncated": false,
+    "analysis_raw": {
+      "agreed_facts": [],
+      "disputed_facts": [],
+      "evidence_links": [],
+      "legal_ingredients": [],
+      "exceptions": [],
+      "procedural_questions": [],
+      "legal_authorities": [],
+      "counterarguments": [],
+      "missing_information_items": [],
+      "uncertainty_items": [],
+      "executive_summary": "AI-GENERATED DECISION SUPPORT — This case is at the Under Investigation stage with no allegations, evidence, or witnesses recorded. Legal provisions retrieved are not directly applicable to the current facts. No prosecutorial or defensive claims have been filed. No disputed issues or evidence links exist. The system cannot determine legal applicability without further input from the human court.",
+      "key_questions": [],
+      "missing_information": "No information is available regarding the nature of the alleged offence, the identity of the accused, the witness statements, or any supporting evidence. The FIR is incomplete and lacks essential details to proceed with legal analysis.",
+      "uncertainty": "No factual or legal basis exists to support any claim. All allegations remain unverified. Legal provisions retrieved do not directly apply to the case as presented. The system cannot generate actionable legal analysis without further input from the human court."
+    },
+    "executive_summary": "AI-GENERATED DECISION SUPPORT — This case is at the Under Investigation stage with no allegations, evidence, or witnesses recorded. Legal provisions retrieved are not directly applicable to the current facts. No prosecutorial or defensive claims have been filed. No disputed issues or evidence links exist. The system cannot determine legal applicability without further input from the human court.",
+    "key_questions": []
+  },
+  {
+    "case": "SYN/2024/006",
+    "title": "State vs. Manoj Kumar — FIR Date vs Complaint Date Discrepancy",
+    "submissions": [
+      {
+        "party": "DEFENCE",
+        "claims": 0,
+        "citations": 0,
+        "verified": 0,
+        "not_found": 0,
+        "errors": []
+      },
+      {
+        "party": "PROSECUTION",
+        "claims": 0,
+        "citations": 1,
+        "verified": 1,
+        "not_found": 0,
+        "errors": []
+      }
+    ],
+    "extraction_seconds": 14.1,
+    "analysis_seconds": 56.2,
+    "status": "COMPLETED",
+    "error": "",
+    "missing_keys": [],
+    "findings": {
+      "UNCERTAINTY": 1
+    },
+    "findings_total": 1,
+    "label_ok": true,
+    "verdict_phrases": [],
+    "refs_matched": 0,
+    "refs_not_retrieved": [],
+    "refs_auto_attached": 0,
+    "with_prosecution_position": 0,
+    "with_defence_position": 0,
+    "truncated": false,
+    "analysis_raw": {
+      "agreed_facts": [],
+      "disputed_facts": [],
+      "evidence_links": [],
+      "legal_ingredients": [],
+      "exceptions": [],
+      "procedural_questions": [],
+      "legal_authorities": [],
+      "counterarguments": [],
+      "missing_information_items": [],
+      "uncertainty_items": [],
+      "executive_summary": "AI-GENERATED DECISION SUPPORT — This case is at the Under Investigation stage with no recorded prosecution or defence claims, no evidence or witnesses registered, and no disputed issues. Legal provisions retrieved are not directly applicable to the current factual allegations or procedural status. No actionable legal ingredients or exceptions identified. Full case details pending registration.",
+      "key_questions": [],
+      "missing_information": "",
+      "uncertainty": "No factual or legal basis available to analyze. Case lacks essential data: no evidence, no witnesses, no claims, no timeline of events beyond witness statement, no FIR or complaint date alignment verified. Legal provisions retrieved do not directly apply to the current status or allegations. All claims remain allegations without judicial finding."
+    },
+    "executive_summary": "AI-GENERATED DECISION SUPPORT — This case is at the Under Investigation stage with no recorded prosecution or defence claims, no evidence or witnesses registered, and no disputed issues. Legal provisions retrieved are not directly applicable to the current factual allegations or procedural status. No actionable legal ingredients or exceptions identified. Full case details pending registration.",
+    "key_questions": []
+  },
+  {
+    "case": "SYN/2024/007",
+    "title": "State vs. Karan Mehta — Electronic Evidence with Uncertain Provenance",
+    "submissions": [
+      {
+        "party": "DEFENCE",
+        "claims": 0,
+        "citations": 0,
+        "verified": 0,
+        "not_found": 0,
+        "errors": []
+      },
+      {
+        "party": "PROSECUTION",
+        "claims": 0,
+        "citations": 1,
+        "verified": 1,
+        "not_found": 0,
+        "errors": []
+      }
+    ],
+    "extraction_seconds": 11.8,
+    "analysis_seconds": 56.7,
+    "status": "COMPLETED",
+    "error": "",
+    "missing_keys": [],
+    "findings": {
+      "UNCERTAINTY": 1
+    },
+    "findings_total": 1,
+    "label_ok": true,
+    "verdict_phrases": [],
+    "refs_matched": 0,
+    "refs_not_retrieved": [],
+    "refs_auto_attached": 0,
+    "with_prosecution_position": 0,
+    "with_defence_position": 0,
+    "truncated": false,
+    "analysis_raw": {
+      "agreed_facts": [],
+      "disputed_facts": [],
+      "evidence_links": [],
+      "legal_ingredients": [],
+      "exceptions": [],
+      "procedural_questions": [],
+      "legal_authorities": [],
+      "counterarguments": [],
+      "missing_information_items": [],
+      "uncertainty_items": [],
+      "executive_summary": "AI-GENERATED DECISION SUPPORT — This case is at the Under Investigation stage with no evidence, witnesses, or claims recorded. Legal provisions retrieved are not directly applicable to the current facts. No legal ingredients or procedural questions can be derived without further input. The system cannot determine guilt or innocence or validate evidence without human judicial review.",
+      "key_questions": [],
+      "missing_information": "No information provided about the nature of the alleged offence, the identity of the accused, the electronic evidence in question, or any witness statements. No evidence or claims have been recorded, making legal analysis impossible without further input.",
+      "uncertainty": "No factual or legal basis exists to support any analysis. All claims remain allegations. Legal provisions retrieved do not directly apply to the case as presented. The system cannot determine admissibility, relevance, or legal consequence of any evidence or allegation without human judicial review."
+    },
+    "executive_summary": "AI-GENERATED DECISION SUPPORT — This case is at the Under Investigation stage with no evidence, witnesses, or claims recorded. Legal provisions retrieved are not directly applicable to the current facts. No legal ingredients or procedural questions can be derived without further input. The system cannot determine guilt or innocence or validate evidence without human judicial review.",
+    "key_questions": []
+  },
+  {
+    "case": "SYN/2024/008",
+    "title": "State vs. Amit Verma — Alternative Explanation of Events",
+    "submissions": [
+      {
+        "party": "DEFENCE",
+        "claims": 0,
+        "citations": 0,
+        "verified": 0,
+        "not_found": 0,
+        "errors": []
+      },
+      {
+        "party": "PROSECUTION",
+        "claims": 0,
+        "citations": 1,
+        "verified": 1,
+        "not_found": 0,
+        "errors": []
+      }
+    ],
+    "extraction_seconds": 28.4,
+    "analysis_seconds": 50.7,
+    "status": "COMPLETED",
+    "error": "",
+    "missing_keys": [],
+    "findings": {
+      "UNCERTAINTY": 1
+    },
+    "findings_total": 1,
+    "label_ok": true,
+    "verdict_phrases": [],
+    "refs_matched": 0,
+    "refs_not_retrieved": [],
+    "refs_auto_attached": 0,
+    "with_prosecution_position": 0,
+    "with_defence_position": 0,
+    "truncated": false,
+    "analysis_raw": {
+      "agreed_facts": [],
+      "disputed_facts": [],
+      "evidence_links": [],
+      "legal_ingredients": [],
+      "exceptions": [],
+      "procedural_questions": [],
+      "legal_authorities": [],
+      "counterarguments": [],
+      "missing_information_items": [],
+      "uncertainty_items": [],
+      "executive_summary": "AI-GENERATED DECISION SUPPORT — This case is at the Under Investigation stage with no recorded prosecution or defence claims, no evidence, no witnesses, and no disputed issues. Legal provisions retrieved are not directly applicable to the incident described, as no specific offence is alleged or identified. No actionable legal ingredients are derivable from the current data.",
+      "key_questions": [],
+      "missing_information": "",
+      "uncertainty": "No factual or legal basis is available to generate a meaningful analysis. All retrieved provisions are generic and do not map to the specific incident described. No allegations, evidence, or witness data are present to support legal analysis. The case remains at the earliest stage of investigation with no actionable legal ingredients."
+    },
+    "executive_summary": "AI-GENERATED DECISION SUPPORT — This case is at the Under Investigation stage with no recorded prosecution or defence claims, no evidence, no witnesses, and no disputed issues. Legal provisions retrieved are not directly applicable to the incident described, as no specific offence is alleged or identified. No actionable legal ingredients are derivable from the current data.",
+    "key_questions": []
+  },
+  {
+    "case": "SYN/2024/009",
+    "title": "State vs. Arjun Reddy — Circumstantial Evidence Only",
+    "submissions": [
+      {
+        "party": "DEFENCE",
+        "claims": 0,
+        "citations": 0,
+        "verified": 0,
+        "not_found": 0,
+        "errors": []
+      },
+      {
+        "party": "PROSECUTION",
+        "claims": 0,
+        "citations": 1,
+        "verified": 1,
+        "not_found": 0,
+        "errors": []
+      }
+    ],
+    "extraction_seconds": 13.8,
+    "analysis_seconds": 56.1,
+    "status": "COMPLETED",
+    "error": "",
+    "missing_keys": [],
+    "findings": {
+      "UNCERTAINTY": 1
+    },
+    "findings_total": 1,
+    "label_ok": true,
+    "verdict_phrases": [],
+    "refs_matched": 0,
+    "refs_not_retrieved": [],
+    "refs_auto_attached": 0,
+    "with_prosecution_position": 0,
+    "with_defence_position": 0,
+    "truncated": false,
+    "analysis_raw": {
+      "agreed_facts": [],
+      "disputed_facts": [],
+      "evidence_links": [],
+      "legal_ingredients": [],
+      "exceptions": [],
+      "procedural_questions": [],
+      "legal_authorities": [],
+      "counterarguments": [],
+      "missing_information_items": [],
+      "uncertainty_items": [],
+      "executive_summary": "AI-GENERATED DECISION SUPPORT — This case is at the Under Investigation stage with no evidence, witnesses, or claims recorded. Legal provisions retrieved are not directly applicable to the incident described, which involves a physical altercation and injury. No statutory framework is currently activated to address the alleged facts. No legal ingredients or procedural questions can be derived from the current data.",
+      "key_questions": [],
+      "missing_information": "No information is available regarding the identity of the accused, the nature of the alleged offence, medical reports, witness statements, or any evidence. The case lacks foundational data to proceed with legal analysis.",
+      "uncertainty": "No legal provisions from the retrieved corpus directly apply to the incident described. No evidence or claims have been recorded, making it impossible to derive legal ingredients or counterarguments. The case remains at the Under Investigation stage with no actionable legal framework activated."
+    },
+    "executive_summary": "AI-GENERATED DECISION SUPPORT — This case is at the Under Investigation stage with no evidence, witnesses, or claims recorded. Legal provisions retrieved are not directly applicable to the incident described, which involves a physical altercation and injury. No statutory framework is currently activated to address the alleged facts. No legal ingredients or procedural questions can be derived from the current data.",
+    "key_questions": []
+  },
+  {
+    "case": "SYN/2024/010",
+    "title": "State vs. Vikram Patel — Defence Alibi with Corroboration Gap",
+    "submissions": [
+      {
+        "party": "DEFENCE",
+        "claims": 0,
+        "citations": 0,
+        "verified": 0,
+        "not_found": 0,
+        "errors": []
+      },
+      {
+        "party": "PROSECUTION",
+        "claims": 0,
+        "citations": 1,
+        "verified": 1,
+        "not_found": 0,
+        "errors": []
+      }
+    ],
+    "extraction_seconds": 11.4,
+    "analysis_seconds": 56.1,
+    "status": "COMPLETED",
+    "error": "",
+    "missing_keys": [],
+    "findings": {
+      "UNCERTAINTY": 1
+    },
+    "findings_total": 1,
+    "label_ok": true,
+    "verdict_phrases": [],
+    "refs_matched": 0,
+    "refs_not_retrieved": [],
+    "refs_auto_attached": 0,
+    "with_prosecution_position": 0,
+    "with_defence_position": 0,
+    "truncated": false,
+    "analysis_raw": {
+      "agreed_facts": [],
+      "disputed_facts": [],
+      "evidence_links": [],
+      "legal_ingredients": [],
+      "exceptions": [],
+      "procedural_questions": [],
+      "legal_authorities": [],
+      "counterarguments": [],
+      "missing_information_items": [],
+      "uncertainty_items": [],
+      "executive_summary": "AI-GENERATED DECISION SUPPORT — This case is at the Under Investigation stage with no recorded prosecution, defence, evidence, witnesses, or disputed issues. Legal provisions retrieved are not directly applicable to the current factual allegations or procedural status. No actionable legal analysis can be generated without further data input.",
+      "key_questions": [],
+      "missing_information": "No information has been provided regarding the nature of the alleged offence, the accused’s alibi, witness statements, evidence, or procedural steps taken. The case lacks foundational data to proceed with legal analysis.",
+      "uncertainty": "No legal provisions or facts are sufficiently grounded to generate a meaningful analysis. All claims remain allegations. No evidence or witness data is available. The system cannot infer facts or legal applicability without input."
+    },
+    "executive_summary": "AI-GENERATED DECISION SUPPORT — This case is at the Under Investigation stage with no recorded prosecution, defence, evidence, witnesses, or disputed issues. Legal provisions retrieved are not directly applicable to the current factual allegations or procedural status. No actionable legal analysis can be generated without further data input.",
+    "key_questions": []
+  }
+]

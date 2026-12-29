@@ -1,0 +1,29 @@
+{
+  "model": "qwen3-vl:4b-instruct",
+  "seconds": 112.1,
+  "prompt_tokens": 3236,
+  "output_tokens": 202,
+  "tokens_per_second": 35.8,
+  "done_reason": "stop",
+  "vram_gb": 4.32,
+  "total_gb": 4.32,
+  "json_parsed": true,
+  "missing_keys": [],
+  "cited_sections": [],
+  "invented_sections": [],
+  "label_ok": true,
+  "verdict_phrases": [],
+  "counts": {
+    "agreed_facts": 0,
+    "disputed_facts": 0,
+    "evidence_links": 0,
+    "legal_ingredients": 0,
+    "exceptions": 0,
+    "procedural_questions": 0,
+    "legal_authorities": 0,
+    "counterarguments": 0,
+    "missing_information_items": 0,
+    "uncertainty_items": 0,
+    "key_questions": 0
+  }
+}

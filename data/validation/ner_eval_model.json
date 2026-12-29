@@ -1,0 +1,69 @@
+{
+  "model": "dslim/bert-base-NER",
+  "recall": {
+    "person": 1.0,
+    "provision": 1.0,
+    "date": 1.0,
+    "case_number": 1.0
+  },
+  "counts": {
+    "person": [
+      20,
+      20
+    ],
+    "provision": [
+      10,
+      10
+    ],
+    "date": [
+      10,
+      10
+    ],
+    "case_number": [
+      10,
+      10
+    ]
+  },
+  "non_party_people": {
+    "case_001_simple_theft_clear_evidence": [
+      "Agarwal",
+      "Dinesh Agarwal"
+    ],
+    "case_002_missing_incomplete_evidence": [
+      "Malhotra",
+      "Suresh Malhotra"
+    ],
+    "case_003_conflicting_witness_accounts": [
+      "Malhotra",
+      "Suresh Malhotra"
+    ],
+    "case_004_disputed_identification_no_parade": [
+      "Bhatia",
+      "Mohan Bhatia"
+    ],
+    "case_005_incomplete_document_extraction": [
+      "Ashok Tiwari",
+      "Tiwari"
+    ],
+    "case_006_conflicting_dates": [
+      "Saxena",
+      "Vinod Saxena"
+    ],
+    "case_007_electronic_evidence_uncertain_provenance": [
+      "Malhotra",
+      "Suresh Malhotra"
+    ],
+    "case_008_alternative_explanations": [
+      "Mohan",
+      "Saxena",
+      "Vinod Saxena"
+    ],
+    "case_009_unsupported_prosecution_claim": [
+      "Kapoor"
+    ],
+    "case_010_defence_alibi_corroboration_gap": [
+      "Prakash Rao",
+      "Rao"
+    ]
+  }
+}

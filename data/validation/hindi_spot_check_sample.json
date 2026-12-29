@@ -1,0 +1,251 @@
+{
+  "seed": 20261212,
+  "quota": {
+    "BNS": 10,
+    "BNSS": 15,
+    "BSA": 5
+  },
+  "shortfall": 0,
+  "sample": [
+    {
+      "key": "BNS_178",
+      "id": 2890,
+      "act": "BNS",
+      "number": "178",
+      "source": "bns_hi.pdf p.72-73",
+      "words": 307
+    },
+    {
+      "key": "BNS_206",
+      "id": 2913,
+      "act": "BNS",
+      "number": "206",
+      "source": "bns_hi.pdf p.82-82",
+      "words": 134
+    },
+    {
+      "key": "BNS_193",
+      "id": 2901,
+      "act": "BNS",
+      "number": "193",
+      "source": "bns_hi.pdf p.78-79",
+      "words": 534
+    },
+    {
+      "key": "BNS_67",
+      "id": 2789,
+      "act": "BNS",
+      "number": "67",
+      "source": "bns_hi.pdf p.34-34",
+      "words": 84
+    },
+    {
+      "key": "BNS_105",
+      "id": 2824,
+      "act": "BNS",
+      "number": "105",
+      "source": "bns_hi.pdf p.47-48",
+      "words": 145
+    },
+    {
+      "key": "BNS_346",
+      "id": 3027,
+      "act": "BNS",
+      "number": "346",
+      "source": "bns_hi.pdf p.136-136",
+      "words": 67
+    },
+    {
+      "key": "BNS_260",
+      "id": 3665,
+      "act": "BNS",
+      "number": "260",
+      "source": "bns_hi.pdf p.99-100",
+      "words": 275
+    },
+    {
+      "key": "BNS_8",
+      "id": 2738,
+      "act": "BNS",
+      "number": "8",
+      "source": "bns_hi.pdf p.11-12",
+      "words": 715
+    },
+    {
+      "key": "BNS_56",
+      "id": 2779,
+      "act": "BNS",
+      "number": "56",
+      "source": "bns_hi.pdf p.28-28",
+      "words": 299
+    },
+    {
+      "key": "BNS_85",
+      "id": 2807,
+      "act": "BNS",
+      "number": "85",
+      "source": "bns_hi.pdf p.40-40",
+      "words": 40
+    },
+    {
+      "key": "BNSS_408",
+      "id": 3392,
+      "act": "BNSS",
+      "number": "408",
+      "source": "bnss_hi.pdf p.178-179",
+      "words": 129
+    },
+    {
+      "key": "BNSS_501",
+      "id": 3469,
+      "act": "BNSS",
+      "number": "501",
+      "source": "bnss_hi.pdf p.213-213",
+      "words": 106
+    },
+    {
+      "key": "BNSS_264",
+      "id": 3273,
+      "act": "BNSS",
+      "number": "264",
+      "source": "bnss_hi.pdf p.119-119",
+      "words": 26
+    },
+    {
+      "key": "BNSS_15",
+      "id": 3675,
+      "act": "BNSS",
+      "number": "15",
+      "source": "bnss_hi.pdf p.9-9",
+      "words": 87
+    },
+    {
+      "key": "BNSS_420",
+      "id": 3400,
+      "act": "BNSS",
+      "number": "420",
+      "source": "bnss_hi.pdf p.183-183",
+      "words": 50
+    },
+    {
+      "key": "BNSS_326",
+      "id": 3320,
+      "act": "BNSS",
+      "number": "326",
+      "source": "bnss_hi.pdf p.137-138",
+      "words": 95
+    },
+    {
+      "key": "BNSS_107",
+      "id": 3127,
+      "act": "BNSS",
+      "number": "107",
+      "source": "bnss_hi.pdf p.42-43",
+      "words": 504
+    },
+    {
+      "key": "BNSS_123",
+      "id": 3691,
+      "act": "BNSS",
+      "number": "123",
+      "source": "bnss_hi.pdf p.49-50",
+      "words": 69
+    },
+    {
+      "key": "BNSS_469",
+      "id": 3441,
+      "act": "BNSS",
+      "number": "469",
+      "source": "bnss_hi.pdf p.199-199",
+      "words": 107
+    },
+    {
+      "key": "BNSS_511",
+      "id": 3743,
+      "act": "BNSS",
+      "number": "511",
+      "source": "bnss_hi.pdf p.216-216",
+      "words": 168
+    },
+    {
+      "key": "BNSS_4",
+      "id": 3672,
+      "act": "BNSS",
+      "number": "4",
+      "source": "bnss_hi.pdf p.5-5",
+      "words": 81
+    },
+    {
+      "key": "BNSS_308",
+      "id": 3302,
+      "act": "BNSS",
+      "number": "308",
+      "source": "bnss_hi.pdf p.133-133",
+      "words": 158
+    },
+    {
+      "key": "BNSS_352",
+      "id": 3346,
+      "act": "BNSS",
+      "number": "352",
+      "source": "bnss_hi.pdf p.149-150",
+      "words": 135
+    },
+    {
+      "key": "BNSS_339",
+      "id": 3333,
+      "act": "BNSS",
+      "number": "339",
+      "source": "bnss_hi.pdf p.143-143",
+      "words": 116
+    },
+    {
+      "key": "BNSS_104",
+      "id": 3124,
+      "act": "BNSS",
+      "number": "104",
+      "source": "bnss_hi.pdf p.41-41",
+      "words": 125
+    },
+    {
+      "key": "BSA_28",
+      "id": 3523,
+      "act": "BSA",
+      "number": "28",
+      "source": "bsa_hi.pdf p.18-18",
+      "words": 115
+    },
+    {
+      "key": "BSA_160",
+      "id": 3754,
+      "act": "BSA",
+      "number": "160",
+      "source": "bsa_hi.pdf p.56-56",
+      "words": 56
+    },
+    {
+      "key": "BSA_56",
+      "id": 3547,
+      "act": "BSA",
+      "number": "56",
+      "source": "bsa_hi.pdf p.26-26",
+      "words": 16
+    },
+    {
+      "key": "BSA_16",
+      "id": 3514,
+      "act": "BSA",
+      "number": "16",
+      "source": "bsa_hi.pdf p.12-12",
+      "words": 186
+    },
+    {
+      "key": "BSA_104",
+      "id": 3592,
+      "act": "BSA",
+      "number": "104",
+      "source": "bsa_hi.pdf p.41-41",
+      "words": 171
+    }
+  ]
+}

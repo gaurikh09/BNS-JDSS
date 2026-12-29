@@ -1,0 +1,1712 @@
+{
+  "model": "bns-qwen25-7b",
+  "backend": "api",
+  "cases": 6,
+  "summary": {
+    "top5_hit_merged": 5,
+    "top5_hit_hindi_only": 5,
+    "top5_hit_english_only": 4,
+    "top5_hit_raw_text_no_llm": 4,
+    "top1_hit_merged": 4,
+    "mean_total_seconds": 287.4
+  },
+  "results": [
+    {
+      "id": "theft",
+      "offence": "चोरी (theft)",
+      "expected": [
+        "BNS 303"
+      ],
+      "language": {
+        "language": "hi",
+        "devanagari_share": 1.0
+      },
+      "injection_hits": 0,
+      "chars": 672,
+      "extraction_seconds": 66.4,
+      "hindi_check": {
+        "claims": 8,
+        "verified": 8,
+        "share": 1.0,
+        "reliable": true,
+        "mode": "hindi"
+      },
+      "claims": [
+        {
+          "claim_type": "FACTUAL",
+          "claim_text": "थाना प्रभारी महोदय, काल्पनिक नगर थाना।",
+          "claim_text_en": "Station Officer, Kindly, Calpnic Nagar Police Station.",
+          "source_passage": "थाना प्रभारी महोदय, काल्पनिक नगर थाना।",
+          "language": "hi",
+          "span_verified": true
+        },
+        {
+          "claim_type": "LEGAL_ARGUMENT",
+          "claim_text": "मेरा निवेदन है कि अज्ञात व्यक्ति के विरुद्ध चोरी का मामला दर्ज किया जाए और मेरा फोन बरामद कराया जाए।",
+          "claim_text_en": "I request that a case of theft against the unknown person be registered and my phone be seized.",
+          "source_passage": "मेरा निवेदन है कि अज्ञात व्यक्ति के विरुद्ध चोरी का मामला दर्ज किया जाए और मेरा फोन बरामद कराया जाए।",
+          "language": "hi",
+          "span_verified": true
+        },
+        {
+          "claim_type": "FACTUAL",
+          "claim_text": "दिनांक 12 मार्च 2026 की शाम लगभग 7 बजे मैं काल्पनिक बाज़ार की एक दुकान के बाहर खड़ा था।",
+          "claim_text_en": "On the evening of March 12, 2026, around 7 PM, I was standing outside the entrance of a shop in Calpnic Bazaar.",
+          "source_passage": "दिनांक 12 मार्च 2026 की शाम लगभग 7 बजे मैं काल्पनिक बाज़ार की एक दुकान के बाहर खड़ा था।",
+          "language": "hi",
+          "span_verified": true
+        },
+        {
+          "claim_type": "FACTUAL",
+          "claim_text": "मेरा नीले रंग का मोबाइल फोन मेरी जेब में था।",
+          "claim_text_en": "My mobile phone, which was blue in color, was in my pocket.",
+          "source_passage": "मेरा नीले रंग का मोबाइल फोन मेरी जेब में था।",
+          "language": "hi",
+          "span_verified": true
+        },
+        {
+          "claim_type": "FACTUAL",
+          "claim_text": "भीड़ का फायदा उठाकर एक अज्ञात व्यक्ति ने मेरी जेब से मेरा मोबाइल फोन निकाल लिया और तेज़ी से भाग गया।",
+          "claim_text_en": "Taking advantage of the crowd, an unknown person took my mobile phone from my pocket and quickly ran away.",
+          "source_passage": "भीड़ का फायदा उठाकर एक अज्ञात व्यक्ति ने मेरी जेब से मेरा मोबाइल फोन निकाल लिया और तेज़ी से भाग गया।",
+          "language": "hi",
+          "span_verified": true
+        },
+        {
+          "claim_type": "FACTUAL",
+          "claim_text": "मुझे बिना मेरी सहमति के मेरा फोन ले जाए जाने का तुरंत पता चल गया, परंतु आरोपी भीड़ में गायब हो गया।",
+          "claim_text_en": "I immediately realized that my phone was being taken without my consent, but the accused had disappeared into the crowd.",
+          "source_passage": "मुझे बिना मेरी सहमति के मेरा फोन ले जाए जाने का तुरंत पता चल गया, परंतु आरोपी भीड़ में गायब हो गया।",
+          "language": "hi",
+          "span_verified": true
+        },
+        {
+          "claim_type": "FACTUAL",
+          "claim_text": "फोन की अनुमानित कीमत पंद्रह हज़ार रुपये है।",
+          "claim_text_en": "The estimated value of the phone is fifteen thousand rupees.",
+          "source_passage": "फोन की अनुमानित कीमत पंद्रह हज़ार रुपये है।",
+          "language": "hi",
+          "span_verified": true
+        },
+        {
+          "claim_type": "FACTUAL",
+          "claim_text": "दुकान के बाहर लगे कैमरे में यह घटना दर्ज हो सकती है।",
+          "claim_text_en": "This incident could be recorded in the cameras installed outside the shop.",
+          "source_passage": "दुकान के बाहर लगे कैमरे में यह घटना दर्ज हो सकती है।",
+          "language": "hi",
+          "span_verified": true
+        }
+      ],
+      "retrieval_seconds": 374.5,
+      "queries": {
+        "hindi": "मेरा निवेदन है कि अज्ञात व्यक्ति के विरुद्ध चोरी का मामला दर्ज किया जाए और मेरा फोन बरामद कराया जाए। दिनांक 12 मार्च 2026 की शाम लगभग 7 बजे मैं काल्पनिक बाज़ार की एक दुकान के बाहर खड़ा था। मेरा नीले रंग का मोबाइल फोन मेरी जेब में था। भीड़ का फायदा उठाकर एक अज्ञात व्यक्ति ने मेरी जेब से मेरा मोबाइल फोन निकाल लिया और तेज़ी से भाग गया। मुझे बिना मेरी सहमति के मेरा फोन ले जाए जाने का तुरंत पता चल गया, परंतु आरोपी भीड़ में गायब हो गया।",
+        "english": "Station Officer, Kindly, Calpnic Nagar Police Station. I request that a case of theft against the unknown person be registered and my phone be seized. On the evening of March 12, 2026, around 7 PM, I was standing outside the entrance of a shop in Calpnic Bazaar. My mobile phone, which was blue in color, was in my pocket. Taking advantage of the crowd, an unknown person took my mobile phone from my pocket and quickly ran away. I immediately realized that my phone was being taken without my consent, but the accused had disappeared into the crowd. The estimated value of the phone is fifteen thousand rupees. This incident could be recorded in the cameras installed outside the shop."
+      },
+      "top5_merged": [
+        {
+          "rank": 1,
+          "act": "BNS",
+          "section": "303",
+          "heading": "Theft",
+          "score": 0.857,
+          "matched_by": [
+            "hindi",
+            "english"
+          ]
+        },
+        {
+          "rank": 2,
+          "act": "BNSS",
+          "section": "499",
+          "heading": "PAYMENT   TO   INNOCENT   PURCHASER   OF   MONEY   FOUND",
+          "score": 0.936,
+          "matched_by": [
+            "hindi",
+            "english"
+          ]
+        },
+        {
+          "rank": 3,
+          "act": "BNSS",
+          "section": "106",
+          "heading": "POWER OF POLICE OFFICER TO SEIZE CERTAIN PROPERLY",
+          "score": 0.809,
+          "matched_by": [
+            "hindi",
+            "english"
+          ]
+        },
+        {
+          "rank": 4,
+          "act": "BNSS",
+          "section": "503",
+          "heading": "PROCEDURE BY POLICE UPON SEIZURE OF PROPERTY",
+          "score": 0.796,
+          "matched_by": [
+            "hindi",
+            "english"
+          ]
+        },
+        {
+          "rank": 5,
+          "act": "BNS",
+          "section": "314",
+          "heading": "Dishonest misappropriation of property",
+          "score": 0.849,
+          "matched_by": [
+            "hindi",
+            "english"
+          ]
+        }
+      ],
+      "top5_hindi_only": [
+        {
+          "rank": 1,
+          "act": "BNSS",
+          "section": "499",
+          "heading": "PAYMENT   TO   INNOCENT   PURCHASER   OF   MONEY   FOUND",
+          "score": 0.936,
+          "matched_by": null
+        },
+        {
+          "rank": 2,
+          "act": "BNS",
+          "section": "303",
+          "heading": "Theft",
+          "score": 0.857,
+          "matched_by": null
+        },
+        {
+          "rank": 3,
+          "act": "BNS",
+          "section": "314",
+          "heading": "Dishonest misappropriation of property",
+          "score": 0.849,
+          "matched_by": null
+        },
+        {
+          "rank": 4,
+          "act": "BSA",
+          "section": "119",
+          "heading": "Court may presume existence of certain facts",
+          "score": 0.849,
+          "matched_by": null
+        },
+        {
+          "rank": 5,
+          "act": "BNSS",
+          "section": "119",
+          "heading": "NOTICE OF FORFEITURE OF PROPERTY",
+          "score": 0.818,
+          "matched_by": null
+        }
+      ],
+      "top5_english_only": [
+        {
+          "rank": 1,
+          "act": "BNSS",
+          "section": "106",
+          "heading": "POWER OF POLICE OFFICER TO SEIZE CERTAIN PROPERLY",
+          "score": 0.733,
+          "matched_by": null
+        },
+        {
+          "rank": 2,
+          "act": "BNSS",
+          "section": "505",
+          "heading": "POWER TO SELL PERISHABLE PROPERTY",
+          "score": 0.654,
+          "matched_by": null
+        },
+        {
+          "rank": 3,
+          "act": "BNS",
+          "section": "303",
+          "heading": "Theft",
+          "score": 0.653,
+          "matched_by": null
+        },
+        {
+          "rank": 4,
+          "act": "BNSS",
+          "section": "185",
+          "heading": "SEARCH BY POLICE OFFICER",
+          "score": 0.651,
+          "matched_by": null
+        },
+        {
+          "rank": 5,
+          "act": "BNSS",
+          "section": "499",
+          "heading": "PAYMENT   TO   INNOCENT   PURCHASER   OF   MONEY   FOUND",
+          "score": 0.642,
+          "matched_by": null
+        }
+      ],
+      "top5_raw_text_no_llm": [
+        {
+          "rank": 1,
+          "act": "BNSS",
+          "section": "499",
+          "heading": "PAYMENT   TO   INNOCENT   PURCHASER   OF   MONEY   FOUND",
+          "score": 0.938,
+          "matched_by": null
+        },
+        {
+          "rank": 2,
+          "act": "BNSS",
+          "section": "233",
+          "heading": "PROCEDURE TO BE FOLLOWED WHEN THERE IS A COMPLAINT",
+          "score": 0.839,
+          "matched_by": null
+        },
+        {
+          "rank": 3,
+          "act": "BNSS",
+          "section": "106",
+          "heading": "POWER OF POLICE OFFICER TO SEIZE CERTAIN PROPERLY",
+          "score": 0.815,
+          "matched_by": null
+        },
+        {
+          "rank": 4,
+          "act": "BSA",
+          "section": "119",
+          "heading": "Court may presume existence of certain facts",
+          "score": 0.804,
+          "matched_by": null
+        },
+        {
+          "rank": 5,
+          "act": "BNS",
+          "section": "309",
+          "heading": "Robbery",
+          "score": 0.803,
+          "matched_by": null
+        }
+      ],
+      "expected_rank": {
+        "merged": 1,
+        "hindi_only": 2,
+        "english_only": 3,
+        "raw_text_no_llm": 6
+      },
+      "total_seconds": 472.7,
+      "fidelity_judgement": "Hindi claims: faithful. All 8 are verbatim sentences of the complaint (span-verified 8/8). One 'claim' is only the address line ('थाना प्रभारी महोदय, काल्पनिक नगर थाना।'). English glosses: mostly right, two errors: 'काल्पनिक' rendered as a place name 'Calpnic' instead of 'fictional', and 'फोन बरामद कराया जाए' (recover the phone) rendered as 'phone be seized'."
+    },
+    {
+      "id": "murder",
+      "offence": "हत्या (murder)",
+      "expected": [
+        "BNS 103",
+        "BNS 101"
+      ],
+      "language": {
+        "language": "hi",
+        "devanagari_share": 1.0
+      },
+      "injection_hits": 0,
+      "chars": 604,
+      "extraction_seconds": 80.6,
+      "hindi_check": {
+        "claims": 9,
+        "verified": 9,
+        "share": 1.0,
+        "reliable": true,
+        "mode": "hindi"
+      },
+      "claims": [
+        {
+          "claim_type": "FACTUAL",
+          "claim_text": "प्रथम सूचना रिपोर्ट (काल्पनिक)",
+          "claim_text_en": "First Information Report (fictional)",
+          "source_passage": "प्रथम सूचना रिपोर्ट (काल्पनिक)",
+          "language": "hi",
+          "span_verified": true
+        },
+        {
+          "claim_type": "FACTUAL",
+          "claim_text": "सूचना देने वाला: काल्पनिक व्यक्ति 'ख'",
+          "claim_text_en": "Person giving information: fictional person 'kh'",
+          "source_passage": "सूचना देने वाला: काल्पनिक व्यक्ति 'ख'",
+          "language": "hi",
+          "span_verified": true
+        },
+        {
+          "claim_type": "FACTUAL",
+          "claim_text": "घटना का स्थान: काल्पनिक गाँव का खेत",
+          "claim_text_en": "Place of incident: field in fictional village",
+          "source_passage": "घटना का स्थान: काल्पनिक गाँव का खेत",
+          "language": "hi",
+          "span_verified": true
+        },
+        {
+          "claim_type": "FACTUAL",
+          "claim_text": "दिनांक 5 अप्रैल 2026 को सुबह लगभग 6 बजे मैंने देखा कि मेरे बड़े भाई 'ग' खेत में खून से लथपथ पड़े हैं",
+          "claim_text_en": "On the morning of April 5, 2026, around 6 AM, I saw my elder brother 'g' lying unconscious in the field with blood",
+          "source_passage": "दिनांक 5 अप्रैल 2026 को सुबह लगभग 6 बजे मैंने देखा कि मेरे बड़े भाई 'ग' खेत में खून से लथपथ पड़े हैं",
+          "language": "hi",
+          "span_verified": true
+        },
+        {
+          "claim_type": "FACTUAL",
+          "claim_text": "पास ही गाँव का एक व्यक्ति 'घ' हाथ में कुल्हाड़ी लिए खड़ा था",
+          "claim_text_en": "A person from the nearby village 'gh' was standing there with a sickle in his hand",
+          "source_passage": "पास ही गाँव का एक व्यक्ति 'घ' हाथ में कुल्हाड़ी लिए खड़ा था",
+          "language": "hi",
+          "span_verified": true
+        },
+        {
+          "claim_type": "FACTUAL",
+          "claim_text": "मैंने 'घ' को पहले भी मेरे भाई से ज़मीन के विवाद पर यह कहते सुना था कि 'मैं तुझे जान से मार दूँगा'",
+          "claim_text_en": "'gh' had previously told me that he would kill my brother 'g' with his own hands",
+          "source_passage": "मैंने 'घ' को पहले भी मेरे भाई से ज़मीन के विवाद पर यह कहते सुना था कि 'मैं तुझे जान से मार दूँगा'",
+          "language": "hi",
+          "span_verified": true
+        },
+        {
+          "claim_type": "FACTUAL",
+          "claim_text": "गवाह 'च' ने बताया कि उसने 'घ' को कुल्हाड़ी से मेरे भाई पर कई वार करते हुए देखा",
+          "claim_text_en": "Witness 'ch' said that he had seen 'gh' hit my brother 'g' with a sickle several times",
+          "source_passage": "गवाह 'च' ने बताया कि उसने 'घ' को कुल्हाड़ी से मेरे भाई पर कई वार करते हुए देखा",
+          "language": "hi",
+          "span_verified": true
+        },
+        {
+          "claim_type": "FACTUAL",
+          "claim_text": "मेरा आरोप है कि 'घ' ने जानबूझकर मेरे भाई की हत्या की है",
+          "claim_text_en": "My accusation is that 'gh' has murdered my brother 'g' with premeditation",
+          "source_passage": "मेरा आरोप है कि 'घ' ने जानबूझकर मेरे भाई की हत्या की है",
+          "language": "hi",
+          "span_verified": true
+        },
+        {
+          "claim_type": "LEGAL_ARGUMENT",
+          "claim_text": "आरोपी के विरुद्ध हत्या का मामला दर्ज कर कठोर कार्रवाई की जाए",
+          "claim_text_en": "A harsh prosecution should be carried out against the accused for the murder case against the accused",
+          "source_passage": "आरोपी के विरुद्ध हत्या का मामला दर्ज कर कठोर कार्रवाई की जाए",
+          "language": "hi",
+          "span_verified": true
+        }
+      ],
+      "retrieval_seconds": 415.0,
+      "queries": {
+        "hindi": "दिनांक 5 अप्रैल 2026 को सुबह लगभग 6 बजे मैंने देखा कि मेरे बड़े भाई 'ग' खेत में खून से लथपथ पड़े हैं पास ही गाँव का एक व्यक्ति 'घ' हाथ में कुल्हाड़ी लिए खड़ा था मैंने 'घ' को पहले भी मेरे भाई से ज़मीन के विवाद पर यह कहते सुना था कि 'मैं तुझे जान से मार दूँगा' गवाह 'च' ने बताया कि उसने 'घ' को कुल्हाड़ी से मेरे भाई पर कई वार करते हुए देखा मेरा आरोप है कि 'घ' ने जानबूझकर मेरे भाई की हत्या की है",
+        "english": "First Information Report (fictional) Person giving information: fictional person 'kh' Place of incident: field in fictional village On the morning of April 5, 2026, around 6 AM, I saw my elder brother 'g' lying unconscious in the field with blood A person from the nearby village 'gh' was standing there with a sickle in his hand 'gh' had previously told me that he would kill my brother 'g' with his own hands Witness 'ch' said that he had seen 'gh' hit my brother 'g' with a sickle several times My accusation is that 'gh' has murdered my brother 'g' with premeditation"
+      },
+      "top5_merged": [
+        {
+          "rank": 1,
+          "act": "BNSS",
+          "section": "238",
+          "heading": "EFFECT OF ERRORS",
+          "score": 0.855,
+          "matched_by": [
+            "hindi",
+            "english"
+          ]
+        },
+        {
+          "rank": 2,
+          "act": "BSA",
+          "section": "26",
+          "heading": "Cases in which statement of relevant fact by person who is dead or cannot be found, etc",
+          "score": 0.855,
+          "matched_by": [
+            "hindi",
+            "english"
+          ]
+        },
+        {
+          "rank": 3,
+          "act": "BNS",
+          "section": "101",
+          "heading": "Murder",
+          "score": 0.851,
+          "matched_by": [
+            "hindi",
+            "english"
+          ]
+        },
+        {
+          "rank": 4,
+          "act": "BSA",
+          "section": "12",
+          "heading": "Facts showing existence of state of mind, or of body or bodily feeling",
+          "score": 0.815,
+          "matched_by": [
+            "hindi",
+            "english"
+          ]
+        },
+        {
+          "rank": 5,
+          "act": "BNS",
+          "section": "100",
+          "heading": "Culpable homicide",
+          "score": 0.828,
+          "matched_by": [
+            "hindi",
+            "english"
+          ]
+        }
+      ],
+      "top5_hindi_only": [
+        {
+          "rank": 1,
+          "act": "BNSS",
+          "section": "238",
+          "heading": "EFFECT OF ERRORS",
+          "score": 0.855,
+          "matched_by": null
+        },
+        {
+          "rank": 2,
+          "act": "BSA",
+          "section": "26",
+          "heading": "Cases in which statement of relevant fact by person who is dead or cannot be found, etc",
+          "score": 0.855,
+          "matched_by": null
+        },
+        {
+          "rank": 3,
+          "act": "BNS",
+          "section": "101",
+          "heading": "Murder",
+          "score": 0.851,
+          "matched_by": null
+        },
+        {
+          "rank": 4,
+          "act": "BSA",
+          "section": "147",
+          "heading": "Evidence as to matters in writing",
+          "score": 0.836,
+          "matched_by": null
+        },
+        {
+          "rank": 5,
+          "act": "BNS",
+          "section": "100",
+          "heading": "Culpable homicide",
+          "score": 0.828,
+          "matched_by": null
+        }
+      ],
+      "top5_english_only": [
+        {
+          "rank": 1,
+          "act": "BNS",
+          "section": "212",
+          "heading": "Furnishing false information",
+          "score": 0.74,
+          "matched_by": null
+        },
+        {
+          "rank": 2,
+          "act": "BNSS",
+          "section": "238",
+          "heading": "EFFECT OF ERRORS",
+          "score": 0.631,
+          "matched_by": null
+        },
+        {
+          "rank": 3,
+          "act": "BNSS",
+          "section": "34",
+          "heading": "DUTY OF OFFICERS EMPLOYED IN CONNECTION WITH AFFAIRS OF A",
+          "score": 0.624,
+          "matched_by": null
+        },
+        {
+          "rank": 4,
+          "act": "BNS",
+          "section": "217",
+          "heading": "False information, with intent to cause public servant to use his lawful power to injury of another person",
+          "score": 0.622,
+          "matched_by": null
+        },
+        {
+          "rank": 5,
+          "act": "BNSS",
+          "section": "176",
+          "heading": "PROCEDURE FOR INVESTIGATION",
+          "score": 0.602,
+          "matched_by": null
+        }
+      ],
+      "top5_raw_text_no_llm": [
+        {
+          "rank": 1,
+          "act": "BSA",
+          "section": "12",
+          "heading": "Facts showing existence of state of mind, or of body or bodily feeling",
+          "score": 0.873,
+          "matched_by": null
+        },
+        {
+          "rank": 2,
+          "act": "BSA",
+          "section": "26",
+          "heading": "Cases in which statement of relevant fact by person who is dead or cannot be found, etc",
+          "score": 0.862,
+          "matched_by": null
+        },
+        {
+          "rank": 3,
+          "act": "BNS",
+          "section": "101",
+          "heading": "Murder",
+          "score": 0.861,
+          "matched_by": null
+        },
+        {
+          "rank": 4,
+          "act": "BNS",
+          "section": "212",
+          "heading": "Furnishing false information",
+          "score": 0.859,
+          "matched_by": null
+        },
+        {
+          "rank": 5,
+          "act": "BNS",
+          "section": "100",
+          "heading": "Culpable homicide",
+          "score": 0.815,
+          "matched_by": null
+        }
+      ],
+      "expected_rank": {
+        "merged": 3,
+        "hindi_only": 3,
+        "english_only": 14,
+        "raw_text_no_llm": 3
+      },
+      "total_seconds": 583.8,
+      "fidelity_judgement": "Hindi claims: faithful and complete (9/9 verbatim), but 3 of the 9 are header lines (FIR title, informant, place), not claims. English glosses: NOT reliable. 'कुल्हाड़ी' (axe) became 'sickle' twice; 'खून से लथपथ' gained an invented 'unconscious'; 'heard him say to my brother I will kill you' became 'he told me he would kill my brother with his own hands'; 'जानबूझकर' (intentionally) became 'with premeditation'."
+    },
+    {
+      "id": "cheating",
+      "offence": "धोखाधड़ी (cheating)",
+      "expected": [
+        "BNS 318"
+      ],
+      "language": {
+        "language": "hi",
+        "devanagari_share": 1.0
+      },
+      "injection_hits": 0,
+      "chars": 529,
+      "extraction_seconds": 44.0,
+      "hindi_check": {
+        "claims": 5,
+        "verified": 5,
+        "share": 1.0,
+        "reliable": true,
+        "mode": "hindi"
+      },
+      "claims": [
+        {
+          "claim_type": "FACTUAL",
+          "claim_text": "मैंने दिनांक 20 जनवरी 2026 को उसे आठ लाख रुपये दे दिए।",
+          "claim_text_en": "I gave him eight lakh rupees on January 20, 2026.",
+          "source_passage": "मैंने दिनांक 20 जनवरी 2026 को उसे आठ लाख रुपये दे दिए।",
+          "language": "hi",
+          "span_verified": true
+        },
+        {
+          "claim_type": "FACTUAL",
+          "claim_text": "आरोपी ने मुझे धोखा देकर बेईमानी से मेरी रकम हड़प ली और अब फोन उठाना बंद कर दिया है।",
+          "claim_text_en": "The accused cheated me and stole my money through fraud, and now he has stopped answering the phone.",
+          "source_passage": "आरोपी ने मुझे धोखा देकर बेईमानी से मेरी रकम हड़प ली और अब फोन उठाना बंद कर दिया है।",
+          "language": "hi",
+          "span_verified": true
+        },
+        {
+          "claim_type": "FACTUAL",
+          "claim_text": "आरोपी 'ज' ने मुझे बताया कि वह एक प्लॉट का मालिक है और उसे बेचना चाहता है।",
+          "claim_text_en": "The accused 'J' told me that he is the owner of a plot and wants to sell it.",
+          "source_passage": "आरोपी 'ज' ने मुझे बताया कि वह एक प्लॉट का मालिक है और उसे बेचना चाहता है।",
+          "language": "hi",
+          "span_verified": true
+        },
+        {
+          "claim_type": "FACTUAL",
+          "claim_text": "मेरे पास बैंक हस्तांतरण की रसीद और जाली अनुबंध की प्रति है।",
+          "claim_text_en": "I have a bank transfer receipt and a copy of the agreement for the plot.",
+          "source_passage": "मेरे पास बैंक हस्तांतरण की रसीद और जाली अनुबंध की प्रति है।",
+          "language": "hi",
+          "span_verified": true
+        },
+        {
+          "claim_type": "LEGAL_ARGUMENT",
+          "claim_text": "आरोपी के विरुद्ध धोखाधड़ी का मामला दर्ज किया जाए।",
+          "claim_text_en": "A case of cheating against the accused should be registered.",
+          "source_passage": "आरोपी के विरुद्ध धोखाधड़ी का मामला दर्ज किया जाए।",
+          "language": "hi",
+          "span_verified": true
+        }
+      ],
+      "retrieval_seconds": 107.2,
+      "queries": {
+        "hindi": "मैंने दिनांक 20 जनवरी 2026 को उसे आठ लाख रुपये दे दिए। आरोपी ने मुझे धोखा देकर बेईमानी से मेरी रकम हड़प ली और अब फोन उठाना बंद कर दिया है। आरोपी 'ज' ने मुझे बताया कि वह एक प्लॉट का मालिक है और उसे बेचना चाहता है। मेरे पास बैंक हस्तांतरण की रसीद और जाली अनुबंध की प्रति है। आरोपी के विरुद्ध धोखाधड़ी का मामला दर्ज किया जाए।",
+        "english": "I gave him eight lakh rupees on January 20, 2026. The accused cheated me and stole my money through fraud, and now he has stopped answering the phone. The accused 'J' told me that he is the owner of a plot and wants to sell it. I have a bank transfer receipt and a copy of the agreement for the plot. A case of cheating against the accused should be registered."
+      },
+      "top5_merged": [
+        {
+          "rank": 1,
+          "act": "BNS",
+          "section": "318",
+          "heading": "Cheating",
+          "score": 0.821,
+          "matched_by": [
+            "hindi",
+            "english"
+          ]
+        },
+        {
+          "rank": 2,
+          "act": "BNS",
+          "section": "335",
+          "heading": "Making a false document",
+          "score": 0.839,
+          "matched_by": [
+            "hindi",
+            "english"
+          ]
+        },
+        {
+          "rank": 3,
+          "act": "BNS",
+          "section": "308",
+          "heading": "Extortion",
+          "score": 0.81,
+          "matched_by": [
+            "hindi",
+            "english"
+          ]
+        },
+        {
+          "rank": 4,
+          "act": "BNS",
+          "section": "322",
+          "heading": "Dishonest or fraudulent execution of deed of transfer containing false statement of consideration",
+          "score": 0.801,
+          "matched_by": [
+            "hindi",
+            "english"
+          ]
+        },
+        {
+          "rank": 5,
+          "act": "BNS",
+          "section": "314",
+          "heading": "Dishonest misappropriation of property",
+          "score": 0.764,
+          "matched_by": [
+            "hindi",
+            "english"
+          ]
+        }
+      ],
+      "top5_hindi_only": [
+        {
+          "rank": 1,
+          "act": "BNS",
+          "section": "335",
+          "heading": "Making a false document",
+          "score": 0.839,
+          "matched_by": null
+        },
+        {
+          "rank": 2,
+          "act": "BNS",
+          "section": "318",
+          "heading": "Cheating",
+          "score": 0.821,
+          "matched_by": null
+        },
+        {
+          "rank": 3,
+          "act": "BNS",
+          "section": "308",
+          "heading": "Extortion",
+          "score": 0.81,
+          "matched_by": null
+        },
+        {
+          "rank": 4,
+          "act": "BNS",
+          "section": "322",
+          "heading": "Dishonest or fraudulent execution of deed of transfer containing false statement of consideration",
+          "score": 0.801,
+          "matched_by": null
+        },
+        {
+          "rank": 5,
+          "act": "BNS",
+          "section": "323",
+          "heading": "Dishonest or fraudulent removal or concealment of property",
+          "score": 0.778,
+          "matched_by": null
+        }
+      ],
+      "top5_english_only": [
+        {
+          "rank": 1,
+          "act": "BNS",
+          "section": "318",
+          "heading": "Cheating",
+          "score": 0.754,
+          "matched_by": null
+        },
+        {
+          "rank": 2,
+          "act": "BSA",
+          "section": "6",
+          "heading": "Motive, preparation and previous or subsequent conduct",
+          "score": 0.719,
+          "matched_by": null
+        },
+        {
+          "rank": 3,
+          "act": "BNSS",
+          "section": "202",
+          "heading": "OFFENCES",
+          "score": 0.689,
+          "matched_by": null
+        },
+        {
+          "rank": 4,
+          "act": "BNSS",
+          "section": "238",
+          "heading": "EFFECT OF ERRORS",
+          "score": 0.687,
+          "matched_by": null
+        },
+        {
+          "rank": 5,
+          "act": "BSA",
+          "section": "19",
+          "heading": "Proof of admissions against persons making them, and by or on their behalf",
+          "score": 0.671,
+          "matched_by": null
+        }
+      ],
+      "top5_raw_text_no_llm": [
+        {
+          "rank": 1,
+          "act": "BNS",
+          "section": "335",
+          "heading": "Making a false document",
+          "score": 0.905,
+          "matched_by": null
+        },
+        {
+          "rank": 2,
+          "act": "BNS",
+          "section": "322",
+          "heading": "Dishonest or fraudulent execution of deed of transfer containing false statement of consideration",
+          "score": 0.816,
+          "matched_by": null
+        },
+        {
+          "rank": 3,
+          "act": "BNS",
+          "section": "244",
+          "heading": "Fraudulent claim to property to prevent its seizure as forfeited or in execution",
+          "score": 0.8,
+          "matched_by": null
+        },
+        {
+          "rank": 4,
+          "act": "BNS",
+          "section": "318",
+          "heading": "Cheating",
+          "score": 0.799,
+          "matched_by": null
+        },
+        {
+          "rank": 5,
+          "act": "BNSS",
+          "section": "233",
+          "heading": "PROCEDURE TO BE FOLLOWED WHEN THERE IS A COMPLAINT",
+          "score": 0.797,
+          "matched_by": null
+        }
+      ],
+      "expected_rank": {
+        "merged": 1,
+        "hindi_only": 2,
+        "english_only": 1,
+        "raw_text_no_llm": 4
+      },
+      "total_seconds": 159.6,
+      "fidelity_judgement": "Hindi claims: verbatim (5/5) but INCOMPLETE. The key deception fact ('बाद में पता चला कि वह प्लॉट आरोपी का है ही नहीं और उसके जाली कागज़ात बनाए गए थे') was not extracted. English gloss of 'जाली अनुबंध की प्रति' dropped 'forged' ('a copy of the agreement for the plot'), which removes the point of the evidence."
+    },
+    {
+      "id": "hurt",
+      "offence": "जानबूझकर चोट पहुँचाना (voluntarily causing hurt)",
+      "expected": [
+        "BNS 115"
+      ],
+      "language": {
+        "language": "hi",
+        "devanagari_share": 1.0
+      },
+      "injection_hits": 0,
+      "chars": 491,
+      "extraction_seconds": 45.3,
+      "hindi_check": {
+        "claims": 6,
+        "verified": 6,
+        "share": 1.0,
+        "reliable": true,
+        "mode": "hindi"
+      },
+      "claims": [
+        {
+          "claim_type": "FACTUAL",
+          "claim_text": "मैं, काल्पनिक व्यक्ति 'झ', यह शिकायत करता हूँ कि दिनांक 2 मई 2026 को रात लगभग 9 बजे मेरे पड़ोसी 'ट' ने पानी की नाली को लेकर हुए विवाद में मुझे गली में रोककर गाली-गलौज की और लाठी से मेरे बाएँ हाथ पर वार किया।",
+          "claim_text_en": "I, the fictitious person 'Jh', complain that on May 2, 2026, around 9 PM, my neighbor 'T' quarreled with me over a water pipe in the street, held me back, and hit me with a stick on my left hand.",
+          "source_passage": "मैं, काल्पनिक व्यक्ति 'झ', यह शिकायत करता हूँ कि दिनांक 2 मई 2026 को रात लगभग 9 बजे मेरे पड़ोसी 'ट' ने पानी की नाली को लेकर हुए विवाद में मुझे गली में रोककर गाली-गलौज की और लाठी से मेरे बाएँ हाथ पर वार किया।",
+          "language": "hi",
+          "span_verified": true
+        },
+        {
+          "claim_type": "FACTUAL",
+          "claim_text": "इससे मेरे हाथ में गंभीर चोट आई और सूजन आ गई।",
+          "claim_text_en": "As a result, I suffered a serious injury and swelling in my hand.",
+          "source_passage": "इससे मेरे हाथ में गंभीर चोट आई और सूजन आ गई।",
+          "language": "hi",
+          "span_verified": true
+        },
+        {
+          "claim_type": "FACTUAL",
+          "claim_text": "मैं सरकारी अस्पताल गया जहाँ डॉक्टर ने चोट की जाँच कर मेडिकल रिपोर्ट बनाई।",
+          "claim_text_en": "I went to a government hospital where a doctor made a medical report after checking the injury.",
+          "source_passage": "मैं सरकारी अस्पताल गया जहाँ डॉक्टर ने चोट की जाँच कर मेडिकल रिपोर्ट बनाई।",
+          "language": "hi",
+          "span_verified": true
+        },
+        {
+          "claim_type": "FACTUAL",
+          "claim_text": "मेरी पत्नी 'ठ' इस घटना की चश्मदीद गवाह है।",
+          "claim_text_en": "My wife 'Th' is an eyewitness to this incident.",
+          "source_passage": "मेरी पत्नी 'ठ' इस घटना की चश्मदीद गवाह है।",
+          "language": "hi",
+          "span_verified": true
+        },
+        {
+          "claim_type": "LEGAL_ARGUMENT",
+          "claim_text": "आरोपी ने मुझे जानबूझकर चोट पहुँचाई है।",
+          "claim_text_en": "The accused deliberately inflicted the injury on me.",
+          "source_passage": "आरोपी ने मुझे जानबूझकर चोट पहुँचाई है।",
+          "language": "hi",
+          "span_verified": true
+        },
+        {
+          "claim_type": "RELIEF_SOUGHT",
+          "claim_text": "मेरा निवेदन है कि आरोपी के विरुद्ध कानूनी कार्रवाई की जाए।",
+          "claim_text_en": "I request that legal action be taken against the accused.",
+          "source_passage": "मेरा निवेदन है कि आरोपी के विरुद्ध कानूनी कार्रवाई की जाए।",
+          "language": "hi",
+          "span_verified": true
+        }
+      ],
+      "retrieval_seconds": 141.7,
+      "queries": {
+        "hindi": "मैं, काल्पनिक व्यक्ति 'झ', यह शिकायत करता हूँ कि दिनांक 2 मई 2026 को रात लगभग 9 बजे मेरे पड़ोसी 'ट' ने पानी की नाली को लेकर हुए विवाद में मु इससे मेरे हाथ में गंभीर चोट आई और सूजन आ गई। मैं सरकारी अस्पताल गया जहाँ डॉक्टर ने चोट की जाँच कर मेडिकल रिपोर्ट बनाई। मेरी पत्नी 'ठ' इस घटना की चश्मदीद गवाह है। मेरा निवेदन है कि आरोपी के विरुद्ध कानूनी कार्रवाई की जाए।",
+        "english": "I, the fictitious person 'Jh', complain that on May 2, 2026, around 9 PM, my neighbor 'T' quarreled with me over a water pipe in the street, held me b As a result, I suffered a serious injury and swelling in my hand. I went to a government hospital where a doctor made a medical report after checking the injury. My wife 'Th' is an eyewitness to this incident. The accused deliberately inflicted the injury on me. I request that legal action be taken against the accused."
+      },
+      "top5_merged": [
+        {
+          "rank": 1,
+          "act": "BNSS",
+          "section": "166",
+          "heading": "DISPUTE CONCERNING RIGHT OF USE OF LAND OR WATER",
+          "score": 0.861,
+          "matched_by": [
+            "hindi",
+            "english"
+          ]
+        },
+        {
+          "rank": 2,
+          "act": "BSA",
+          "section": "12",
+          "heading": "Facts showing existence of state of mind, or of body or bodily feeling",
+          "score": 0.861,
+          "matched_by": [
+            "hindi",
+            "english"
+          ]
+        },
+        {
+          "rank": 3,
+          "act": "BNSS",
+          "section": "308",
+          "heading": "EVIDENCE TO BE TAKEN IN PRESENCE OF ACCUSED",
+          "score": 0.814,
+          "matched_by": [
+            "hindi",
+            "english"
+          ]
+        },
+        {
+          "rank": 4,
+          "act": "BSA",
+          "section": "147",
+          "heading": "Evidence as to matters in writing",
+          "score": 0.882,
+          "matched_by": [
+            "hindi",
+            "english"
+          ]
+        },
+        {
+          "rank": 5,
+          "act": "BNS",
+          "section": "118",
+          "heading": "Voluntarily causing hurt or grievous hurt by dangerous weapons or means",
+          "score": 0.784,
+          "matched_by": [
+            "hindi",
+            "english"
+          ]
+        }
+      ],
+      "top5_hindi_only": [
+        {
+          "rank": 1,
+          "act": "BSA",
+          "section": "147",
+          "heading": "Evidence as to matters in writing",
+          "score": 0.882,
+          "matched_by": null
+        },
+        {
+          "rank": 2,
+          "act": "BNSS",
+          "section": "166",
+          "heading": "DISPUTE CONCERNING RIGHT OF USE OF LAND OR WATER",
+          "score": 0.861,
+          "matched_by": null
+        },
+        {
+          "rank": 3,
+          "act": "BSA",
+          "section": "12",
+          "heading": "Facts showing existence of state of mind, or of body or bodily feeling",
+          "score": 0.861,
+          "matched_by": null
+        },
+        {
+          "rank": 4,
+          "act": "BSA",
+          "section": "126",
+          "heading": "Competency of husband and wife as witnesses in certain cases",
+          "score": 0.851,
+          "matched_by": null
+        },
+        {
+          "rank": 5,
+          "act": "BNSS",
+          "section": "216",
+          "heading": "PROCEDURE FOR WITNESSES IN CASE OF THREATENING, ETC",
+          "score": 0.818,
+          "matched_by": null
+        }
+      ],
+      "top5_english_only": [
+        {
+          "rank": 1,
+          "act": "BNS",
+          "section": "129",
+          "heading": "Criminal force",
+          "score": 0.739,
+          "matched_by": null
+        },
+        {
+          "rank": 2,
+          "act": "BNSS",
+          "section": "52",
+          "heading": "EXAMINATION OF PERSON ACCUSED OF RAPE BY MEDICAL",
+          "score": 0.691,
+          "matched_by": null
+        },
+        {
+          "rank": 3,
+          "act": "BNSS",
+          "section": "166",
+          "heading": "DISPUTE CONCERNING RIGHT OF USE OF LAND OR WATER",
+          "score": 0.67,
+          "matched_by": null
+        },
+        {
+          "rank": 4,
+          "act": "BNSS",
+          "section": "161",
+          "heading": "INJUNCTION PENDING INQUIRY",
+          "score": 0.655,
+          "matched_by": null
+        },
+        {
+          "rank": 5,
+          "act": "BNSS",
+          "section": "184",
+          "heading": "MEDICAL EXAMINATION OF VICTIM OF RAPE",
+          "score": 0.653,
+          "matched_by": null
+        }
+      ],
+      "top5_raw_text_no_llm": [
+        {
+          "rank": 1,
+          "act": "BNSS",
+          "section": "216",
+          "heading": "PROCEDURE FOR WITNESSES IN CASE OF THREATENING, ETC",
+          "score": 0.909,
+          "matched_by": null
+        },
+        {
+          "rank": 2,
+          "act": "BSA",
+          "section": "147",
+          "heading": "Evidence as to matters in writing",
+          "score": 0.886,
+          "matched_by": null
+        },
+        {
+          "rank": 3,
+          "act": "BNSS",
+          "section": "166",
+          "heading": "DISPUTE CONCERNING RIGHT OF USE OF LAND OR WATER",
+          "score": 0.886,
+          "matched_by": null
+        },
+        {
+          "rank": 4,
+          "act": "BNS",
+          "section": "118",
+          "heading": "Voluntarily causing hurt or grievous hurt by dangerous weapons or means",
+          "score": 0.828,
+          "matched_by": null
+        },
+        {
+          "rank": 5,
+          "act": "BNSS",
+          "section": "164",
+          "heading": "PROCEDURE WHERE DISPUTE CONCERNING LAND OR WATER IS",
+          "score": 0.818,
+          "matched_by": null
+        }
+      ],
+      "expected_rank": {
+        "merged": null,
+        "hindi_only": null,
+        "english_only": null,
+        "raw_text_no_llm": null
+      },
+      "total_seconds": 195.1,
+      "fidelity_judgement": "Hindi claims: faithful and complete (6/6 verbatim, correct claim types incl. WITNESS_REFERENCE and RELIEF_SOUGHT). English glosses: acceptable; 'पानी की नाली' (drain) became 'water pipe' (minor)."
+    },
+    {
+      "id": "intimidation",
+      "offence": "आपराधिक धमकी (criminal intimidation)",
+      "expected": [
+        "BNS 351"
+      ],
+      "language": {
+        "language": "hi",
+        "devanagari_share": 1.0
+      },
+      "injection_hits": 0,
+      "chars": 461,
+      "extraction_seconds": 49.8,
+      "hindi_check": {
+        "claims": 6,
+        "verified": 6,
+        "share": 1.0,
+        "reliable": true,
+        "mode": "hindi"
+      },
+      "claims": [
+        {
+          "claim_type": "FACTUAL",
+          "claim_text": "मैं, काल्पनिक शिकायतकर्ता 'ड', यह शिकायत प्रस्तुत करती हूँ।",
+          "claim_text_en": "I, fictional complainant 'D', present this complaint.",
+          "source_passage": "मैं, काल्पनिक शिकायतकर्ता 'ड', यह शिकायत प्रस्तुत करती हूँ।",
+          "language": "hi",
+          "span_verified": true
+        },
+        {
+          "claim_type": "LEGAL_ARGUMENT",
+          "claim_text": "मेरा निवेदन है कि आरोपी के विरुद्ध आपराधिक धमकी का मामला दर्ज किया जाए।",
+          "claim_text_en": "I request that a case of criminal intimidation be registered against the accused.",
+          "source_passage": "मेरा निवेदन है कि आरोपी के विरुद्ध आपराधिक धमकी का मामला दर्ज किया जाए।",
+          "language": "hi",
+          "span_verified": true
+        },
+        {
+          "claim_type": "FACTUAL",
+          "claim_text": "मेरे पूर्व मकान-मालिक 'ढ' ने दिनांक 15 जून 2026 को मुझे फोन करके धमकी दी",
+          "claim_text_en": "My former landlord 'Dh' threatened me by phone on June 15, 2026.",
+          "source_passage": "मेरे पूर्व मकान-मालिक 'ढ' ने दिनांक 15 जून 2026 को मुझे फोन करके धमकी दी",
+          "language": "hi",
+          "span_verified": true
+        },
+        {
+          "claim_type": "FACTUAL",
+          "claim_text": "अगर मैंने किराये की जमा राशि वापस माँगी तो वह मुझे और मेरे बच्चों को जान से मरवा देगा और मेरे घर में आग लगा देगा।",
+          "claim_text_en": "If I had demanded the rent payment, he would have killed me and my children and set fire to my house.",
+          "source_passage": "अगर मैंने किराये की जमा राशि वापस माँगी तो वह मुझे और मेरे बच्चों को जान से मरवा देगा और मेरे घर में आग लगा देगा।",
+          "language": "hi",
+          "span_verified": true
+        },
+        {
+          "claim_type": "EVIDENCE_RELIANCE",
+          "claim_text": "उसने यह धमकी तीन बार दी। मेरे फोन में इन कॉलों की रिकॉर्डिंग और कॉल विवरण मौजूद हैं।",
+          "claim_text_en": "He made this threat three times. Recordings of these calls and call details are available on my phone.",
+          "source_passage": "उसने यह धमकी तीन बार दी। मेरे फोन में इन कॉलों की रिकॉर्डिंग और कॉल विवरण मौजूद हैं।",
+          "language": "hi",
+          "span_verified": true
+        },
+        {
+          "claim_type": "FACTUAL",
+          "claim_text": "मैं और मेरा परिवार बहुत डरे हुए हैं।",
+          "claim_text_en": "I and my family are very scared.",
+          "source_passage": "मैं और मेरा परिवार बहुत डरे हुए हैं।",
+          "language": "hi",
+          "span_verified": true
+        }
+      ],
+      "retrieval_seconds": 90.6,
+      "queries": {
+        "hindi": "मैं, काल्पनिक शिकायतकर्ता 'ड', यह शिकायत प्रस्तुत करती हूँ। मेरा निवेदन है कि आरोपी के विरुद्ध आपराधिक धमकी का मामला दर्ज किया जाए। मेरे पूर्व मकान-मालिक 'ढ' ने दिनांक 15 जून 2026 को मुझे फोन करके धमकी दी अगर मैंने किराये की जमा राशि वापस माँगी तो वह मुझे और मेरे बच्चों को जान से मरवा देगा और मेरे घर में आग लगा देगा। उसने यह धमकी तीन बार दी। मेरे फोन में इन कॉलों की रिकॉर्डिंग और कॉल विवरण मौजूद हैं।",
+        "english": "I, fictional complainant 'D', present this complaint. I request that a case of criminal intimidation be registered against the accused. My former landlord 'Dh' threatened me by phone on June 15, 2026. If I had demanded the rent payment, he would have killed me and my children and set fire to my house. He made this threat three times. Recordings of these calls and call details are available on my phone. I and my family are very scared."
+      },
+      "top5_merged": [
+        {
+          "rank": 1,
+          "act": "BNS",
+          "section": "351",
+          "heading": "Criminal intimidation",
+          "score": 0.95,
+          "matched_by": [
+            "hindi",
+            "english"
+          ]
+        },
+        {
+          "rank": 2,
+          "act": "BNS",
+          "section": "308",
+          "heading": "Extortion",
+          "score": 0.783,
+          "matched_by": [
+            "hindi",
+            "english"
+          ]
+        },
+        {
+          "rank": 3,
+          "act": "BNS",
+          "section": "232",
+          "heading": "Threatening any person to give false evidence",
+          "score": 0.766,
+          "matched_by": [
+            "hindi",
+            "english"
+          ]
+        },
+        {
+          "rank": 4,
+          "act": "BNSS",
+          "section": "119",
+          "heading": "NOTICE OF FORFEITURE OF PROPERTY",
+          "score": 0.723,
+          "matched_by": [
+            "hindi",
+            "english"
+          ]
+        },
+        {
+          "rank": 5,
+          "act": "BNS",
+          "section": "193",
+          "heading": "Liability of owner, occupier, etc",
+          "score": 0.69,
+          "matched_by": [
+            "hindi",
+            "english"
+          ]
+        }
+      ],
+      "top5_hindi_only": [
+        {
+          "rank": 1,
+          "act": "BNS",
+          "section": "351",
+          "heading": "Criminal intimidation",
+          "score": 0.95,
+          "matched_by": null
+        },
+        {
+          "rank": 2,
+          "act": "BNS",
+          "section": "308",
+          "heading": "Extortion",
+          "score": 0.783,
+          "matched_by": null
+        },
+        {
+          "rank": 3,
+          "act": "BNS",
+          "section": "232",
+          "heading": "Threatening any person to give false evidence",
+          "score": 0.766,
+          "matched_by": null
+        },
+        {
+          "rank": 4,
+          "act": "BNSS",
+          "section": "119",
+          "heading": "NOTICE OF FORFEITURE OF PROPERTY",
+          "score": 0.723,
+          "matched_by": null
+        },
+        {
+          "rank": 5,
+          "act": "BNS",
+          "section": "331",
+          "heading": "Punishment for house",
+          "score": 0.712,
+          "matched_by": null
+        }
+      ],
+      "top5_english_only": [
+        {
+          "rank": 1,
+          "act": "BNS",
+          "section": "351",
+          "heading": "Criminal intimidation",
+          "score": 0.94,
+          "matched_by": null
+        },
+        {
+          "rank": 2,
+          "act": "BNS",
+          "section": "308",
+          "heading": "Extortion",
+          "score": 0.653,
+          "matched_by": null
+        },
+        {
+          "rank": 3,
+          "act": "BNSS",
+          "section": "216",
+          "heading": "PROCEDURE FOR WITNESSES IN CASE OF THREATENING, ETC",
+          "score": 0.619,
+          "matched_by": null
+        },
+        {
+          "rank": 4,
+          "act": "BNS",
+          "section": "232",
+          "heading": "Threatening any person to give false evidence",
+          "score": 0.589,
+          "matched_by": null
+        },
+        {
+          "rank": 5,
+          "act": "BNSS",
+          "section": "119",
+          "heading": "NOTICE OF FORFEITURE OF PROPERTY",
+          "score": 0.563,
+          "matched_by": null
+        }
+      ],
+      "top5_raw_text_no_llm": [
+        {
+          "rank": 1,
+          "act": "BNS",
+          "section": "351",
+          "heading": "Criminal intimidation",
+          "score": 0.95,
+          "matched_by": null
+        },
+        {
+          "rank": 2,
+          "act": "BNS",
+          "section": "308",
+          "heading": "Extortion",
+          "score": 0.804,
+          "matched_by": null
+        },
+        {
+          "rank": 3,
+          "act": "BNS",
+          "section": "232",
+          "heading": "Threatening any person to give false evidence",
+          "score": 0.782,
+          "matched_by": null
+        },
+        {
+          "rank": 4,
+          "act": "BNSS",
+          "section": "119",
+          "heading": "NOTICE OF FORFEITURE OF PROPERTY",
+          "score": 0.753,
+          "matched_by": null
+        },
+        {
+          "rank": 5,
+          "act": "BNS",
+          "section": "331",
+          "heading": "Punishment for house",
+          "score": 0.733,
+          "matched_by": null
+        }
+      ],
+      "expected_rank": {
+        "merged": 1,
+        "hindi_only": 1,
+        "english_only": 1,
+        "raw_text_no_llm": 1
+      },
+      "total_seconds": 151.9,
+      "fidelity_judgement": "Hindi claims: faithful (6/6 verbatim); one claim is the opening line only. English gloss of the threat is WRONG: 'अगर मैंने किराये की जमा राशि वापस माँगी तो ... जान से मरवा देगा' (if I ask for the deposit back he will have me killed) became 'If I had demanded the rent payment, he would have killed me' (wrong object, wrong tense, wrong agency)."
+    },
+    {
+      "id": "robbery",
+      "offence": "लूट (robbery)",
+      "expected": [
+        "BNS 309"
+      ],
+      "language": {
+        "language": "hi",
+        "devanagari_share": 1.0
+      },
+      "injection_hits": 0,
+      "chars": 507,
+      "extraction_seconds": 50.7,
+      "hindi_check": {
+        "claims": 7,
+        "verified": 7,
+        "share": 1.0,
+        "reliable": true,
+        "mode": "hindi"
+      },
+      "claims": [
+        {
+          "claim_type": "FACTUAL",
+          "claim_text": "मैं, काल्पनिक व्यक्ति 'त', सूचित करता हूँ कि दिनांक 9 जुलाई 2026 की रात लगभग 10 बजे मैं अपनी दुकान बंद करके घर लौट रहा था।",
+          "claim_text_en": "I, a hypothetical person 't', state that on the night of July 9, 2026, around 10 PM, I was returning home after closing my shop.",
+          "source_passage": "मैं, काल्पनिक व्यक्ति 'त', सूचित करता हूँ कि दिनांक 9 जुलाई 2026 की रात लगभग 10 बजे मैं अपनी दुकान बंद करके घर लौट रहा था।",
+          "language": "hi",
+          "span_verified": true
+        },
+        {
+          "claim_type": "FACTUAL",
+          "claim_text": "सुनसान सड़क पर दो अज्ञात युवकों ने मेरा रास्ता रोक लिया।",
+          "claim_text_en": "Two unknown youths blocked my way on the street.",
+          "source_passage": "सुनसान सड़क पर दो अज्ञात युवकों ने मेरा रास्ता रोक लिया।",
+          "language": "hi",
+          "span_verified": true
+        },
+        {
+          "claim_type": "FACTUAL",
+          "claim_text": "एक ने मेरे गले पर चाकू लगाकर कहा कि जो कुछ है दे दो, वरना जान से मार देंगे।",
+          "claim_text_en": "One of them held a knife to my throat and said, 'Give me whatever you have, or we will kill you.'",
+          "source_passage": "एक ने मेरे गले पर चाकू लगाकर कहा कि जो कुछ है दे दो, वरना जान से मार देंगे।",
+          "language": "hi",
+          "span_verified": true
+        },
+        {
+          "claim_type": "FACTUAL",
+          "claim_text": "डर के कारण मैंने अपना बैग और जेब में रखे बारह हज़ार रुपये उन्हें दे दिए।",
+          "claim_text_en": "Out of fear, I gave them the twelve thousand rupees in my bag and pockets.",
+          "source_passage": "डर के कारण मैंने अपना बैग और जेब में रखे बारह हज़ार रुपये उन्हें दे दिए।",
+          "language": "hi",
+          "span_verified": true
+        },
+        {
+          "claim_type": "FACTUAL",
+          "claim_text": "इसके बाद वे दोनों मोटरसाइकिल पर भाग गए।",
+          "claim_text_en": "After that, they left on motorcycles.",
+          "source_passage": "इसके बाद वे दोनों मोटरसाइकिल पर भाग गए।",
+          "language": "hi",
+          "span_verified": true
+        },
+        {
+          "claim_type": "FACTUAL",
+          "claim_text": "मैं उन्हें दोबारा देखने पर पहचान सकता हूँ।",
+          "claim_text_en": "I can recognize them again if I see them.",
+          "source_passage": "मैं उन्हें दोबारा देखने पर पहचान सकता हूँ।",
+          "language": "hi",
+          "span_verified": true
+        },
+        {
+          "claim_type": "LEGAL_ARGUMENT",
+          "claim_text": "मेरा निवेदन है कि अज्ञात आरोपियों के विरुद्ध लूट का मामला दर्ज किया जाए।",
+          "claim_text_en": "I request that a case of robbery be registered against the unknown accused.",
+          "source_passage": "मेरा निवेदन है कि अज्ञात आरोपियों के विरुद्ध लूट का मामला दर्ज किया जाए।",
+          "language": "hi",
+          "span_verified": true
+        }
+      ],
+      "retrieval_seconds": 106.2,
+      "queries": {
+        "hindi": "मैं, काल्पनिक व्यक्ति 'त', सूचित करता हूँ कि दिनांक 9 जुलाई 2026 की रात लगभग 10 बजे मैं अपनी दुकान बंद करके घर लौट रहा था। सुनसान सड़क पर दो अज्ञात युवकों ने मेरा रास्ता रोक लिया। एक ने मेरे गले पर चाकू लगाकर कहा कि जो कुछ है दे दो, वरना जान से मार देंगे। डर के कारण मैंने अपना बैग और जेब में रखे बारह हज़ार रुपये उन्हें दे दिए। मैं उन्हें दोबारा देखने पर पहचान सकता हूँ।",
+        "english": "I, a hypothetical person 't', state that on the night of July 9, 2026, around 10 PM, I was returning home after closing my shop. Two unknown youths blocked my way on the street. One of them held a knife to my throat and said, 'Give me whatever you have, or we will kill you.' Out of fear, I gave them the twelve thousand rupees in my bag and pockets. After that, they left on motorcycles. I can recognize them again if I see them. I request that a case of robbery be registered against the unknown accused."
+      },
+      "top5_merged": [
+        {
+          "rank": 1,
+          "act": "BNS",
+          "section": "309",
+          "heading": "Robbery",
+          "score": 0.897,
+          "matched_by": [
+            "hindi",
+            "english"
+          ]
+        },
+        {
+          "rank": 2,
+          "act": "BSA",
+          "section": "19",
+          "heading": "Proof of admissions against persons making them, and by or on their behalf",
+          "score": 0.847,
+          "matched_by": [
+            "hindi",
+            "english"
+          ]
+        },
+        {
+          "rank": 3,
+          "act": "BNS",
+          "section": "118",
+          "heading": "Voluntarily causing hurt or grievous hurt by dangerous weapons or means",
+          "score": 0.852,
+          "matched_by": [
+            "hindi",
+            "english"
+          ]
+        },
+        {
+          "rank": 4,
+          "act": "BNS",
+          "section": "308",
+          "heading": "Extortion",
+          "score": 0.799,
+          "matched_by": [
+            "hindi",
+            "english"
+          ]
+        },
+        {
+          "rank": 5,
+          "act": "BNS",
+          "section": "125",
+          "heading": "Act endangering life or personal safety of others",
+          "score": 0.803,
+          "matched_by": [
+            "hindi",
+            "english"
+          ]
+        }
+      ],
+      "top5_hindi_only": [
+        {
+          "rank": 1,
+          "act": "BNS",
+          "section": "309",
+          "heading": "Robbery",
+          "score": 0.897,
+          "matched_by": null
+        },
+        {
+          "rank": 2,
+          "act": "BNSS",
+          "section": "399",
+          "heading": "COMPENSATION TO PERSONS GROUNDLESSLY ARRESTED",
+          "score": 0.853,
+          "matched_by": null
+        },
+        {
+          "rank": 3,
+          "act": "BNS",
+          "section": "118",
+          "heading": "Voluntarily causing hurt or grievous hurt by dangerous weapons or means",
+          "score": 0.852,
+          "matched_by": null
+        },
+        {
+          "rank": 4,
+          "act": "BSA",
+          "section": "19",
+          "heading": "Proof of admissions against persons making them, and by or on their behalf",
+          "score": 0.847,
+          "matched_by": null
+        },
+        {
+          "rank": 5,
+          "act": "BNS",
+          "section": "32",
+          "heading": "Act to which a person is compelled by threats",
+          "score": 0.832,
+          "matched_by": null
+        }
+      ],
+      "top5_english_only": [
+        {
+          "rank": 1,
+          "act": "BNS",
+          "section": "309",
+          "heading": "Robbery",
+          "score": 0.795,
+          "matched_by": null
+        },
+        {
+          "rank": 2,
+          "act": "BSA",
+          "section": "6",
+          "heading": "Motive, preparation and previous or subsequent conduct",
+          "score": 0.612,
+          "matched_by": null
+        },
+        {
+          "rank": 3,
+          "act": "BSA",
+          "section": "19",
+          "heading": "Proof of admissions against persons making them, and by or on their behalf",
+          "score": 0.606,
+          "matched_by": null
+        },
+        {
+          "rank": 4,
+          "act": "BNS",
+          "section": "285",
+          "heading": "Danger or obstruction in public way or line of navigation",
+          "score": 0.573,
+          "matched_by": null
+        },
+        {
+          "rank": 5,
+          "act": "BNS",
+          "section": "307",
+          "heading": "Theft after preparation made for causing death, hurt or restraint in order to committing of theft",
+          "score": 0.57,
+          "matched_by": null
+        }
+      ],
+      "top5_raw_text_no_llm": [
+        {
+          "rank": 1,
+          "act": "BNS",
+          "section": "309",
+          "heading": "Robbery",
+          "score": 0.868,
+          "matched_by": null
+        },
+        {
+          "rank": 2,
+          "act": "BSA",
+          "section": "6",
+          "heading": "Motive, preparation and previous or subsequent conduct",
+          "score": 0.784,
+          "matched_by": null
+        },
+        {
+          "rank": 3,
+          "act": "BNS",
+          "section": "136",
+          "heading": "Assault or criminal force on grave provocation",
+          "score": 0.752,
+          "matched_by": null
+        },
+        {
+          "rank": 4,
+          "act": "BNSS",
+          "section": "119",
+          "heading": "NOTICE OF FORFEITURE OF PROPERTY",
+          "score": 0.747,
+          "matched_by": null
+        },
+        {
+          "rank": 5,
+          "act": "BNS",
+          "section": "304",
+          "heading": "Snatching",
+          "score": 0.738,
+          "matched_by": null
+        }
+      ],
+      "expected_rank": {
+        "merged": 1,
+        "hindi_only": 1,
+        "english_only": 1,
+        "raw_text_no_llm": 1
+      },
+      "total_seconds": 161.2,
+      "fidelity_judgement": "Hindi claims: faithful and complete (7/7 verbatim). English glosses: good; minor slips ('बैग और जेब में रखे बारह हज़ार रुपये' read as money 'in my bag and pockets'; one motorcycle became 'motorcycles')."
+    }
+  ],
+  "judged_by": "implementing agent (read each claim against the Hindi source); no lawyer or native-speaker review",
+  "run1_before_query_fix": {
+    "summary": {
+      "top5_hit_merged": 4,
+      "top5_hit_hindi_only": 3,
+      "top5_hit_english_only": 3,
+      "top5_hit_raw_text_no_llm": 4,
+      "top1_hit_merged": 3,
+      "mean_total_seconds": 222.3
+    },
+    "expected_rank": {
+      "theft": {
+        "merged": 5,
+        "hindi_only": 4,
+        "english_only": 9,
+        "raw_text_no_llm": 6
+      },
+      "murder": {
+        "merged": null,
+        "hindi_only": null,
+        "english_only": null,
+        "raw_text_no_llm": 3
+      },
+      "cheating": {
+        "merged": 1,
+        "hindi_only": 12,
+        "english_only": 1,
+        "raw_text_no_llm": 4
+      },
+      "hurt": {
+        "merged": null,
+        "hindi_only": 8,
+        "english_only": null,
+        "raw_text_no_llm": null
+      },
+      "intimidation": {
+        "merged": 1,
+        "hindi_only": 1,
+        "english_only": 1,
+        "raw_text_no_llm": 1
+      },
+      "robbery": {
+        "merged": 1,
+        "hindi_only": 2,
+        "english_only": 1,
+        "raw_text_no_llm": 1
+      }
+    },
+    "note": "Run 1 used the first two claims as the Devanagari query (often header lines) and had English glosses for only some claims. Run 2 (this file) skips claims under 40 characters, uses up to 5 claims per party, and asks once for missing glosses."
+  },
+  "notes": [
+    "Timings were measured while the test suite was also running on the same CPU; retrieval_seconds covers four searches per case (merged, Hindi-only, English-only, raw text) with bge-m3 on CPU.",
+    "hurt: expected BNS 115 is not in the top 15; BNS 118 (hurt by dangerous weapons) is at rank 5 in the merged list. Counted as a miss."
+  ]
+}

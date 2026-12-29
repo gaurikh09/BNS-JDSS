@@ -1,0 +1,23 @@
+{
+  "english": {
+    "n": 30,
+    "function_mean_s": 0.1378,
+    "function_p95_s": 0.1637,
+    "api_mean_s": 0.1517,
+    "api_p95_s": 0.1838
+  },
+  "devanagari": {
+    "n": 30,
+    "function_mean_s": 0.2431,
+    "function_p95_s": 0.3491,
+    "api_mean_s": 0.2496,
+    "api_p95_s": 0.3396
+  },
+  "hinglish": {
+    "n": 30,
+    "function_mean_s": 0.149,
+    "function_p95_s": 0.2025,
+    "api_mean_s": 0.1516,
+    "api_p95_s": 0.2345
+  }
+}

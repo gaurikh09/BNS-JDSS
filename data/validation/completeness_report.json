@@ -1,0 +1,54 @@
+{
+  "report_type": "dataset_completeness",
+  "report_date": "2026-12-03",
+  "expected_total_sections": 1059,
+  "actual_total_sections": 1059,
+  "total_gap": 0,
+  "overall_status": "COMPLETE",
+  "acts": {
+    "BNS": {
+      "expected": 358,
+      "actual": 358,
+      "gap": 0,
+      "missing": [],
+      "missing_count": 0,
+      "duplicates": [],
+      "status": "COMPLETE",
+      "chapters": 20,
+      "subsections": 797,
+      "chunks": 1054
+    },
+    "BNSS": {
+      "expected": 531,
+      "actual": 531,
+      "gap": 0,
+      "missing": [],
+      "missing_count": 0,
+      "duplicates": [],
+      "status": "COMPLETE",
+      "chapters": 12,
+      "subsections": 788,
+      "chunks": 1514
+    },
+    "BSA": {
+      "expected": 170,
+      "actual": 170,
+      "gap": 0,
+      "missing": [],
+      "missing_count": 0,
+      "duplicates": [],
+      "status": "COMPLETE",
+      "chapters": 12,
+      "subsections": 350,
+      "chunks": 540
+    }
+  },
+  "validation_status": "PENDING_REVIEW",
+  "notes": [
+    "All extracted sections have verification_status=EXTRACTED.",
+    "Human reviewer must verify each section against the official published text.",
+    "Missing section numbers may be due to: PDF extraction gaps, genuine Act gaps, or section numbering peculiarities.",
+    "Do not fabricate sections to fill missing gaps.",
+    "Run validate_legal_dataset.py for full integrity checks."
+  ]
+}

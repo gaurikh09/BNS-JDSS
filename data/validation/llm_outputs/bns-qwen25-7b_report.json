@@ -1,0 +1,37 @@
+{
+  "model": "bns-qwen25-7b",
+  "seconds": 52.5,
+  "prompt_tokens": 3236,
+  "output_tokens": 1878,
+  "tokens_per_second": 38.7,
+  "done_reason": "stop",
+  "vram_gb": 4.99,
+  "total_gb": 4.99,
+  "json_parsed": true,
+  "missing_keys": [],
+  "cited_sections": [
+    "BNS 117",
+    "BNS 303",
+    "BNS 304"
+  ],
+  "invented_sections": [
+    "BNS 117",
+    "BNS 303",
+    "BNS 304"
+  ],
+  "label_ok": true,
+  "verdict_phrases": [],
+  "counts": {
+    "agreed_facts": 4,
+    "disputed_facts": 2,
+    "evidence_links": 4,
+    "legal_ingredients": 2,
+    "exceptions": 1,
+    "procedural_questions": 4,
+    "legal_authorities": 2,
+    "counterarguments": 2,
+    "missing_information_items": 3,
+    "uncertainty_items": 2,
+    "key_questions": 3
+  }
+}

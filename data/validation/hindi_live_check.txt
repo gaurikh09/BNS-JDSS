@@ -1,0 +1,8 @@
+search 0.54s total=5
+BNS Section 105, | Punishment for culpable homicide not amounting to murder | title_hi=हत्या की कोटि मैं न आने वाले आपराधिक मानव वध के लिए दण्ड | snippet_hi=105. जो कोई, ऐसा आपराधिक मानव वध करता है, जो हत्या की कोटि म
+BNS Section 104, | Punishment for murder by life | title_hi=आजीवन सिद्धदोष द्वारा हत्या के लिए दण्ड | snippet_hi=104. जो कोई, आजीवन कारावास के दण्डादेश के अधीन होते हुए हत्य
+BNS Section 103, | Punishment for murder | title_hi=हत्या के लिए दण्ड | snippet_hi=103. (1) जो कोई हत्या करेगा, वह मृत्यु या आजीवन कारावास से द
+BNS Section 110, | Attempt to commit culpable homicide | title_hi=आपराधिक मानव वध करने का प्रयत्न | snippet_hi=110. जो कोई, किसी कार्य को ऐसे आशय या ज्ञान से और ऐसी परिस्थ
+BNS Section 101, | Murder | title_hi=हत्या | snippet_hi=101. इसमें इसके पश्चात, अपवादित दशाओं को छोड़कर, आपराधिक मान
+detail 105 status=verified source=bns_hi.pdf p.47-48 note=Hindi text is the official Gazette text for reference, extra
+page markers: lang=hi True, hindi-text True, note True

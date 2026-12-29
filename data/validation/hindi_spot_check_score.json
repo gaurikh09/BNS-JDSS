@@ -1,0 +1,26 @@
+{
+  "sections": 30,
+  "passed": 12,
+  "pass_rate": 0.4,
+  "wilson95": [
+    0.246,
+    0.577
+  ],
+  "by_act": {
+    "BNS": [
+      3,
+      10
+    ],
+    "BNSS": [
+      8,
+      15
+    ],
+    "BSA": [
+      1,
+      5
+    ]
+  },
+  "words_checked": 5100,
+  "word_errors": 48,
+  "word_accuracy": 0.9906
+}

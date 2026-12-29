@@ -1,0 +1,234 @@
+[
+  {
+    "case": "SYN/2024/002",
+    "title": "State vs. Rajesh Sharma — Missing Evidence Chain",
+    "submissions": [
+      {
+        "party": "DEFENCE",
+        "claims": 20,
+        "citations": 0,
+        "verified": 0,
+        "not_found": 0,
+        "errors": []
+      },
+      {
+        "party": "PROSECUTION",
+        "claims": 20,
+        "citations": 1,
+        "verified": 0,
+        "not_found": 0,
+        "errors": []
+      }
+    ],
+    "extraction_seconds": 218.6,
+    "analysis_seconds": 199.8,
+    "status": "COMPLETED",
+    "error": "",
+    "missing_keys": [],
+    "findings": {
+      "DISPUTED_FACT": 8,
+      "LEGAL_INGREDIENT": 1,
+      "PROCEDURAL_Q": 5,
+      "LEGAL_AUTHORITY": 5,
+      "COUNTERARGUMENT": 3,
+      "MISSING_INFO": 5,
+      "UNCERTAINTY": 6
+    },
+    "findings_total": 33,
+    "label_ok": true,
+    "verdict_phrases": [],
+    "refs_matched": 5,
+    "refs_not_retrieved": [
+      "BNSS s.309"
+    ],
+    "refs_auto_attached": 22,
+    "with_prosecution_position": 11,
+    "with_defence_position": 11,
+    "truncated": false,
+    "analysis_raw": {
+      "agreed_facts": [],
+      "disputed_facts": [
+        {
+          "heading": "Denial of all allegations by the accused",
+          "content": "The accused denies all allegations made by the prosecution.",
+          "prosecution_position": "Not stated",
+          "defence_position": "No specific relief is sought; it is a preliminary defence submission at the investigation stage.",
+          "section_refs": [],
+          "confidence": "LOW"
+        },
+        {
+          "heading": "Presence at the scene without admission of guilt",
+          "content": "The accused admits to being present at the location but denies committing the alleged act.",
+          "prosecution_position": "Not stated",
+          "defence_position": "No specific relief is sought; it is a preliminary defence submission at the investigation stage.",
+          "section_refs": [],
+          "confidence": "LOW"
+        },
+        {
+          "heading": "Chain of custody gap due to lack of immediate sealing of evidence",
+          "content": "The defence alleges that the seized property was not immediately sealed, creating a gap in the chain of custody.",
+          "prosecution_position": "Not stated",
+          "defence_position": "No specific relief is sought; it is a preliminary defence submission at the investigation stage.",
+          "section_refs": [],
+          "confidence": "LOW"
+        },
+        {
+          "heading": "Whether the incident occurred as described by the complainant",
+          "content": "The prosecution alleges the incident occurred as described by the complainant; the defence has not addressed this.",
+          "prosecution_position": "Appropriate action as per law, including investigation and potential prosecution under Section 309 BNS (Robbery)",
+          "defence_position": "Not stated",
+          "section_refs": [],
+          "confidence": "LOW"
+        },
+        {
+          "heading": "Whether the accused was correctly identified by the complainant",
+          "content": "The prosecution alleges the accused was correctly identified by the complainant; the defence has not addressed this.",
+          "prosecution_position": "Appropriate action as per law, including investigation and potential prosecution under Section 309 BNS (Robbery)",
+          "defence_position": "Not stated",
+          "section_refs": [],
+          "confidence": "LOW"
+        },
+        {
+          "heading": "Whether the charge under Section 309 BNS (Robbery) is legally applicable",
+          "content": "The prosecution alleges the charge under Section 309 BNS (Robbery) is applicable; the defence has not addressed this.",
+          "prosecution_position": "Appropriate action as per law, including investigation and potential prosecution under Section 309 BNS (Robbery)",
+          "defence_position": "Not stated",
+          "section_refs": [],
+          "confidence": "LOW"
+        },
+        {
+          "heading": "Whether the evidence chain is sufficient for prosecution at the investigation stage",
+          "content": "The prosecution alleges the evidence chain is sufficient; the defence has not addressed this.",
+          "prosecution_position": "Appropriate action as per law, including investigation and potential prosecution under Section 309 BNS (Robbery)",
+          "defence_position": "Not stated",
+          "section_refs": [],
+          "confidence": "LOW"
+        },
+        {
+          "heading": "Whether the synthetic nature of the document affects its legal validity",
+          "content": "The prosecution alleges the synthetic nature of the document does not affect its legal validity; the defence has not addressed this.",
+          "prosecution_position": "Appropriate action as per law, including investigation and potential prosecution under Section 309 BNS (Robbery)",
+          "defence_position": "Not stated",
+          "section_refs": [],
+          "confidence": "LOW"
+        }
+      ],
+      "evidence_links": [],
+      "legal_ingredients": [
+        {
+          "heading": "Charge under Section 309 BNS (Robbery)",
+          "content": "The prosecution alleges the accused committed robbery under Section 309 BNS (Robbery).",
+          "section_refs": [
+            "BNSS s.309"
+          ],
+          "confidence": "LOW"
+        }
+      ],
+      "exceptions": [],
+      "procedural_questions": [
+        "Is the chain of custody for any seized property documented and compliant with BNSS s.503?",
+        "Has the accused been formally arrested under BNSS s.35 or s.39?",
+        "Is the identification of the accused by the complainant corroborated or subject to challenge under BNSS s.308?",
+        "Is the synthetic nature of the document legally relevant under BSA s.19 or other provisions?",
+        "Is the investigation stage sufficient to proceed to trial under BNSS s.193?"
+      ],
+      "legal_authorities": [
+        {
+          "heading": "BNSS s.308 — Evidence to be taken in presence of accused",
+          "content": "All evidence must be taken in the presence of the accused or his advocate, including through electronic means, unless otherwise provided.",
+          "section_refs": [
+            "BNSS s.308"
+          ],
+          "confidence": "MEDIUM"
+        },
+        {
+          "heading": "BNSS s.503 — Procedure upon seizure of property",
+          "content": "Seized property must be reported to a Magistrate and produced during inquiry or trial; otherwise, the Magistrate may order its disposal or custody.",
+          "section_refs": [
+            "BNSS s.503"
+          ],
+          "confidence": "MEDIUM"
+        },
+        {
+          "heading": "BNSS s.193 — Police report on completion of investigation",
+          "content": "The police report must include whether the accused was produced before the Magistrate and whether medical examination reports were attached where relevant.",
+          "section_refs": [
+            "BNSS s.193"
+          ],
+          "confidence": "MEDIUM"
+        },
+        {
+          "heading": "BSA s.23 — Confession to police officer",
+          "content": "No confession made to a police officer shall be proved against the accused unless made in the presence of a Magistrate.",
+          "section_refs": [
+            "BSA s.23"
+          ],
+          "confidence": "MEDIUM"
+        },
+        {
+          "heading": "BNSS s.35 — Arrest without warrant",
+          "content": "A police officer may arrest without warrant if credible information suggests the accused committed a cognizable offence punishable with imprisonment for more than seven years.",
+          "section_refs": [
+            "BNSS s.35"
+          ],
+          "confidence": "MEDIUM"
+        }
+      ],
+      "counterarguments": [
+        {
+          "heading": "Defence Argument: Chain of Custody Gap",
+          "content": "The defence argues that the lack of immediate sealing of evidence creates a gap in the chain of custody, which may render the evidence inadmissible.",
+          "prosecution_position": "Not stated",
+          "defence_position": "No specific relief is sought; it is a preliminary defence submission at the investigation stage.",
+          "confidence": "LOW"
+        },
+        {
+          "heading": "Defence Argument: Denial of Allegations",
+          "content": "The defence argues that the accused denies all allegations and that the prosecution has not provided sufficient corroboration.",
+          "prosecution_position": "Not stated",
+          "defence_position": "No specific relief is sought; it is a preliminary defence submission at the investigation stage.",
+          "confidence": "LOW"
+        },
+        {
+          "heading": "Defence Argument: Synthetic Nature of Document",
+          "content": "The defence argues that the synthetic nature of the document may affect its legal validity, though no specific legal provision is cited.",
+          "prosecution_position": "Appropriate action as per law, including investigation and potential prosecution under Section 309 BNS (Robbery)",
+          "defence_position": "Not stated",
+          "confidence": "LOW"
+        }
+      ],
+      "missing_information_items": [
+        "Details of the seized property and its chain of custody",
+        "Corroborating evidence or witness statements",
+        "Medical examination report (if applicable under BNSS s.193)",
+        "Formal arrest record under BNSS s.35 or s.39",
+        "Identification procedure and corroboration of the accused"
+      ],
+      "uncertainty_items": [
+        "The synthetic nature of the document and its legal validity under BSA s.19 or other provisions is not addressed in the retrieved provisions.",
+        "The applicability of Section 309 BNS (Robbery) is not clearly supported by any retrieved provision.",
+        "The chain of custody gap is not addressed in any retrieved provision.",
+        "The identification of the accused by the complainant is not addressed in any retrieved provision.",
+        "The prosecution’s claim of Section 309 BNS (Robbery) is not supported by any retrieved provision."
+      ],
+      "executive_summary": "AI-GENERATED DECISION SUPPORT — This case is at the Under Investigation stage with no evidence or witnesses registered. The prosecution alleges robbery under Section 309 BNS (Robbery), but no legal provision supports this charge. The defence raises preliminary objections regarding chain of custody and synthetic document validity, but no specific legal authority is cited. The investigation stage is insufficient to determine guilt or innocence. The case requires further evidence, corroboration, and formal arrest documentation under BNSS s.35 or s.39. The synthetic nature of the document may affect legal validity, but no provision in the retrieved legal database addresses this.",
+      "key_questions": [
+        "Is the synthetic nature of the document legally relevant under BSA s.19 or other provisions?",
+        "Is the charge under Section 309 BNS (Robbery) legally applicable under any provision?",
+        "Is the chain of custody gap sufficient to challenge the prosecution’s case?",
+        "Is the identification of the accused by the complainant corroborated or subject to challenge under BNSS s.308?",
+        "Is the investigation stage sufficient to proceed to trial under BNSS s.193?"
+      ],
+      "missing_information": "The case lacks evidence, witness statements, and formal arrest documentation. The chain of custody for any seized property is not documented. The identification of the accused is not corroborated. The synthetic nature of the document is not addressed in any legal provision. The prosecution’s charge under Section 309 BNS (Robbery) is not supported by any retrieved provision.",
+      "uncertainty": "This analysis is limited by the absence of specific legal provisions supporting the charge under Section 309 BNS (Robbery). The synthetic nature of the document and its legal validity are not addressed in the retrieved provisions. The chain of custody gap and identification of the accused are not addressed in any retrieved provision. The investigation stage is insufficient to determine guilt or innocence, and no legal authority supports the prosecution’s claims."
+    },
+    "executive_summary": "AI-GENERATED DECISION SUPPORT — This case is at the Under Investigation stage with no evidence or witnesses registered. The prosecution alleges robbery under Section 309 BNS (Robbery), but no legal provision supports this charge. The defence raises preliminary objections regarding chain of custody and synthetic document validity, but no specific legal authority is cited. The investigation stage is insufficient to determine guilt or innocence. The case requires further evidence, corroboration, and formal arrest documentation under BNSS s.35 or s.39. The synthetic nature of the document may affe",
+    "key_questions": [
+      "Is the synthetic nature of the document legally relevant under BSA s.19 or other provisions?",
+      "Is the charge under Section 309 BNS (Robbery) legally applicable under any provision?",
+      "Is the chain of custody gap sufficient to challenge the prosecution’s case?",
+      "Is the identification of the accused by the complainant corroborated or subject to challenge under BNSS s.308?",
+      "Is the investigation stage sufficient to proceed to trial under BNSS s.193?"
+    ]
+  }
+]

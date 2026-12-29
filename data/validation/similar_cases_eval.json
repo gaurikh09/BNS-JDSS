@@ -1,0 +1,417 @@
+{
+  "generated_at": "2026-12-10T02:40:54",
+  "embedding_model": "BAAI/bge-m3",
+  "n_cases": 17,
+  "labels": {
+    "BAC/QA/2026/001": "64",
+    "FIR/2024/DL/001-SYN": null,
+    "FIR69": null,
+    "FIR76": null,
+    "HIN/QA/2026/001": null,
+    "OCR/QA/2026/001": null,
+    "QA-25785137": null,
+    "SYN/2024/001": "115",
+    "SYN/2024/002": "309",
+    "SYN/2024/003": "115",
+    "SYN/2024/004": "303",
+    "SYN/2024/005": "351",
+    "SYN/2024/006": "318",
+    "SYN/2024/007": "351",
+    "SYN/2024/008": "309",
+    "SYN/2024/009": "115",
+    "SYN/2024/010": "351"
+  },
+  "label_definition": "most-cited BNS section in the case's legal citations (subsection dropped); tie or no BNS citation = unlabelled",
+  "with_title": {
+    "labelled_cases": 11,
+    "eligible_queries": 8,
+    "precision_at_1": 0.125,
+    "hits_at_1": 1,
+    "precision_at_3": 0.625,
+    "hits_at_3": 5,
+    "random_baseline_precision_at_1": 0.1094,
+    "random_baseline_precision_at_3": 0.3094,
+    "per_case": [
+      {
+        "case": "SYN/2024/001",
+        "label": "115",
+        "top3": [
+          {
+            "case": "SYN/2024/008",
+            "label": "309",
+            "score": 0.8673
+          },
+          {
+            "case": "SYN/2024/005",
+            "label": "351",
+            "score": 0.8597
+          },
+          {
+            "case": "SYN/2024/010",
+            "label": "351",
+            "score": 0.8453
+          }
+        ]
+      },
+      {
+        "case": "SYN/2024/002",
+        "label": "309",
+        "top3": [
+          {
+            "case": "SYN/2024/003",
+            "label": "115",
+            "score": 0.849
+          },
+          {
+            "case": "SYN/2024/005",
+            "label": "351",
+            "score": 0.8282
+          },
+          {
+            "case": "SYN/2024/007",
+            "label": "351",
+            "score": 0.8221
+          }
+        ]
+      },
+      {
+        "case": "SYN/2024/003",
+        "label": "115",
+        "top3": [
+          {
+            "case": "SYN/2024/002",
+            "label": "309",
+            "score": 0.849
+          },
+          {
+            "case": "SYN/2024/009",
+            "label": "115",
+            "score": 0.848
+          },
+          {
+            "case": "SYN/2024/001",
+            "label": "115",
+            "score": 0.8174
+          }
+        ]
+      },
+      {
+        "case": "SYN/2024/005",
+        "label": "351",
+        "top3": [
+          {
+            "case": "SYN/2024/008",
+            "label": "309",
+            "score": 0.9052
+          },
+          {
+            "case": "SYN/2024/001",
+            "label": "115",
+            "score": 0.8597
+          },
+          {
+            "case": "SYN/2024/007",
+            "label": "351",
+            "score": 0.8418
+          }
+        ]
+      },
+      {
+        "case": "SYN/2024/007",
+        "label": "351",
+        "top3": [
+          {
+            "case": "SYN/2024/008",
+            "label": "309",
+            "score": 0.8595
+          },
+          {
+            "case": "SYN/2024/005",
+            "label": "351",
+            "score": 0.8418
+          },
+          {
+            "case": "SYN/2024/002",
+            "label": "309",
+            "score": 0.8221
+          }
+        ]
+      },
+      {
+        "case": "SYN/2024/008",
+        "label": "309",
+        "top3": [
+          {
+            "case": "SYN/2024/005",
+            "label": "351",
+            "score": 0.9052
+          },
+          {
+            "case": "SYN/2024/001",
+            "label": "115",
+            "score": 0.8673
+          },
+          {
+            "case": "SYN/2024/007",
+            "label": "351",
+            "score": 0.8595
+          }
+        ]
+      },
+      {
+        "case": "SYN/2024/009",
+        "label": "115",
+        "top3": [
+          {
+            "case": "SYN/2024/003",
+            "label": "115",
+            "score": 0.848
+          },
+          {
+            "case": "SYN/2024/001",
+            "label": "115",
+            "score": 0.8301
+          },
+          {
+            "case": "SYN/2024/002",
+            "label": "309",
+            "score": 0.8036
+          }
+        ]
+      },
+      {
+        "case": "SYN/2024/010",
+        "label": "351",
+        "top3": [
+          {
+            "case": "SYN/2024/008",
+            "label": "309",
+            "score": 0.8575
+          },
+          {
+            "case": "SYN/2024/001",
+            "label": "115",
+            "score": 0.8453
+          },
+          {
+            "case": "SYN/2024/005",
+            "label": "351",
+            "score": 0.8236
+          }
+        ]
+      }
+    ]
+  },
+  "without_title": {
+    "labelled_cases": 11,
+    "eligible_queries": 8,
+    "precision_at_1": 0.25,
+    "hits_at_1": 2,
+    "precision_at_3": 0.75,
+    "hits_at_3": 6,
+    "random_baseline_precision_at_1": 0.1094,
+    "random_baseline_precision_at_3": 0.3094,
+    "per_case": [
+      {
+        "case": "SYN/2024/001",
+        "label": "115",
+        "top3": [
+          {
+            "case": "SYN/2024/010",
+            "label": "351",
+            "score": 0.8892
+          },
+          {
+            "case": "SYN/2024/009",
+            "label": "115",
+            "score": 0.877
+          },
+          {
+            "case": "SYN/2024/003",
+            "label": "115",
+            "score": 0.8748
+          }
+        ]
+      },
+      {
+        "case": "SYN/2024/002",
+        "label": "309",
+        "top3": [
+          {
+            "case": "SYN/2024/003",
+            "label": "115",
+            "score": 0.8803
+          },
+          {
+            "case": "SYN/2024/005",
+            "label": "351",
+            "score": 0.8763
+          },
+          {
+            "case": "SYN/2024/007",
+            "label": "351",
+            "score": 0.8706
+          }
+        ]
+      },
+      {
+        "case": "SYN/2024/003",
+        "label": "115",
+        "top3": [
+          {
+            "case": "SYN/2024/009",
+            "label": "115",
+            "score": 0.9073
+          },
+          {
+            "case": "SYN/2024/002",
+            "label": "309",
+            "score": 0.8803
+          },
+          {
+            "case": "SYN/2024/001",
+            "label": "115",
+            "score": 0.8748
+          }
+        ]
+      },
+      {
+        "case": "SYN/2024/005",
+        "label": "351",
+        "top3": [
+          {
+            "case": "SYN/2024/008",
+            "label": "309",
+            "score": 0.9207
+          },
+          {
+            "case": "SYN/2024/007",
+            "label": "351",
+            "score": 0.9127
+          },
+          {
+            "case": "SYN/2024/006",
+            "label": "318",
+            "score": 0.8939
+          }
+        ]
+      },
+      {
+        "case": "SYN/2024/007",
+        "label": "351",
+        "top3": [
+          {
+            "case": "SYN/2024/008",
+            "label": "309",
+            "score": 0.9169
+          },
+          {
+            "case": "SYN/2024/005",
+            "label": "351",
+            "score": 0.9127
+          },
+          {
+            "case": "SYN/2024/006",
+            "label": "318",
+            "score": 0.8969
+          }
+        ]
+      },
+      {
+        "case": "SYN/2024/008",
+        "label": "309",
+        "top3": [
+          {
+            "case": "SYN/2024/005",
+            "label": "351",
+            "score": 0.9207
+          },
+          {
+            "case": "SYN/2024/007",
+            "label": "351",
+            "score": 0.9169
+          },
+          {
+            "case": "SYN/2024/010",
+            "label": "351",
+            "score": 0.8787
+          }
+        ]
+      },
+      {
+        "case": "SYN/2024/009",
+        "label": "115",
+        "top3": [
+          {
+            "case": "SYN/2024/003",
+            "label": "115",
+            "score": 0.9073
+          },
+          {
+            "case": "SYN/2024/001",
+            "label": "115",
+            "score": 0.877
+          },
+          {
+            "case": "SYN/2024/002",
+            "label": "309",
+            "score": 0.8623
+          }
+        ]
+      },
+      {
+        "case": "SYN/2024/010",
+        "label": "351",
+        "top3": [
+          {
+            "case": "SYN/2024/001",
+            "label": "115",
+            "score": 0.8892
+          },
+          {
+            "case": "SYN/2024/005",
+            "label": "351",
+            "score": 0.8828
+          },
+          {
+            "case": "SYN/2024/007",
+            "label": "351",
+            "score": 0.8788
+          }
+        ]
+      }
+    ]
+  },
+  "score_distribution": {
+    "all_pairs": {
+      "n": 136,
+      "min": 0.444,
+      "max": 0.9052,
+      "mean": 0.6506,
+      "p5": 0.4692,
+      "p25": 0.5459,
+      "p50": 0.6334,
+      "p75": 0.7786,
+      "p90": 0.8227,
+      "p95": 0.8459
+    },
+    "same_label_pairs": {
+      "n": 7,
+      "min": 0.8169,
+      "mean": 0.8284,
+      "max": 0.848
+    },
+    "different_label_pairs": {
+      "n": 48,
+      "min": 0.6384,
+      "mean": 0.7732,
+      "max": 0.9052
+    }
+  },
+  "threshold_in_use": 0.6,
+  "caveats": [
+    "Synthetic cases written from templates, many with near-identical wording and party names.",
+    "Very small sample: 18 cases, a handful of labelled pairs. Results are indicative only.",
+    "Labels come from AI-extracted legal citations, not from a lawyer."
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "agreed_facts": [
+    {
+      "heading": "Physical Evidence",
+      "content": "Ex. P-1: Black leather handbag (Hidesign brand) allegedly snatched from the complainant.",
+      "prosecution_position": "The handbag was taken without the complainant's consent, supporting the theft allegation.",
+      "defence_position": "Not stated",
+      "section_refs": ["BNS s.303"]
+    },
+    {
+      "heading": "Physical Evidence",
+      "content": "Ex. P-2: Cash amounting to Rs. 7,300/- (seven thousand three hundred rupees) recovered from the accused at the time of arrest. Rs. 1,200/- of the total Rs. 8,500 was not accounted for.",
+      "prosecution_position": "The cash recovered is consistent with the theft allegation.",
+      "defence_position": "Not stated",
+      "section_refs": ["BNS s.303"]
+    },
+    {
+      "heading": "Physical Evidence",
+      "content": "Ex. P-3: Samsung Galaxy A54 mobile phone (screen cracked) recovered from the accused. Complainant's alleged property.",
+      "prosecution_position": "The mobile phone was taken without the complainant's consent, supporting the theft allegation.",
+      "defence_position": "Not stated",
+      "section_refs": ["BNS s.303"]
+    },
+    {
+      "heading": "Documentary Evidence",
+      "content": "Ex. P-4: Medical Certificate from Synthetic Government Hospital confirming right wrist sprain and left knee abrasion of complainant Meena Verma (Synthetic).",
+      "prosecution_position": "The injuries are consistent with the grievous hurt allegation.",
+      "defence_position": "Not stated",
+      "section_refs": ["BNS s.117"]
+    }
+  ],
+  "disputed_facts": [
+    {
+      "heading": "Theft",
+      "content": "Whether the accused committed theft as defined under BNS s.303.",
+      "prosecution_position": "The prosecution claims the accused committed theft by snatching the complainant's property.",
+      "defence_position": "Not stated",
+      "section_refs": ["BNS s.303"]
+    },
+    {
+      "heading": "Grievous Hurt",
+      "content": "Whether grievous hurt was caused under BNS s.115.",
+      "prosecution_position": "The prosecution claims the accused caused grievous hurt to the complainant.",
+      "defence_position": "Not stated",
+      "section_refs": ["BNS s.117"]
+    }
+  ],
+  "evidence_links": [
+    {
+      "heading": "Physical Evidence",
+      "content": "Ex. P-1: Black leather handbag (Hidesign brand) allegedly snatched from the complainant.",
+      "section_refs": ["BNS s.303"]
+    },
+    {
+      "heading": "Physical Evidence",
+      "content": "Ex. P-2: Cash amounting to Rs. 7,300/- (seven thousand three hundred rupees) recovered from the accused at the time of arrest. Rs. 1,200/- of the total Rs. 8,500 was not accounted for.",
+      "section_refs": ["BNS s.303"]
+    },
+    {
+      "heading": "Physical Evidence",
+      "content": "Ex. P-3: Samsung Galaxy A54 mobile phone (screen cracked) recovered from the accused. Complainant's alleged property.",
+      "section_refs": ["BNS s.303"]
+    },
+    {
+      "heading": "Documentary Evidence",
+      "content": "Ex. P-4: Medical Certificate from Synthetic Government Hospital confirming right wrist sprain and left knee abrasion of complainant Meena Verma (Synthetic).",
+      "section_refs": ["BNS s.117"]
+    }
+  ],
+  "legal_ingredients": [
+    {
+      "heading": "Theft",
+      "content": "The accused is alleged to have taken movable property out of the possession of the complainant without consent, as defined under BNS s.303.",
+      "section_refs": ["BNS s.303"]
+    },
+    {
+      "heading": "Grievous Hurt",
+      "content": "The accused is alleged to have caused grievous hurt to the complainant, as defined under BNS s.117.",
+      "section_refs": ["BNS s.117"]
+    }
+  ],
+  "exceptions": [
+    {
+      "heading": "Compounding of Offences",
+      "content": "The offences punishable under the sections of the Bharatiya Nyaya Sanhita, 2023, may be compounded by the persons mentioned in the third column of the Table next following.",
+      "section_refs": ["BNS s.359"]
+    }
+  ],
+  "procedural_questions": [
+    "Is the accused aware of the charges and has he made any statements?",
+    "Are there any witnesses who can corroborate the complainant's or accused's version of events?",
+    "Has the accused been granted bail or is there a need for remand?",
+    "Are there any prior convictions or relevant criminal history of the accused?"
+  ],
+  "legal_authorities": [
+    {
+      "heading": "Snatching",
+      "content": "Section 304 of the Bharatiya Nyaya Sanhita (2023) defines snatching as the act of suddenly or quickly seizing or securing movable property from a person or his possession.",
+      "section_refs": ["BNS s.304"]
+    },
+    {
+      "heading": "Voluntarily Causing Grievous Hurt",
+      "content": "Section 117 of the Bharatiya Nyaya Sanhita (2023) defines voluntarily causing grievous hurt as the act of causing grievous hurt with the intention to do so or knowing it is likely to occur.",
+      "section_refs": ["BNS s.117"]
+    }
+  ],
+  "counterarguments": [
+    {
+      "heading": "Theft",
+      "content": "The prosecution claims the accused committed theft by snatching the complainant's property. However, the defence may argue that the property was taken with the complainant's consent or under duress.",
+      "prosecution_position": "The prosecution argues that the property was taken without the complainant's consent.",
+      "defence_position": "The defence may argue that the property was taken with the complainant's consent or under duress.",
+      "confidence": "LOW"
+    },
+    {
+      "heading": "Grievous Hurt",
+      "content": "The prosecution claims the accused caused grievous hurt to the complainant. However, the defence may argue that the injuries were self-inflicted or caused by the complainant.",
+      "prosecution_position": "The prosecution argues that the accused caused grievous hurt to the complainant.",
+      "defence_position": "The defence may argue that the injuries were self-inflicted or caused by the complainant.",
+      "confidence": "LOW"
+    }
+  ],
+  "missing_information_items": [
+    "Details of the accused's version of events and any statements made.",
+    "Details of any prior criminal history of the accused.",
+    "Details of any witnesses who can corroborate the complainant's or accused's version of events."
+  ],
+  "uncertainty_items": [
+    "The exact nature of the force used, if any, during the alleged snatching and grievous hurt.",
+    "The exact circumstances under which the property was taken and the injuries were sustained."
+  ],
+  "executive_summary": "AI-GENERATED DECISION SUPPORT — This case involves allegations of theft and grievous hurt. The prosecution has presented physical evidence and a medical certificate to support these claims. The defence has not yet provided any counterarguments. The key disputed issues are the nature of the accused's actions and the circumstances surrounding the alleged offences.",
+  "key_questions": [
+    "What is the exact nature of the force used during the alleged snatching and grievous hurt?",
+    "Did the accused take the property with or without the complainant's consent?",
+    "Did the accused cause the complainant's injuries, and if so, under what circumstances?"
+  ],
+  "missing_information": "The case lacks details of the accused's version of events, any prior criminal history, and corroboration from witnesses. These details are crucial for a thorough analysis.",
+  "uncertainty": "This analysis is based on allegations and the available evidence. The specific circumstances and the exact nature of the accused's actions remain uncertain until further evidence is presented."
+}

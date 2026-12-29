@@ -1,0 +1,1679 @@
+[
+  {
+    "case": "SYN/2024/001",
+    "title": "State vs. Amit Verma — Simple Theft with Recovered Property",
+    "submissions": [
+      {
+        "party": "DEFENCE",
+        "claims": 2,
+        "citations": 0,
+        "verified": 0,
+        "not_found": 0,
+        "errors": []
+      },
+      {
+        "party": "PROSECUTION",
+        "claims": 10,
+        "citations": 1,
+        "verified": 0,
+        "not_found": 0,
+        "errors": []
+      }
+    ],
+    "extraction_seconds": 142.8,
+    "analysis_seconds": 121.5,
+    "status": "COMPLETED",
+    "error": "",
+    "missing_keys": [],
+    "findings": {
+      "DISPUTED_FACT": 4,
+      "EVIDENCE_LINK": 1,
+      "LEGAL_INGREDIENT": 3,
+      "PROCEDURAL_Q": 4,
+      "LEGAL_AUTHORITY": 3,
+      "COUNTERARGUMENT": 2,
+      "MISSING_INFO": 3,
+      "UNCERTAINTY": 4
+    },
+    "findings_total": 24,
+    "label_ok": true,
+    "verdict_phrases": [],
+    "refs_matched": 10,
+    "refs_not_retrieved": [
+      "BNS s.115(2)",
+      "BNS s.115(2)"
+    ],
+    "refs_auto_attached": 4,
+    "with_prosecution_position": 6,
+    "with_defence_position": 6,
+    "truncated": false,
+    "analysis_raw": {
+      "agreed_facts": [],
+      "disputed_facts": [
+        {
+          "heading": "Presence of Amit Verma at the location",
+          "content": "The prosecution claims that Amit Verma was present at the location and committed the alleged act. The defence denies the act of theft.",
+          "prosecution_position": "Present at the location and committed the act",
+          "defence_position": "Present at the location but denies the act of theft",
+          "section_refs": [
+            "BNSS s.39",
+            "BNSS s.371"
+          ]
+        },
+        {
+          "heading": "Identification of the accused",
+          "content": "The prosecution claims that the accused was identified by the victim. The defence denies the identification.",
+          "prosecution_position": "Identification made by the victim",
+          "defence_position": "Denial of identification",
+          "section_refs": [
+            "BNSS s.335"
+          ]
+        },
+        {
+          "heading": "Nature and extent of injuries sustained",
+          "content": "The victim sustained injuries to her right wrist and left knee.",
+          "prosecution_position": "Victim sustained injuries",
+          "defence_position": "No comment",
+          "section_refs": [
+            "BSA s.12"
+          ]
+        },
+        {
+          "heading": "Appropriateness of the action to be taken",
+          "content": "The prosecution requests appropriate action as per law.",
+          "prosecution_position": "Action to be taken as per law",
+          "defence_position": "No comment",
+          "section_refs": [
+            "BNSS s.359"
+          ]
+        }
+      ],
+      "evidence_links": [
+        {
+          "heading": "Identification of the accused",
+          "content": "The victim identified the accused as Amit Verma, whom she had seen in the locality before.",
+          "section_refs": [
+            "BNSS s.335"
+          ]
+        }
+      ],
+      "legal_ingredients": [
+        {
+          "heading": "Arrest on refusal to give name and residence",
+          "content": "The accused may be arrested if he refuses to give his name and residence or gives a false name or residence.",
+          "section_refs": [
+            "BNSS s.39"
+          ]
+        },
+        {
+          "heading": "Evidence to be taken in presence of the accused",
+          "content": "All evidence should be taken in the presence of the accused, except as otherwise expressly provided.",
+          "section_refs": [
+            "BNSS s.308"
+          ]
+        },
+        {
+          "heading": "Voluntarily causing grievous hurt",
+          "content": "The prosecution may invoke Section 115(2) BNS to charge the accused with voluntarily causing grievous hurt.",
+          "section_refs": [
+            "BNS s.115(2)"
+          ]
+        }
+      ],
+      "exceptions": [],
+      "procedural_questions": [
+        "Is there sufficient evidence to support the identification of the accused?",
+        "Is the accused present and willing to provide his name and residence?",
+        "Is there any evidence of the accused's involvement in the theft?",
+        "What is the nature and extent of the injuries sustained by the victim?"
+      ],
+      "legal_authorities": [
+        {
+          "heading": "Section 39, Bharatiya Nagarik Suraksha Sanhita (2023)",
+          "content": "When a person refuses to give his name and residence, he may be arrested.",
+          "section_refs": [
+            "BNSS s.39"
+          ]
+        },
+        {
+          "heading": "Section 308, Bharatiya Nagarik Suraksha Sanhita (2023)",
+          "content": "All evidence should be taken in the presence of the accused, except as otherwise expressly provided.",
+          "section_refs": [
+            "BNSS s.308"
+          ]
+        },
+        {
+          "heading": "Section 115(2), Bharatiya Nyaya Sanhita (2023)",
+          "content": "The prosecution may invoke this section to charge the accused with voluntarily causing grievous hurt.",
+          "section_refs": [
+            "BNS s.115(2)"
+          ]
+        }
+      ],
+      "counterarguments": [
+        {
+          "heading": "Identification of the accused",
+          "content": "The defence may argue that the identification was not reliable or that the victim's identification is an unreliable witness.",
+          "prosecution_position": "Victim's identification is reliable",
+          "defence_position": "Victim's identification is unreliable",
+          "confidence": "LOW"
+        },
+        {
+          "heading": "Nature and extent of injuries",
+          "content": "The defence may argue that the injuries were not caused by the accused or that the injuries were self-inflicted.",
+          "prosecution_position": "Injuries were caused by the accused",
+          "defence_position": "Injuries were self-inflicted",
+          "confidence": "LOW"
+        }
+      ],
+      "missing_information_items": [
+        "Details of the incident, including any witnesses or bystanders",
+        "Medical reports and evidence of the injuries sustained by the victim",
+        "Any evidence linking the accused to the theft"
+      ],
+      "uncertainty_items": [
+        "The nature and extent of the injuries sustained by the victim are not fully documented.",
+        "The identification of the accused by the victim is an allegation and not yet verified.",
+        "The evidence of the accused's presence and involvement in the theft is not yet established."
+      ],
+      "executive_summary": "AI-GENERATED DECISION SUPPORT — This case involves disputed allegations of theft and voluntary causing of grievous hurt. The prosecution claims the accused was present at the location and committed the act, while the defence denies the act. The identification of the accused and the nature and extent of the injuries sustained by the victim are key disputed issues. Further evidence and witness statements are required to resolve these disputes.",
+      "key_questions": [
+        "What evidence supports the identification of the accused?",
+        "What evidence links the accused to the theft?",
+        "What is the nature and extent of the injuries sustained by the victim?",
+        "Is the accused present and willing to provide his name and residence?"
+      ],
+      "missing_information": "The case lacks detailed evidence and witness statements to support the prosecution's claims. The nature and extent of the injuries sustained by the victim are not fully documented, and the identification of the accused is an allegation.",
+      "uncertainty": "This analysis is based on allegations and lacks verified evidence. The specific nature and extent of the injuries, the identification of the accused, and the evidence linking the accused to the theft are uncertain."
+    },
+    "executive_summary": "AI-GENERATED DECISION SUPPORT — This case involves disputed allegations of theft and voluntary causing of grievous hurt. The prosecution claims the accused was present at the location and committed the act, while the defence denies the act. The identification of the accused and the nature and extent of the injuries sustained by the victim are key disputed issues. Further evidence and witness statements are required to resolve these disputes.",
+    "key_questions": [
+      "What evidence supports the identification of the accused?",
+      "What evidence links the accused to the theft?",
+      "What is the nature and extent of the injuries sustained by the victim?",
+      "Is the accused present and willing to provide his name and residence?"
+    ]
+  },
+  {
+    "case": "SYN/2024/002",
+    "title": "State vs. Rajesh Sharma — Missing Evidence Chain",
+    "submissions": [
+      {
+        "party": "DEFENCE",
+        "claims": 3,
+        "citations": 0,
+        "verified": 0,
+        "not_found": 0,
+        "errors": []
+      },
+      {
+        "party": "PROSECUTION",
+        "claims": 10,
+        "citations": 1,
+        "verified": 0,
+        "not_found": 0,
+        "errors": []
+      }
+    ],
+    "extraction_seconds": 163.6,
+    "analysis_seconds": 122.8,
+    "status": "COMPLETED",
+    "error": "",
+    "missing_keys": [],
+    "findings": {
+      "DISPUTED_FACT": 2,
+      "EVIDENCE_LINK": 1,
+      "LEGAL_INGREDIENT": 2,
+      "PROCEDURAL_Q": 3,
+      "LEGAL_AUTHORITY": 2,
+      "COUNTERARGUMENT": 2,
+      "MISSING_INFO": 2,
+      "UNCERTAINTY": 3
+    },
+    "findings_total": 17,
+    "label_ok": true,
+    "verdict_phrases": [
+      "\\bconclusively (?:proves|established)\\b"
+    ],
+    "refs_matched": 8,
+    "refs_not_retrieved": [
+      "BNS s.202"
+    ],
+    "refs_auto_attached": 4,
+    "with_prosecution_position": 4,
+    "with_defence_position": 4,
+    "truncated": false,
+    "analysis_raw": {
+      "agreed_facts": [],
+      "disputed_facts": [
+        {
+          "heading": "Identification of the accused",
+          "content": "The prosecution alleges that the accused, Rajesh Sharma, was identified by the complainant at the scene. The defence challenges this identification, stating that there is a gap in the chain of custody of the seized property.",
+          "prosecution_position": "The complainant identified the accused at the scene within minutes of apprehension.",
+          "defence_position": "The defence challenges the identification and the chain of custody of the seized property.",
+          "section_refs": [
+            "BNSS s.503",
+            "BSA s.23"
+          ]
+        },
+        {
+          "heading": "Nature of the incident (robbery)",
+          "content": "The prosecution alleges that the incident constitutes robbery under Section 309 BNS. The defence disputes the nature of the incident and the evidence presented.",
+          "prosecution_position": "The incident caused loss and distress, constituting robbery.",
+          "defence_position": "The accused denies the allegations and disputes the nature of the incident.",
+          "section_refs": [
+            "BNS s.202",
+            "BNSS s.308"
+          ]
+        }
+      ],
+      "evidence_links": [
+        {
+          "heading": "Chain of custody of seized property",
+          "content": "There is a gap in the chain of custody of the seized property, which could impact the admissibility and reliability of the evidence.",
+          "section_refs": [
+            "BNSS s.503"
+          ]
+        }
+      ],
+      "legal_ingredients": [
+        {
+          "heading": "Identification of the accused",
+          "content": "The complainant identified the accused at the scene within minutes of apprehension.",
+          "section_refs": [
+            "BNSS s.39"
+          ]
+        },
+        {
+          "heading": "Nature of the incident (robbery)",
+          "content": "The incident caused loss and distress, constituting robbery.",
+          "section_refs": [
+            "BNS s.309"
+          ]
+        }
+      ],
+      "exceptions": [],
+      "procedural_questions": [
+        "Is there sufficient evidence to support the identification of the accused?",
+        "Does the gap in the chain of custody of the seized property impact the admissibility of the evidence?",
+        "Is the nature of the incident (robbery) supported by the evidence?"
+      ],
+      "legal_authorities": [
+        {
+          "heading": "Identification of the accused",
+          "content": "The complainant identified the accused at the scene within minutes of apprehension.",
+          "section_refs": [
+            "BNSS s.39"
+          ]
+        },
+        {
+          "heading": "Nature of the incident (robbery)",
+          "content": "The incident caused loss and distress, constituting robbery.",
+          "section_refs": [
+            "BNS s.309"
+          ]
+        }
+      ],
+      "counterarguments": [
+        {
+          "heading": "Identification of the accused",
+          "content": "The defence challenges the identification and the chain of custody of the seized property.",
+          "prosecution_position": "The complainant identified the accused at the scene within minutes of apprehension.",
+          "defence_position": "The defence challenges the identification and the chain of custody of the seized property.",
+          "confidence": "LOW"
+        },
+        {
+          "heading": "Nature of the incident (robbery)",
+          "content": "The defence disputes the nature of the incident and the evidence presented.",
+          "prosecution_position": "The incident caused loss and distress, constituting robbery.",
+          "defence_position": "The accused denies the allegations and disputes the nature of the incident.",
+          "confidence": "LOW"
+        }
+      ],
+      "missing_information_items": [
+        "Details of the chain of custody of the seized property",
+        "Further evidence to support the nature of the incident (robbery)"
+      ],
+      "uncertainty_items": [
+        "The identification of the accused and the chain of custody of the seized property are not conclusively established.",
+        "The nature of the incident (robbery) is not conclusively established."
+      ],
+      "executive_summary": "AI-GENERATED DECISION SUPPORT — The case involves disputed facts regarding the identification of the accused and the nature of the incident, with a gap in the chain of custody of the seized property. The legal ingredients and evidence links are not conclusively established, and further information is required to resolve the disputes.",
+      "key_questions": [
+        "Is there sufficient evidence to support the identification of the accused?",
+        "Does the gap in the chain of custody of the seized property impact the admissibility of the evidence?",
+        "Is the nature of the incident (robbery) supported by the evidence?"
+      ],
+      "missing_information": "The case lacks detailed information on the chain of custody of the seized property and further evidence to support the nature of the incident (robbery).",
+      "uncertainty": "The identification of the accused and the nature of the incident (robbery) are not conclusively established, and the gap in the chain of custody of the seized property may impact the admissibility of the evidence."
+    },
+    "executive_summary": "AI-GENERATED DECISION SUPPORT — The case involves disputed facts regarding the identification of the accused and the nature of the incident, with a gap in the chain of custody of the seized property. The legal ingredients and evidence links are not conclusively established, and further information is required to resolve the disputes.",
+    "key_questions": [
+      "Is there sufficient evidence to support the identification of the accused?",
+      "Does the gap in the chain of custody of the seized property impact the admissibility of the evidence?",
+      "Is the nature of the incident (robbery) supported by the evidence?"
+    ]
+  },
+  {
+    "case": "SYN/2024/003",
+    "title": "State vs. Ravi Nair — Conflicting Witness Statements",
+    "submissions": [
+      {
+        "party": "DEFENCE",
+        "claims": 2,
+        "citations": 0,
+        "verified": 0,
+        "not_found": 0,
+        "errors": []
+      },
+      {
+        "party": "PROSECUTION",
+        "claims": 19,
+        "citations": 1,
+        "verified": 1,
+        "not_found": 0,
+        "errors": []
+      }
+    ],
+    "extraction_seconds": 227.7,
+    "analysis_seconds": 80.0,
+    "status": "COMPLETED",
+    "error": "",
+    "missing_keys": [],
+    "findings": {
+      "DISPUTED_FACT": 3,
+      "EVIDENCE_LINK": 1,
+      "LEGAL_INGREDIENT": 2,
+      "PROCEDURAL_Q": 3,
+      "LEGAL_AUTHORITY": 1,
+      "COUNTERARGUMENT": 1,
+      "MISSING_INFO": 2,
+      "UNCERTAINTY": 3
+    },
+    "findings_total": 16,
+    "label_ok": true,
+    "verdict_phrases": [],
+    "refs_matched": 9,
+    "refs_not_retrieved": [],
+    "refs_auto_attached": 2,
+    "with_prosecution_position": 4,
+    "with_defence_position": 4,
+    "truncated": false,
+    "analysis_raw": {
+      "agreed_facts": [],
+      "disputed_facts": [
+        {
+          "heading": "Identification reliability",
+          "content": "The prosecution claims that the complainant's identification is reliable, while the defence disputes it, arguing that no test identification parade was conducted.",
+          "prosecution_position": "The identification is reliable.",
+          "defence_position": "The identification is unreliable due to the lack of a test identification parade.",
+          "section_refs": [
+            "BNSS s.327",
+            "BNSS s.54"
+          ]
+        },
+        {
+          "heading": "Nature and extent of injuries sustained",
+          "content": "The prosecution claims that the complainant sustained injuries to her right wrist and left knee, while the defence does not provide a position.",
+          "prosecution_position": "The complainant sustained injuries to her right wrist and left knee.",
+          "defence_position": "Not stated.",
+          "section_refs": [
+            "BNSS s.327"
+          ]
+        },
+        {
+          "heading": "Appropriate legal action to be taken",
+          "content": "The prosecution claims that appropriate legal action should be taken, while the defence does not provide a position.",
+          "prosecution_position": "Appropriate legal action should be taken.",
+          "defence_position": "Not stated.",
+          "section_refs": [
+            "BNSS s.327"
+          ]
+        }
+      ],
+      "evidence_links": [
+        {
+          "heading": "Incident description",
+          "content": "The incident is based on the statement of the complainant Priya Iyer, who claims to have been pushed forcefully and sustained injuries.",
+          "section_refs": [
+            "BSA s.19"
+          ]
+        }
+      ],
+      "legal_ingredients": [
+        {
+          "heading": "Identification of the accused",
+          "content": "The identification of the accused is based on later circumstances, as the complainant did not identify the accused at the scene.",
+          "section_refs": [
+            "BNSS s.327",
+            "BNSS s.54"
+          ]
+        },
+        {
+          "heading": "Provisions for identification",
+          "content": "The identification of the accused should be conducted through a test identification parade, as per the provisions of the Bharatiya Nagarik Suraksha Sanhita (2023).",
+          "section_refs": [
+            "BNSS s.54"
+          ]
+        }
+      ],
+      "exceptions": [],
+      "procedural_questions": [
+        "Was a test identification parade conducted to identify the accused?",
+        "What is the nature and extent of the injuries sustained by the complainant?",
+        "What is the appropriate legal action to be taken based on the current evidence?"
+      ],
+      "legal_authorities": [
+        {
+          "heading": "Identification of the accused",
+          "content": "The identification of the accused should be conducted through a test identification parade, as per the provisions of the Bharatiya Nagarik Suraksha Sanhita (2023).",
+          "section_refs": [
+            "BNSS s.54"
+          ]
+        }
+      ],
+      "counterarguments": [
+        {
+          "heading": "Identification reliability",
+          "content": "The prosecution claims that the identification is reliable, while the defence disputes it, arguing that no test identification parade was conducted.",
+          "prosecution_position": "The identification is reliable.",
+          "defence_position": "The identification is unreliable due to the lack of a test identification parade.",
+          "confidence": "LOW"
+        }
+      ],
+      "missing_information_items": [
+        "Details of the test identification parade (if conducted)",
+        "Medical report of the injuries sustained by the complainant"
+      ],
+      "uncertainty_items": [
+        "The reliability of the complainant's identification without a test identification parade",
+        "The nature and extent of the injuries sustained by the complainant"
+      ],
+      "executive_summary": "AI-GENERATED DECISION SUPPORT — The case involves disputed facts regarding the identification reliability and the nature of the injuries sustained by the complainant. The prosecution claims the identification is reliable, while the defence disputes it, arguing the lack of a test identification parade. The nature and extent of the injuries are also uncertain.",
+      "key_questions": [
+        "Was a test identification parade conducted to identify the accused?",
+        "What is the nature and extent of the injuries sustained by the complainant?",
+        "What is the appropriate legal action to be taken based on the current evidence?"
+      ],
+      "missing_information": "The case lacks details of the test identification parade (if conducted) and a medical report of the injuries sustained by the complainant.",
+      "uncertainty": "The analysis is based on allegations and lacks verified evidence. The reliability of the complainant's identification and the nature and extent of the injuries sustained are uncertain."
+    },
+    "executive_summary": "AI-GENERATED DECISION SUPPORT — The case involves disputed facts regarding the identification reliability and the nature of the injuries sustained by the complainant. The prosecution claims the identification is reliable, while the defence disputes it, arguing the lack of a test identification parade. The nature and extent of the injuries are also uncertain.",
+    "key_questions": [
+      "Was a test identification parade conducted to identify the accused?",
+      "What is the nature and extent of the injuries sustained by the complainant?",
+      "What is the appropriate legal action to be taken based on the current evidence?"
+    ]
+  },
+  {
+    "case": "SYN/2024/004",
+    "title": "State vs. Deepak Singh — Disputed Identification (No TI Parade)",
+    "submissions": [
+      {
+        "party": "DEFENCE",
+        "claims": 4,
+        "citations": 0,
+        "verified": 0,
+        "not_found": 0,
+        "errors": []
+      },
+      {
+        "party": "PROSECUTION",
+        "claims": 12,
+        "citations": 1,
+        "verified": 1,
+        "not_found": 0,
+        "errors": []
+      }
+    ],
+    "extraction_seconds": 196.5,
+    "analysis_seconds": 97.3,
+    "status": "COMPLETED",
+    "error": "",
+    "missing_keys": [],
+    "findings": {
+      "DISPUTED_FACT": 4,
+      "LEGAL_INGREDIENT": 2,
+      "PROCEDURAL_Q": 3,
+      "LEGAL_AUTHORITY": 2,
+      "COUNTERARGUMENT": 2,
+      "MISSING_INFO": 2,
+      "UNCERTAINTY": 3
+    },
+    "findings_total": 18,
+    "label_ok": true,
+    "verdict_phrases": [],
+    "refs_matched": 9,
+    "refs_not_retrieved": [],
+    "refs_auto_attached": 4,
+    "with_prosecution_position": 6,
+    "with_defence_position": 6,
+    "truncated": false,
+    "analysis_raw": {
+      "agreed_facts": [],
+      "disputed_facts": [
+        {
+          "heading": "Identification reliability",
+          "content": "The complainant Kavita Joshi identified the accused Deepak Singh as the perpetrator of the handbag snatching incident. The defence disputes the reliability of this identification and the absence of a test identification parade.",
+          "prosecution_position": "The identification is reliable and no test identification parade was necessary.",
+          "defence_position": "The identification is unreliable and a test identification parade should have been conducted.",
+          "section_refs": [
+            "BNSS s.327",
+            "BSA s.19"
+          ]
+        },
+        {
+          "heading": "Need for a test identification parade",
+          "content": "The prosecution claims that a test identification parade was not required, while the defence argues that such a parade should have been conducted to ensure the reliability of the identification.",
+          "prosecution_position": "No test identification parade was necessary.",
+          "defence_position": "A test identification parade should have been conducted.",
+          "section_refs": [
+            "BNSS s.327"
+          ]
+        },
+        {
+          "heading": "Allegations against Deepak Singh",
+          "content": "The prosecution alleges that Deepak Singh is the accused in the handbag snatching incident, while the defence denies these allegations.",
+          "prosecution_position": "Deepak Singh is the accused.",
+          "defence_position": "Deepak Singh denies all allegations.",
+          "section_refs": [
+            "BNSS s.39"
+          ]
+        },
+        {
+          "heading": "Lack of a test identification parade",
+          "content": "The prosecution claims that a test identification parade was not conducted, while the defence argues that such a parade should have been conducted.",
+          "prosecution_position": "No test identification parade was conducted.",
+          "defence_position": "A test identification parade should have been conducted.",
+          "section_refs": [
+            "BNSS s.327"
+          ]
+        }
+      ],
+      "evidence_links": [],
+      "legal_ingredients": [
+        {
+          "heading": "Identification report of magistrate",
+          "content": "The identification report, if produced, may be used as evidence in the trial, provided it does not contain statements that would be admissible under BSA s.19.",
+          "section_refs": [
+            "BNSS s.327"
+          ]
+        },
+        {
+          "heading": "Exclusion of evidence to contradict answers to questions testing veracity",
+          "content": "Evidence cannot be given to contradict a witness who has been asked and has answered any question which is relevant to the inquiry only in so far as it tends to shake his credit by injuring his character, except in certain exceptions.",
+          "section_refs": [
+            "BSA s.156"
+          ]
+        }
+      ],
+      "exceptions": [],
+      "procedural_questions": [
+        "Was a test identification parade conducted?",
+        "Was the identification report produced and is it admissible?",
+        "Was the complainant's identification reliable without a test identification parade?"
+      ],
+      "legal_authorities": [
+        {
+          "heading": "Section 327, Bharatiya Nagarik Suraksha Sanhita (2023)",
+          "content": "Any document purporting to be a report of identification under the hand of an Executive Magistrate may be used as evidence in any inquiry, trial or other proceeding under this Sanhita, although such Magistrate is not called as a witness.",
+          "section_refs": [
+            "BNSS s.327"
+          ]
+        },
+        {
+          "heading": "Section 19, Bharatiya Sakshya Adhiniyam (2023)",
+          "content": "A statement in a document, such as a letter, is admissible if it would be admissible under certain clauses, such as clause (b) of section 26, if the person were dead.",
+          "section_refs": [
+            "BSA s.19"
+          ]
+        }
+      ],
+      "counterarguments": [
+        {
+          "heading": "Identification reliability",
+          "content": "The prosecution argues that the identification is reliable, while the defence disputes this and argues that a test identification parade should have been conducted.",
+          "prosecution_position": "The identification is reliable and no test identification parade was necessary.",
+          "defence_position": "The identification is unreliable and a test identification parade should have been conducted.",
+          "confidence": "LOW"
+        },
+        {
+          "heading": "Need for a test identification parade",
+          "content": "The prosecution claims that a test identification parade was not required, while the defence argues that such a parade should have been conducted to ensure the reliability of the identification.",
+          "prosecution_position": "No test identification parade was necessary.",
+          "defence_position": "A test identification parade should have been conducted.",
+          "confidence": "LOW"
+        }
+      ],
+      "missing_information_items": [
+        "Details of the test identification parade (if conducted)",
+        "Details of the identification report (if produced)"
+      ],
+      "uncertainty_items": [
+        "The reliability of the identification without a test identification parade",
+        "The necessity of a test identification parade in this case"
+      ],
+      "executive_summary": "AI-GENERATED DECISION SUPPORT — This case involves disputed identification and the need for a test identification parade. The prosecution claims the identification is reliable and no parade was necessary, while the defence disputes the reliability and argues for a parade. The identification report, if produced, may be admissible, but its reliability is uncertain without a parade.",
+      "key_questions": [
+        "Was a test identification parade conducted?",
+        "Is the identification reliable without a test identification parade?",
+        "What are the details of the identification report (if produced)?"
+      ],
+      "missing_information": "The case lacks details of the test identification parade and the identification report, which are crucial for determining the reliability of the identification.",
+      "uncertainty": "The specific limitations for this analysis include the lack of evidence and witness statements, which are necessary to determine the reliability of the identification and the necessity of a test identification parade."
+    },
+    "executive_summary": "AI-GENERATED DECISION SUPPORT — This case involves disputed identification and the need for a test identification parade. The prosecution claims the identification is reliable and no parade was necessary, while the defence disputes the reliability and argues for a parade. The identification report, if produced, may be admissible, but its reliability is uncertain without a parade.",
+    "key_questions": [
+      "Was a test identification parade conducted?",
+      "Is the identification reliable without a test identification parade?",
+      "What are the details of the identification report (if produced)?"
+    ]
+  },
+  {
+    "case": "SYN/2024/005",
+    "title": "State vs. Amit Verma — Scanned FIR (Incomplete Text)",
+    "submissions": [
+      {
+        "party": "DEFENCE",
+        "claims": 2,
+        "citations": 0,
+        "verified": 0,
+        "not_found": 0,
+        "errors": []
+      },
+      {
+        "party": "PROSECUTION",
+        "claims": 10,
+        "citations": 1,
+        "verified": 0,
+        "not_found": 0,
+        "errors": []
+      }
+    ],
+    "extraction_seconds": 196.8,
+    "analysis_seconds": 84.5,
+    "status": "COMPLETED",
+    "error": "",
+    "missing_keys": [],
+    "findings": {
+      "DISPUTED_FACT": 4,
+      "LEGAL_INGREDIENT": 2,
+      "PROCEDURAL_Q": 2,
+      "LEGAL_AUTHORITY": 1,
+      "COUNTERARGUMENT": 2,
+      "MISSING_INFO": 2,
+      "UNCERTAINTY": 3
+    },
+    "findings_total": 16,
+    "label_ok": true,
+    "verdict_phrases": [],
+    "refs_matched": 7,
+    "refs_not_retrieved": [
+      "BNSS s.351"
+    ],
+    "refs_auto_attached": 4,
+    "with_prosecution_position": 6,
+    "with_defence_position": 6,
+    "truncated": false,
+    "analysis_raw": {
+      "agreed_facts": [],
+      "disputed_facts": [
+        {
+          "heading": "Presence of Amit Verma at the location",
+          "content": "The prosecution alleges that Amit Verma was present at the location and committed the alleged act, while the defence denies all allegations and the act.",
+          "prosecution_position": "Present at the location and committed the act",
+          "defence_position": "Denial of all allegations and the act",
+          "section_refs": [
+            "BNSS s.371",
+            "BNSS s.355"
+          ]
+        },
+        {
+          "heading": "Identification of the accused",
+          "content": "The prosecution claims that Kavita Joshi identified Amit Verma at the scene, while the defence does not provide a position.",
+          "prosecution_position": "Identification of Amit Verma at the scene",
+          "defence_position": "Not stated",
+          "section_refs": [
+            "BNSS s.308"
+          ]
+        },
+        {
+          "heading": "Nature of the incident (grabbing of handbag)",
+          "content": "The prosecution alleges that Amit Verma grabbed Kavita Joshi's handbag, while the defence denies the act.",
+          "prosecution_position": "Grabbing of handbag",
+          "defence_position": "Denial of the act",
+          "section_refs": [
+            "BNSS s.351"
+          ]
+        },
+        {
+          "heading": "Criminal Intimidation under BNS Section 351",
+          "content": "The prosecution requests action under BNS Section 351 for criminal intimidation, while the defence denies the act.",
+          "prosecution_position": "Criminal Intimidation under BNS Section 351",
+          "defence_position": "Denial of the act",
+          "section_refs": [
+            "BNS s.351"
+          ]
+        }
+      ],
+      "evidence_links": [],
+      "legal_ingredients": [
+        {
+          "heading": "Arrest and Identification",
+          "content": "The prosecution claims that Amit Verma was apprehended by constables, while the defence denies the act.",
+          "section_refs": [
+            "BNSS s.39"
+          ]
+        },
+        {
+          "heading": "Witness Protection",
+          "content": "Mr. Ashok Tiwari, a bystander, assisted Kavita Joshi and called the police.",
+          "section_refs": [
+            "BNSS s.216"
+          ]
+        }
+      ],
+      "exceptions": [],
+      "procedural_questions": [
+        "Is there sufficient evidence to support the identification of Amit Verma?",
+        "Does the absence of evidence and witnesses affect the case?"
+      ],
+      "legal_authorities": [
+        {
+          "heading": "Section 351, Bharatiya Nyaya Sanhita (2023)",
+          "content": "Criminal Intimidation",
+          "section_refs": [
+            "BNS s.351"
+          ]
+        }
+      ],
+      "counterarguments": [
+        {
+          "heading": "Identification of the accused",
+          "content": "The defence denies the identification of Amit Verma by Kavita Joshi.",
+          "prosecution_position": "Identification of Amit Verma at the scene",
+          "defence_position": "Denial of the identification",
+          "confidence": "LOW"
+        },
+        {
+          "heading": "Nature of the incident",
+          "content": "The defence denies the act of grabbing Kavita Joshi's handbag.",
+          "prosecution_position": "Grabbing of handbag",
+          "defence_position": "Denial of the act",
+          "confidence": "LOW"
+        }
+      ],
+      "missing_information_items": [
+        "Details of the incident and the exact nature of the alleged act",
+        "Identification documents or statements from Kavita Joshi and Mr. Ashok Tiwari"
+      ],
+      "uncertainty_items": [
+        "The exact nature of the alleged act and its categorization under BNS",
+        "The credibility of the identification of Amit Verma by Kavita Joshi"
+      ],
+      "executive_summary": "AI-GENERATED DECISION SUPPORT — The case involves disputed allegations against Amit Verma, including his presence at the location, identification, and the nature of the alleged act. The prosecution seeks action under BNS Section 351 for criminal intimidation, while the defence denies all allegations. The absence of evidence and witnesses complicates the case, and the identification of the accused remains uncertain.",
+      "key_questions": [
+        "What is the exact nature of the alleged act?",
+        "Is there sufficient evidence to support the identification of Amit Verma?",
+        "Does the absence of evidence and witnesses affect the case?"
+      ],
+      "missing_information": "The case lacks detailed evidence and witness statements, making it challenging to establish the exact nature of the alleged act and the credibility of the identification.",
+      "uncertainty": "The analysis is based on allegations and lacks verified evidence, making it uncertain whether the accused committed the alleged act."
+    },
+    "executive_summary": "AI-GENERATED DECISION SUPPORT — The case involves disputed allegations against Amit Verma, including his presence at the location, identification, and the nature of the alleged act. The prosecution seeks action under BNS Section 351 for criminal intimidation, while the defence denies all allegations. The absence of evidence and witnesses complicates the case, and the identification of the accused remains uncertain.",
+    "key_questions": [
+      "What is the exact nature of the alleged act?",
+      "Is there sufficient evidence to support the identification of Amit Verma?",
+      "Does the absence of evidence and witnesses affect the case?"
+    ]
+  },
+  {
+    "case": "SYN/2024/006",
+    "title": "State vs. Manoj Kumar — FIR Date vs Complaint Date Discrepancy",
+    "submissions": [
+      {
+        "party": "DEFENCE",
+        "claims": 3,
+        "citations": 0,
+        "verified": 0,
+        "not_found": 0,
+        "errors": []
+      },
+      {
+        "party": "PROSECUTION",
+        "claims": 12,
+        "citations": 0,
+        "verified": 0,
+        "not_found": 0,
+        "errors": [
+          "Citation verification failed: 'str' object has no attribute 'get'"
+        ]
+      }
+    ],
+    "extraction_seconds": 240.7,
+    "analysis_seconds": 72.0,
+    "status": "COMPLETED",
+    "error": "",
+    "missing_keys": [],
+    "findings": {
+      "DISPUTED_FACT": 1,
+      "LEGAL_INGREDIENT": 1,
+      "PROCEDURAL_Q": 2,
+      "COUNTERARGUMENT": 1,
+      "MISSING_INFO": 2,
+      "UNCERTAINTY": 2
+    },
+    "findings_total": 9,
+    "label_ok": true,
+    "verdict_phrases": [],
+    "refs_matched": 6,
+    "refs_not_retrieved": [],
+    "refs_auto_attached": 2,
+    "with_prosecution_position": 2,
+    "with_defence_position": 2,
+    "truncated": false,
+    "analysis_raw": {
+      "agreed_facts": [],
+      "disputed_facts": [
+        {
+          "heading": "Date discrepancy between FIR and complaint",
+          "content": "The FIR records the incident as 2024-10-12, 21:30 IST, but the complaint mentions a different date. This discrepancy has not been explained.",
+          "prosecution_position": "The prosecution claims the FIR date is accurate.",
+          "defence_position": "The defence claims the complaint date is accurate and highlights the discrepancy.",
+          "section_refs": [
+            "BNSS s.355",
+            "BNSS s.356",
+            "BNSS s.187"
+          ]
+        }
+      ],
+      "evidence_links": [],
+      "legal_ingredients": [
+        {
+          "heading": "Procedures for registering FIR",
+          "content": "The FIR was registered on 2024-10-12, 21:30 IST by SI Saxena.",
+          "section_refs": [
+            "BNSS s.355",
+            "BNSS s.356",
+            "BNSS s.187"
+          ]
+        }
+      ],
+      "exceptions": [],
+      "procedural_questions": [
+        "Is the date discrepancy between the FIR and the complaint significant for the case?",
+        "What is the reason for the date discrepancy, and how does it affect the investigation?"
+      ],
+      "legal_authorities": [],
+      "counterarguments": [
+        {
+          "heading": "Date discrepancy",
+          "content": "The prosecution argues that the FIR date is accurate, while the defence argues that the complaint date is accurate and highlights the discrepancy.",
+          "prosecution_position": "The FIR date is accurate.",
+          "defence_position": "The complaint date is accurate and the discrepancy needs to be explained.",
+          "confidence": "LOW"
+        }
+      ],
+      "missing_information_items": [
+        "The exact date mentioned in the complaint.",
+        "The reason for the date discrepancy."
+      ],
+      "uncertainty_items": [
+        "The exact nature of the incident (theft or cheating) is not clear from the provided information."
+      ],
+      "executive_summary": "AI-GENERATED DECISION SUPPORT — The case involves a date discrepancy between the FIR and the complaint, which has not been explained. The legal provisions related to the procedures for registering FIR and the handling of discrepancies need to be considered. The exact nature of the incident and the reason for the date discrepancy are uncertain.",
+      "key_questions": [
+        "What is the exact date mentioned in the complaint?",
+        "What is the reason for the date discrepancy between the FIR and the complaint?",
+        "Is the nature of the incident (theft or cheating) clearly established?",
+        "How does the date discrepancy affect the investigation and legal proceedings?"
+      ],
+      "missing_information": "The exact date mentioned in the complaint and the reason for the date discrepancy are missing. The nature of the incident is also not clearly established.",
+      "uncertainty": "The specific date mentioned in the complaint and the reason for the date discrepancy are uncertain. The nature of the incident (theft or cheating) is also uncertain."
+    },
+    "executive_summary": "AI-GENERATED DECISION SUPPORT — The case involves a date discrepancy between the FIR and the complaint, which has not been explained. The legal provisions related to the procedures for registering FIR and the handling of discrepancies need to be considered. The exact nature of the incident and the reason for the date discrepancy are uncertain.",
+    "key_questions": [
+      "What is the exact date mentioned in the complaint?",
+      "What is the reason for the date discrepancy between the FIR and the complaint?",
+      "Is the nature of the incident (theft or cheating) clearly established?",
+      "How does the date discrepancy affect the investigation and legal proceedings?"
+    ]
+  },
+  {
+    "case": "SYN/2024/007",
+    "title": "State vs. Karan Mehta — Electronic Evidence with Uncertain Provenance",
+    "submissions": [
+      {
+        "party": "DEFENCE",
+        "claims": 4,
+        "citations": 0,
+        "verified": 0,
+        "not_found": 0,
+        "errors": []
+      },
+      {
+        "party": "PROSECUTION",
+        "claims": 7,
+        "citations": 1,
+        "verified": 1,
+        "not_found": 0,
+        "errors": []
+      }
+    ],
+    "extraction_seconds": 424.5,
+    "analysis_seconds": 156.4,
+    "status": "COMPLETED",
+    "error": "",
+    "missing_keys": [],
+    "findings": {
+      "DISPUTED_FACT": 2,
+      "EVIDENCE_LINK": 1,
+      "LEGAL_INGREDIENT": 1,
+      "PROCEDURAL_Q": 3,
+      "LEGAL_AUTHORITY": 3,
+      "COUNTERARGUMENT": 2,
+      "MISSING_INFO": 2,
+      "UNCERTAINTY": 3
+    },
+    "findings_total": 17,
+    "label_ok": true,
+    "verdict_phrases": [],
+    "refs_matched": 13,
+    "refs_not_retrieved": [],
+    "refs_auto_attached": 4,
+    "with_prosecution_position": 4,
+    "with_defence_position": 4,
+    "truncated": false,
+    "analysis_raw": {
+      "agreed_facts": [],
+      "disputed_facts": [
+        {
+          "heading": "Identification of the accused",
+          "content": "The prosecution alleges that the accused, Karan Mehta, was identified later as the individual who grabbed the complainant's handbag. The defence denies the involvement of the accused.",
+          "prosecution_position": "The accused was not apprehended at the scene, and identification is based on later circumstances.",
+          "defence_position": "The accused denies all allegations and does not dispute presence at the location but denies the alleged act.",
+          "section_refs": [
+            "BNSS s.308",
+            "BNSS s.39",
+            "BNSS s.129"
+          ]
+        },
+        {
+          "heading": "Proper seizure of electronic evidence",
+          "content": "The defence claims that the CCTV footage was obtained without proper seizure documentation, and the hash integrity is unverified.",
+          "prosecution_position": "Not stated",
+          "defence_position": "The defence seeks to challenge the admissibility of the electronic evidence and to have the case proceed without the electronic evidence.",
+          "section_refs": [
+            "BNSS s.503",
+            "BNSS s.193",
+            "BNSS s.530"
+          ]
+        }
+      ],
+      "evidence_links": [
+        {
+          "heading": "CCTV footage",
+          "content": "The prosecution claims to have CCTV footage of the incident, but the defence challenges the seizure and integrity of the evidence.",
+          "section_refs": [
+            "BNSS s.503",
+            "BNSS s.193",
+            "BNSS s.530"
+          ]
+        }
+      ],
+      "legal_ingredients": [
+        {
+          "heading": "Criminal Intimidation",
+          "content": "The prosecution is alleging criminal intimidation under Section 351 of the Bharatiya Nyaya Sanhita (BNS).",
+          "section_refs": [
+            "BNS s.351"
+          ]
+        }
+      ],
+      "exceptions": [],
+      "procedural_questions": [
+        "How will the identification of the accused be substantiated?",
+        "Is the electronic evidence properly seized and verified?",
+        "What is the basis for the prosecution's claim of criminal intimidation?"
+      ],
+      "legal_authorities": [
+        {
+          "heading": "Section 308, BNSS",
+          "content": "Evidence taken in the course of the trial or other proceeding shall be taken in the presence of the accused, or, when his personal attendance is dispensed with, in the presence of his advocate including through audio-video electronic means at the designated place to be notified by the State Government.",
+          "section_refs": [
+            "BNSS s.308"
+          ]
+        },
+        {
+          "heading": "Section 193, BNSS",
+          "content": "The report of the police officer on the completion of the investigation must include the sequence of custody in case of electronic device.",
+          "section_refs": [
+            "BNSS s.193"
+          ]
+        },
+        {
+          "heading": "Section 503, BNSS",
+          "content": "The Magistrate may make such order as he thinks fit respecting the disposal of such property or the delivery of such property to the person entitled to the possession thereof, or if such person cannot be ascertained, respecting the custody and production of such property.",
+          "section_refs": [
+            "BNSS s.503"
+          ]
+        }
+      ],
+      "counterarguments": [
+        {
+          "heading": "Proper Seizure of Electronic Evidence",
+          "content": "The prosecution must ensure that the electronic evidence is properly seized and verified to meet the requirements of Section 503 of BNSS.",
+          "prosecution_position": "Not stated",
+          "defence_position": "The defence seeks to challenge the admissibility of the electronic evidence and to have the case proceed without the electronic evidence.",
+          "confidence": "LOW"
+        },
+        {
+          "heading": "Identification of the Accused",
+          "content": "The prosecution must provide sufficient evidence to substantiate the identification of the accused, as required by Section 308 of BNSS.",
+          "prosecution_position": "The accused was not apprehended at the scene, and identification is based on later circumstances.",
+          "defence_position": "The accused denies all allegations and does not dispute presence at the location but denies the alleged act.",
+          "confidence": "MEDIUM"
+        }
+      ],
+      "missing_information_items": [
+        "Details of the CCTV footage and its seizure process.",
+        "Verification of the hash integrity of the electronic evidence."
+      ],
+      "uncertainty_items": [
+        "The specific circumstances under which the identification of the accused was made.",
+        "The exact nature and sequence of custody of the electronic evidence."
+      ],
+      "executive_summary": "AI-GENERATED DECISION SUPPORT — This case involves disputed allegations of criminal intimidation and the admissibility of electronic evidence. The prosecution must ensure proper seizure and verification of the electronic evidence, while the defence challenges the identification of the accused and the admissibility of the evidence.",
+      "key_questions": [
+        "How will the identification of the accused be substantiated?",
+        "Is the electronic evidence properly seized and verified?",
+        "What is the basis for the prosecution's claim of criminal intimidation?"
+      ],
+      "missing_information": "The case lacks details regarding the CCTV footage and its seizure process, as well as the verification of the hash integrity of the electronic evidence.",
+      "uncertainty": "The specific circumstances under which the identification of the accused was made and the exact nature and sequence of custody of the electronic evidence are uncertain."
+    },
+    "executive_summary": "AI-GENERATED DECISION SUPPORT — This case involves disputed allegations of criminal intimidation and the admissibility of electronic evidence. The prosecution must ensure proper seizure and verification of the electronic evidence, while the defence challenges the identification of the accused and the admissibility of the evidence.",
+    "key_questions": [
+      "How will the identification of the accused be substantiated?",
+      "Is the electronic evidence properly seized and verified?",
+      "What is the basis for the prosecution's claim of criminal intimidation?"
+    ]
+  },
+  {
+    "case": "SYN/2024/008",
+    "title": "State vs. Amit Verma — Alternative Explanation of Events",
+    "submissions": [
+      {
+        "party": "DEFENCE",
+        "claims": 4,
+        "citations": 0,
+        "verified": 0,
+        "not_found": 0,
+        "errors": []
+      },
+      {
+        "party": "PROSECUTION",
+        "claims": 9,
+        "citations": 1,
+        "verified": 1,
+        "not_found": 0,
+        "errors": []
+      }
+    ],
+    "extraction_seconds": 266.9,
+    "analysis_seconds": 125.1,
+    "status": "COMPLETED",
+    "error": "",
+    "missing_keys": [],
+    "findings": {
+      "DISPUTED_FACT": 8,
+      "LEGAL_INGREDIENT": 3,
+      "PROCEDURAL_Q": 5,
+      "LEGAL_AUTHORITY": 3,
+      "COUNTERARGUMENT": 1,
+      "MISSING_INFO": 2,
+      "UNCERTAINTY": 4
+    },
+    "findings_total": 26,
+    "label_ok": true,
+    "verdict_phrases": [],
+    "refs_matched": 15,
+    "refs_not_retrieved": [
+      "BNSS s.19"
+    ],
+    "refs_auto_attached": 2,
+    "with_prosecution_position": 9,
+    "with_defence_position": 9,
+    "truncated": false,
+    "analysis_raw": {
+      "agreed_facts": [],
+      "disputed_facts": [
+        {
+          "heading": "Accusation of Amit Verma",
+          "content": "The prosecution alleges that Amit Verma is the accused, while the defence denies the accusation.",
+          "prosecution_position": "Accused Amit Verma of the alleged charges.",
+          "defence_position": "Exoneration of Amit Verma from the alleged charges.",
+          "section_refs": [
+            "BNSS s.371",
+            "BNSS s.246"
+          ]
+        },
+        {
+          "heading": "Presence at the location",
+          "content": "The prosecution alleges that the accused was present at the location, while the defence denies the presence and claims the accused was retrieving his own property.",
+          "prosecution_position": "Presence at the location.",
+          "defence_position": "Exoneration of Amit Verma from the alleged charges.",
+          "section_refs": [
+            "BNSS s.39"
+          ]
+        },
+        {
+          "heading": "Intent behind the alleged act",
+          "content": "The prosecution alleges that the accused had a dishonest intention, while the defence claims there was no dishonest intention.",
+          "prosecution_position": "Dishonest intention behind the alleged act.",
+          "defence_position": "No dishonest intention.",
+          "section_refs": [
+            "BNSS s.183",
+            "BNSS s.19"
+          ]
+        },
+        {
+          "heading": "Ownership of the property in question",
+          "content": "The defence claims that the accused was retrieving his own property, while the prosecution does not dispute the presence but denies the act.",
+          "prosecution_position": "Not stated.",
+          "defence_position": "Exoneration of Amit Verma from the alleged charges.",
+          "section_refs": [
+            "BNSS s.219"
+          ]
+        },
+        {
+          "heading": "Identification of the accused",
+          "content": "The prosecution alleges that the complainant identified the accused, while the defence does not provide a position.",
+          "prosecution_position": "Identification of the accused.",
+          "defence_position": "Not stated.",
+          "section_refs": [
+            "BNSS s.308"
+          ]
+        },
+        {
+          "heading": "Nature of the incident (robbery)",
+          "content": "The prosecution alleges that the incident was a robbery, while the defence does not provide a position.",
+          "prosecution_position": "Nature of the incident as a robbery.",
+          "defence_position": "Not stated.",
+          "section_refs": [
+            "BNSS s.509"
+          ]
+        },
+        {
+          "heading": "Complainant's distress and loss",
+          "content": "The prosecution alleges that the complainant suffered distress and loss, while the defence does not provide a position.",
+          "prosecution_position": "Complainant's distress and loss.",
+          "defence_position": "Not stated.",
+          "section_refs": [
+            "BSA s.120"
+          ]
+        },
+        {
+          "heading": "Appropriate legal action",
+          "content": "The prosecution requests appropriate legal action, while the defence does not provide a position.",
+          "prosecution_position": "Appropriate legal action as per law.",
+          "defence_position": "Not stated.",
+          "section_refs": [
+            "BNSS s.371"
+          ]
+        }
+      ],
+      "evidence_links": [],
+      "legal_ingredients": [
+        {
+          "heading": "Recording of confessions and statements",
+          "content": "The prosecution must ensure that any confession or statement recorded under Section 183 of the Bharatiya Nagarik Suraksha Sanhita (2023) is recorded in the presence of the accused or their advocate.",
+          "section_refs": [
+            "BNSS s.183"
+          ]
+        },
+        {
+          "heading": "Provisions for arrest on refusal to give name and residence",
+          "content": "The accused may be arrested if they refuse to give their name and residence or provide a false name or residence, as per Section 39 of the Bharatiya Nagarik Suraksha Sanhita (2023).",
+          "section_refs": [
+            "BNSS s.39"
+          ]
+        },
+        {
+          "heading": "Provisions for exonerating the accused",
+          "content": "The defence may argue that the accused was exonerated from the alleged charges, as per Section 246 of the Bharatiya Nagarik Suraksha Sanhita (2023).",
+          "section_refs": [
+            "BNSS s.246"
+          ]
+        }
+      ],
+      "exceptions": [],
+      "procedural_questions": [
+        "Is there any evidence to support the identification of the accused?",
+        "What is the nature of the property in question, and is there any evidence to support the defence's claim that the accused was retrieving his own property?",
+        "Has the accused been formally charged, and if so, what are the charges?",
+        "Is there any evidence to support the prosecution's claim that the incident was a robbery?",
+        "Has the complainant provided any evidence of distress and loss?"
+      ],
+      "legal_authorities": [
+        {
+          "heading": "Section 183 of BNSS",
+          "content": "The prosecution must ensure that any confession or statement recorded under Section 183 of the Bharatiya Nagarik Suraksha Sanhita (2023) is recorded in the presence of the accused or their advocate.",
+          "section_refs": [
+            "BNSS s.183"
+          ]
+        },
+        {
+          "heading": "Section 39 of BNSS",
+          "content": "The accused may be arrested if they refuse to give their name and residence or provide a false name or residence, as per Section 39 of the Bharatiya Nagarik Suraksha Sanhita (2023).",
+          "section_refs": [
+            "BNSS s.39"
+          ]
+        },
+        {
+          "heading": "Section 246 of BNSS",
+          "content": "The defence may argue that the accused was exonerated from the alleged charges, as per Section 246 of the Bharatiya Nagarik Suraksha Sanhita (2023).",
+          "section_refs": [
+            "BNSS s.246"
+          ]
+        }
+      ],
+      "counterarguments": [
+        {
+          "heading": "Prosecution's counterargument to the defence's claim of exonerating the accused",
+          "content": "The prosecution may argue that the defence's claim of exonerating the accused is not supported by any evidence and that the accused is still charged with the alleged offences.",
+          "prosecution_position": "Exoneration of Amit Verma from the alleged charges.",
+          "defence_position": "Exoneration of Amit Verma from the alleged charges.",
+          "confidence": "LOW"
+        }
+      ],
+      "missing_information_items": [
+        "No evidence registered.",
+        "No witnesses registered."
+      ],
+      "uncertainty_items": [
+        "The nature of the incident (robbery) is not clearly established.",
+        "The intent behind the alleged act is not clearly established.",
+        "The ownership of the property in question is not clearly established."
+      ],
+      "executive_summary": "AI-GENERATED DECISION SUPPORT — This case involves disputed allegations against Amit Verma, with the prosecution alleging robbery and distress, while the defence denies the charges and claims the accused was retrieving his own property. The legal ingredients highlight the need for proper recording of statements and the possibility of exonerating the accused. The case lacks evidence and witnesses, and the nature of the incident and intent are uncertain.",
+      "key_questions": [
+        "What evidence supports the identification of the accused?",
+        "What evidence supports the nature of the property in question?",
+        "What evidence supports the intent behind the alleged act?",
+        "What evidence supports the claim that the accused was retrieving his own property?"
+      ],
+      "missing_information": "The case lacks evidence and witnesses, and the nature of the incident and intent are uncertain.",
+      "uncertainty": "This analysis is based on allegations and lacks evidence and witnesses. The nature of the incident and intent are uncertain."
+    },
+    "executive_summary": "AI-GENERATED DECISION SUPPORT — This case involves disputed allegations against Amit Verma, with the prosecution alleging robbery and distress, while the defence denies the charges and claims the accused was retrieving his own property. The legal ingredients highlight the need for proper recording of statements and the possibility of exonerating the accused. The case lacks evidence and witnesses, and the nature of the incident and intent are uncertain.",
+    "key_questions": [
+      "What evidence supports the identification of the accused?",
+      "What evidence supports the nature of the property in question?",
+      "What evidence supports the intent behind the alleged act?",
+      "What evidence supports the claim that the accused was retrieving his own property?"
+    ]
+  },
+  {
+    "case": "SYN/2024/009",
+    "title": "State vs. Arjun Reddy — Circumstantial Evidence Only",
+    "submissions": [
+      {
+        "party": "DEFENCE",
+        "claims": 3,
+        "citations": 0,
+        "verified": 0,
+        "not_found": 0,
+        "errors": []
+      },
+      {
+        "party": "PROSECUTION",
+        "claims": 21,
+        "citations": 1,
+        "verified": 0,
+        "not_found": 0,
+        "errors": []
+      }
+    ],
+    "extraction_seconds": 350.9,
+    "analysis_seconds": 175.7,
+    "status": "COMPLETED",
+    "error": "",
+    "missing_keys": [],
+    "findings": {
+      "DISPUTED_FACT": 3,
+      "EVIDENCE_LINK": 3,
+      "LEGAL_INGREDIENT": 2,
+      "PROCEDURAL_Q": 3,
+      "LEGAL_AUTHORITY": 1,
+      "COUNTERARGUMENT": 1,
+      "MISSING_INFO": 3,
+      "UNCERTAINTY": 4
+    },
+    "findings_total": 20,
+    "label_ok": true,
+    "verdict_phrases": [
+      "\\bis guilty\\b",
+      "\\bis innocent\\b"
+    ],
+    "refs_matched": 11,
+    "refs_not_retrieved": [],
+    "refs_auto_attached": 2,
+    "with_prosecution_position": 4,
+    "with_defence_position": 4,
+    "truncated": false,
+    "analysis_raw": {
+      "agreed_facts": [],
+      "disputed_facts": [
+        {
+          "heading": "Allegations against Arjun Reddy",
+          "content": "The prosecution alleges that Arjun Reddy pushed Geeta Nair, causing her injuries. The defence denies these allegations.",
+          "prosecution_position": "The prosecution claims that Arjun Reddy is guilty of assault.",
+          "defence_position": "The defence denies the allegations and claims that Arjun Reddy is innocent.",
+          "section_refs": [
+            "BNSS s.371",
+            "BNSS s.374"
+          ]
+        },
+        {
+          "heading": "Reliance on circumstantial evidence",
+          "content": "The prosecution relies solely on circumstantial evidence, while the defence argues that such evidence is insufficient to establish guilt.",
+          "prosecution_position": "The prosecution believes that the circumstantial evidence is sufficient to establish the accused's guilt.",
+          "defence_position": "The defence argues that the prosecution's reliance on circumstantial evidence is insufficient to establish the accused's guilt.",
+          "section_refs": [
+            "BSA s.19"
+          ]
+        },
+        {
+          "heading": "Absence of direct eyewitness testimony",
+          "content": "No independent witness was present at the scene, and Geeta Nair could not identify the accused directly.",
+          "prosecution_position": "The prosecution argues that the absence of direct eyewitness testimony does not negate the circumstantial evidence.",
+          "defence_position": "The defence argues that the absence of direct eyewitness testimony weakens the prosecution's case.",
+          "section_refs": [
+            "BNSS s.308"
+          ]
+        }
+      ],
+      "evidence_links": [
+        {
+          "heading": "Identification of the accused",
+          "content": "Geeta Nair could not identify the accused directly, which may impact the reliability of the evidence.",
+          "section_refs": [
+            "BNSS s.308"
+          ]
+        },
+        {
+          "heading": "Nature of the injury and its causation",
+          "content": "The nature and causation of the injuries sustained by Geeta Nair need to be established.",
+          "section_refs": [
+            "BNSS s.369"
+          ]
+        },
+        {
+          "heading": "Absence of independent witnesses",
+          "content": "The absence of independent witnesses may impact the credibility of the prosecution's case.",
+          "section_refs": [
+            "BNSS s.355"
+          ]
+        }
+      ],
+      "legal_ingredients": [
+        {
+          "heading": "Circumstantial evidence",
+          "content": "The prosecution relies on circumstantial evidence, which may be insufficient to establish the accused's guilt.",
+          "section_refs": [
+            "BSA s.19"
+          ]
+        },
+        {
+          "heading": "Procedures for inquiries and trials in absence of the accused",
+          "content": "If the accused is not present, the trial may proceed in his absence, but the prosecution must ensure that the evidence is sufficient.",
+          "section_refs": [
+            "BNSS s.355",
+            "BNSS s.356"
+          ]
+        }
+      ],
+      "exceptions": [],
+      "procedural_questions": [
+        "Is the accused present for the proceedings?",
+        "Is the evidence sufficient to establish the accused's guilt based on circumstantial evidence?",
+        "How will the absence of direct eyewitness testimony impact the prosecution's case?"
+      ],
+      "legal_authorities": [
+        {
+          "heading": "Circumstantial evidence",
+          "content": "The prosecution's reliance on circumstantial evidence may be insufficient to establish the accused's guilt.",
+          "section_refs": [
+            "BSA s.19"
+          ]
+        }
+      ],
+      "counterarguments": [
+        {
+          "heading": "Circumstantial evidence",
+          "content": "The defence argues that the prosecution's reliance on circumstantial evidence is insufficient to establish the accused's guilt.",
+          "prosecution_position": "The prosecution believes that the circumstantial evidence is sufficient to establish the accused's guilt.",
+          "defence_position": "The defence argues that the prosecution's reliance on circumstantial evidence is insufficient to establish the accused's guilt.",
+          "confidence": "LOW"
+        }
+      ],
+      "missing_information_items": [
+        "Details of the injuries sustained by Geeta Nair",
+        "Medical reports or evidence of the injuries",
+        "Any statements or evidence from the accused"
+      ],
+      "uncertainty_items": [
+        "The exact nature and causation of the injuries sustained by Geeta Nair",
+        "The credibility of the prosecution's circumstantial evidence",
+        "The reliability of Geeta Nair's identification of the accused"
+      ],
+      "executive_summary": "AI-GENERATED DECISION SUPPORT — This case involves allegations of assault against Arjun Reddy based on circumstantial evidence. The prosecution's reliance on such evidence is disputed by the defence, which argues that the evidence is insufficient to establish guilt. The absence of direct eyewitness testimony and the identification of the accused are also points of contention. The case is under investigation, and further evidence and statements are needed to resolve the dispute.",
+      "key_questions": [
+        "What are the exact nature and causation of the injuries sustained by Geeta Nair?",
+        "Is the prosecution's reliance on circumstantial evidence sufficient to establish the accused's guilt?",
+        "How reliable is Geeta Nair's identification of the accused?",
+        "Are there any procedural issues that need to be addressed in the absence of the accused?"
+      ],
+      "missing_information": "The case lacks medical reports, statements from the accused, and further evidence to substantiate the prosecution's claims. The exact nature and causation of the injuries, as well as the reliability of the identification, are unclear.",
+      "uncertainty": "This analysis is based on the available allegations and legal provisions. The specific nature of the injuries, their causation, and the reliability of the identification are uncertain until further evidence is provided."
+    },
+    "executive_summary": "AI-GENERATED DECISION SUPPORT — This case involves allegations of assault against Arjun Reddy based on circumstantial evidence. The prosecution's reliance on such evidence is disputed by the defence, which argues that the evidence is insufficient to establish guilt. The absence of direct eyewitness testimony and the identification of the accused are also points of contention. The case is under investigation, and further evidence and statements are needed to resolve the dispute.",
+    "key_questions": [
+      "What are the exact nature and causation of the injuries sustained by Geeta Nair?",
+      "Is the prosecution's reliance on circumstantial evidence sufficient to establish the accused's guilt?",
+      "How reliable is Geeta Nair's identification of the accused?",
+      "Are there any procedural issues that need to be addressed in the absence of the accused?"
+    ]
+  },
+  {
+    "case": "SYN/2024/010",
+    "title": "State vs. Vikram Patel — Defence Alibi with Corroboration Gap",
+    "submissions": [
+      {
+        "party": "DEFENCE",
+        "claims": 4,
+        "citations": 0,
+        "verified": 0,
+        "not_found": 0,
+        "errors": []
+      },
+      {
+        "party": "PROSECUTION",
+        "claims": 10,
+        "citations": 1,
+        "verified": 1,
+        "not_found": 0,
+        "errors": []
+      }
+    ],
+    "extraction_seconds": 207.1,
+    "analysis_seconds": 115.8,
+    "status": "COMPLETED",
+    "error": "",
+    "missing_keys": [],
+    "findings": {
+      "DISPUTED_FACT": 4,
+      "EVIDENCE_LINK": 3,
+      "LEGAL_INGREDIENT": 3,
+      "PROCEDURAL_Q": 2,
+      "LEGAL_AUTHORITY": 1,
+      "COUNTERARGUMENT": 2,
+      "MISSING_INFO": 2,
+      "UNCERTAINTY": 3
+    },
+    "findings_total": 20,
+    "label_ok": true,
+    "verdict_phrases": [],
+    "refs_matched": 14,
+    "refs_not_retrieved": [],
+    "refs_auto_attached": 4,
+    "with_prosecution_position": 6,
+    "with_defence_position": 6,
+    "truncated": false,
+    "analysis_raw": {
+      "agreed_facts": [],
+      "disputed_facts": [
+        {
+          "heading": "Identification reliability",
+          "content": "The prosecution alleges that the complainant identified the accused as the perpetrator, while the defence disputes this identification, arguing that it is unreliable due to the lack of a test identification parade.",
+          "prosecution_position": "The identification is reliable and based on the complainant's account.",
+          "defence_position": "The identification is unreliable due to the lack of a test identification parade.",
+          "section_refs": [
+            "BNSS s.308",
+            "BSA s.156"
+          ]
+        },
+        {
+          "heading": "Alibi support",
+          "content": "The defence claims that the accused was at a different location at the time of the alleged incident, supported by a witness who was not examined during the investigation.",
+          "prosecution_position": "The accused's alibi is not supported by evidence.",
+          "defence_position": "The accused's alibi is supported by a witness who was not examined during the investigation.",
+          "section_refs": [
+            "BNSS s.39",
+            "BNSS s.246"
+          ]
+        },
+        {
+          "heading": "Test identification parade",
+          "content": "The defence argues that the identification made by the complainant is unreliable due to the lack of a test identification parade.",
+          "prosecution_position": "A test identification parade was conducted.",
+          "defence_position": "No test identification parade was conducted.",
+          "section_refs": [
+            "BNSS s.308"
+          ]
+        },
+        {
+          "heading": "Witness examination",
+          "content": "The defence mentions a witness who supports the alibi but notes that the witness was not examined during the investigation.",
+          "prosecution_position": "The witness was examined and corroborated the complainant's account.",
+          "defence_position": "The witness supports the alibi but was not examined during the investigation.",
+          "section_refs": [
+            "BNSS s.39"
+          ]
+        }
+      ],
+      "evidence_links": [
+        {
+          "heading": "Identification of the accused",
+          "content": "The complainant identified the accused as the perpetrator of the incident.",
+          "section_refs": [
+            "BNSS s.308"
+          ]
+        },
+        {
+          "heading": "Loss and distress caused to the complainant",
+          "content": "The complainant suffered loss and distress as a result of the incident.",
+          "section_refs": [
+            "BNSS s.308"
+          ]
+        },
+        {
+          "heading": "Appropriate legal action to be taken",
+          "content": "The complainant requests appropriate legal action to be taken as per law.",
+          "section_refs": [
+            "BNSS s.308"
+          ]
+        }
+      ],
+      "legal_ingredients": [
+        {
+          "heading": "Alibi",
+          "content": "The defence provides an alibi for the accused, stating that he was not present at the scene of the alleged incident.",
+          "section_refs": [
+            "BNSS s.246"
+          ]
+        },
+        {
+          "heading": "Identification",
+          "content": "The complainant identified the accused as the perpetrator of the incident.",
+          "section_refs": [
+            "BNSS s.308"
+          ]
+        },
+        {
+          "heading": "Loss and distress",
+          "content": "The incident caused the complainant loss and distress.",
+          "section_refs": [
+            "BNSS s.308"
+          ]
+        }
+      ],
+      "exceptions": [],
+      "procedural_questions": [
+        "Was a test identification parade conducted?",
+        "Was the witness supporting the alibi examined during the investigation?"
+      ],
+      "legal_authorities": [
+        {
+          "heading": "Identification and alibi",
+          "content": "The identification of the accused and the alibi provided by the defence are key points in the case.",
+          "section_refs": [
+            "BNSS s.308",
+            "BNSS s.246"
+          ]
+        }
+      ],
+      "counterarguments": [
+        {
+          "heading": "Identification reliability",
+          "content": "The prosecution argues that the identification is reliable based on the complainant's account, while the defence disputes this due to the lack of a test identification parade.",
+          "prosecution_position": "The identification is reliable and based on the complainant's account.",
+          "defence_position": "The identification is unreliable due to the lack of a test identification parade.",
+          "confidence": "LOW"
+        },
+        {
+          "heading": "Alibi support",
+          "content": "The prosecution argues that the witness was examined and corroborated the complainant's account, while the defence argues that the witness supports the alibi but was not examined.",
+          "prosecution_position": "The witness was examined and corroborated the complainant's account.",
+          "defence_position": "The witness supports the alibi but was not examined during the investigation.",
+          "confidence": "LOW"
+        }
+      ],
+      "missing_information_items": [
+        "Details of the test identification parade (if conducted)",
+        "Details of the witness supporting the alibi (if examined)"
+      ],
+      "uncertainty_items": [
+        "The reliability of the identification without a test identification parade",
+        "The credibility of the witness supporting the alibi without examination"
+      ],
+      "executive_summary": "AI-GENERATED DECISION SUPPORT — This case involves disputed facts regarding the identification of the accused and the support for the accused's alibi. The prosecution claims a reliable identification, while the defence disputes it due to the lack of a test identification parade. The defence also presents an alibi supported by a witness who was not examined during the investigation. The legal ingredients include the identification and the alibi, and the case is currently under investigation with no evidence or witnesses registered.",
+      "key_questions": [
+        "Was a test identification parade conducted?",
+        "Was the witness supporting the alibi examined during the investigation?",
+        "What are the details of the incident and the identification process?",
+        "What are the details of the witness supporting the alibi and their examination?"
+      ],
+      "missing_information": "The case lacks details of the test identification parade and the examination of the witness supporting the alibi. These are crucial for establishing the reliability of the identification and the credibility of the alibi.",
+      "uncertainty": "The specific limitations for this analysis include the lack of evidence and witnesses, the reliability of the identification without a test identification parade, and the credibility of the witness supporting the alibi without examination."
+    },
+    "executive_summary": "AI-GENERATED DECISION SUPPORT — This case involves disputed facts regarding the identification of the accused and the support for the accused's alibi. The prosecution claims a reliable identification, while the defence disputes it due to the lack of a test identification parade. The defence also presents an alibi supported by a witness who was not examined during the investigation. The legal ingredients include the identification and the alibi, and the case is currently under investigation with no evidence or witnesses registered.",
+    "key_questions": [
+      "Was a test identification parade conducted?",
+      "Was the witness supporting the alibi examined during the investigation?",
+      "What are the details of the incident and the identification process?",
+      "What are the details of the witness supporting the alibi and their examination?"
+    ]
+  }
+]

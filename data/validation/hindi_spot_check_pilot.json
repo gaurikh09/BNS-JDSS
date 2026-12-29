@@ -1,0 +1,18 @@
+{
+  "note": "Pilot review of seed 20261211 before the last extraction fixes (21 of 30 sections reviewed). The errors found here led to the fixes in hindi_ocr (bottom crop 770->786pt, digit re-read, (ii)/(iii) mapping) and hindi_sections (closing-heading rule, 'N,' starts). Not the reported measurement.",
+  "reviewed": 21,
+  "passed": 9,
+  "failures": {
+    "BNS_348": ["title: hyphen missing in सम्पत्ति-चिह्न"],
+    "BNS_98": ["मैं for में", "स्पष्टीकरण 4 for 1", "रूठि for रूढ़ि"],
+    "BNS_291": ["मैं for में"],
+    "BNS_70": ["अद्यसर for अग्रसर"],
+    "BNS_199": ["24 for 124", "443 for 143", "444 for 144", "extra dot after 173"],
+    "BNS_286": ["विषेले for विषैले (x3, title)", "विषेैले"],
+    "BNSS_406": ["title: मजिस्ट्रिट"],
+    "BNSS_340": ["title: विस्टूध for विरुद्ध"],
+    "BNSS_348": ["ऊन्य for अन्य"],
+    "BNSS_423": ["section 424 merged into 423 (number read as '424,')"],
+    "BSA_79": ["(हा) for (ii)", "clause (iii) dropped (bottom crop)"]
+  }
+}

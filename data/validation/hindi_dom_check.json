@@ -1,0 +1,6 @@
+{
+  "tool": "agent-browser (Chrome via CDP), session task-c467329c586c",
+  "steps": "login admin at /app/login/ -> /app/legal-search/ -> query 'हत्या की सजा' -> open first result (BNS 105) -> click 'English | हिंदी'",
+  "result": {"note": true, "hiTitleCodepoints": ["939", "924", "94d", "92f", "93e", "20"], "hiClass": "col-md-6", "enClass": "col-md-6", "langHiInModal": 4, "langHiInResults": 27},
+  "screenshot": "data/validation/hindi_ui_modal.png (English view with note and toggle)"
+}
