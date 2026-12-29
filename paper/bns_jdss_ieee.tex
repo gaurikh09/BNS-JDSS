@@ -1,0 +1,1382 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+% Times-style text under both pdfLaTeX (Overleaf default) and XeLaTeX/Tectonic
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+    ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\else
+  \usepackage[T1]{fontenc}
+  \usepackage{newtxtext}
+\fi
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\IEEEkeywordsname}{Keywords}
+
+\graphicspath{{figs/}}
+\definecolor{cnavy}{HTML}{0F2942}\definecolor{cteal}{HTML}{2A8C9A}
+\definecolor{camber}{HTML}{D9892B}\definecolor{cgrey}{HTML}{8A94A0}
+\definecolor{cred}{HTML}{B5473A}
+
+\tikzset{
+  blk/.style={draw, rounded corners=2pt, align=center, font=\scriptsize,
+              minimum width=3.6cm, minimum height=0.62cm, fill=white, inner sep=2pt},
+  dec/.style={draw, diamond, aspect=2.4, align=center, font=\scriptsize,
+              inner sep=0.5pt, fill=yellow!8},
+  dat/.style={blk, fill=gray!14},
+  hum/.style={blk, fill=blue!8},
+  io/.style={draw, trapezium, trapezium left angle=72, trapezium right angle=108,
+             align=center, font=\scriptsize, fill=green!6, minimum height=0.55cm},
+  arr/.style={-{Stealth[length=1.6mm]}, semithick},
+  lab/.style={font=\tiny, midway, fill=white, inner sep=1pt},
+}
+
+\begin{document}
+
+\title{BNS-JDSS: A Retrieval-Augmented Decision Support System for Criminal Cases
+under the Bharatiya Nyaya Sanhita, 2023}
+
+\author{
+\IEEEauthorblockN{Rahul Moriwal, Aryan Gupta, Gauri Khandelwal, Ayush Agrawal, and Devang Mittal}
+\IEEEauthorblockA{\textit{Department of Computer Science and Engineering, GLA University, Mathura, India}\\
+\parbox{\textwidth}{\centering\fontsize{10.96}{13}\selectfont rahul.moriwal@gla.ac.in, aryan.gla.placements@gmail.com, khandelwalgauri2006@gmail.com, ayushagrawal6297@gmail.com, devangmittal821@gmail.com}}
+}
+
+\maketitle
+
+\begin{abstract}
+On 1 July 2024 the Bharatiya Nyaya Sanhita (BNS), the Bharatiya Nagarik Suraksha
+Sanhita (BNSS) and the Bharatiya Sakshya Adhiniyam (BSA) replaced India's penal,
+procedural and evidence codes, renumbering offences and changing procedure. We present
+BNS-JDSS, an open decision-support system that follows a criminal case from registration
+to a human-reviewed report. Prosecution and defence file documents, evidence, witnesses
+and submissions; a local large language model (LLM) extracts each side's claims, every
+cited section is checked against a knowledge base of all 1,059 sections of the three
+Acts, cross-party claim pairs are labelled with one of five relations, and a
+retrieval-augmented analysis drafts an 18-section report that a reviewer must accept,
+reject or edit. The system never decides guilt, keeps allegations as allegations, scans
+party documents for prompt injection, and logs every change. Retrieval fuses BM25 with
+BGE-M3 dense search over 1,800-character windows and re-ranks with a cross-encoder. On 34
+held-out English queries it reaches a mean reciprocal rank (MRR) of 0.855 with Recall@5
+of 1.00 (BM25 alone: 0.618), and 0.902 after re-ranking. A glossary of 43 Hindi legal
+concepts raises MRR on romanised Hindi queries from 0.104 to 0.610. A search takes
+0.35--0.39\,s and a case analysis with Qwen2.5-7B 82--211\,s on an 8\,GB laptop GPU. Our
+benchmarks are small and author-written, so the figures are indicative. The official Hindi text of the Acts was added by OCR (745 of 1,059 sections pass automatic checks); indexing it did not measurably change retrieval accuracy.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Bharatiya Nyaya Sanhita, legal AI, retrieval-augmented generation, hybrid retrieval,
+decision support, Hindi information retrieval, large language models.
+\end{IEEEkeywords}
+
+% ═════════════════════════════════════════════════════════════════════
+\section{Introduction}
+
+The BNS (358 sections), BNSS (531) and BSA (170) replaced the Indian Penal Code of 1860,
+the Code of Criminal Procedure of 1973 and the Indian Evidence Act of 1872 on 1 July
+2024~\cite{bnsmha2023}. Theft, for example, moved from IPC s.379 to BNS s.303, and the BNSS
+added provisions such as s.530, which allows trials and inquiries to be held in electronic
+mode. Lawyers and judges who know the old numbering must now locate provisions in new
+texts while case files stay as large as before.
+
+LLMs and dense retrievers perform well on legal question answering in several
+jurisdictions~\cite{zhong2020legal,chalkidis2021lexglue,guha2023legalbench}, but a court
+setting imposes stricter conditions: the system must not invent law, must not turn an
+allegation into a fact, must treat both parties alike, and must leave every decision to
+a person. Public resources for the new Acts now exist, mostly statutory text, old-to-new
+mappings and question-answering demos~\cite{gsmsb2025,openlaws2026,bnsragdemo}; none that we
+found models a case with both parties, measures retrieval for Hindi queries, or labels
+contradictions between the parties' claims.
+
+\textbf{Contributions.}
+\begin{enumerate}
+\item A repaired knowledge base of all 1,059 sections with a verification status per
+section; checking the extraction found and repaired 470 faulty sections.
+\item A hybrid retriever (BM25, BGE-M3, cross-encoder) over windowed sections, with
+glossary expansion for romanised and Devanagari Hindi, measured on five query sets.
+\item A case pipeline in which an LLM extracts claims, citations are verified, cross-party
+contradictions are labelled with five relations, and a source-cited analysis and an
+18-section report are drafted for mandatory human review.
+\item Safeguards: allegation status, untrusted-input prompts with a rule-based
+prompt-injection scanner, non-destructive re-extraction, role- and case-based access,
+versioning with comparison, and an append-only audit log.
+\item Annotation datasets in which machine labels are stored apart from reviewer labels.
+\end{enumerate}
+
+BNS-JDSS is an educational research prototype; its output is decision support, not a
+judicial order.
+
+% ═════════════════════════════════════════════════════════════════════
+\section{Related Work}
+
+\textbf{Judgment prediction.} Aletras et al.\ predicted European Court of Human Rights
+outcomes from text~\cite{aletras2016predicting}, and Zhong et al.\ jointly predicted
+charges, articles and terms for Chinese criminal law~\cite{zhong2020legal}. For India, the
+ILDC corpus supports judgment prediction with explanation on Supreme Court
+cases~\cite{malik2021ildc}. BNS-JDSS deliberately predicts no outcome.
+
+\textbf{Legal language models.} Legal-BERT~\cite{chalkidis2020legalbert} and models
+pre-trained on Indian judgments~\cite{paul2023pretrained} adapt encoders to legal text;
+LexGLUE~\cite{chalkidis2021lexglue} and LegalBench~\cite{guha2023legalbench} measure legal
+understanding and reasoning, mainly for US and European law. InLegalNER labels entities in
+Indian judgments~\cite{kalamkar2022ner}.
+PredEx~\cite{nigam2024predex} adds more than 15,000 expert annotations for judgment
+prediction with explanation in Indian courts and instruction-tunes LLMs on them. All of
+these works either predict an outcome or label judgments; none starts from the parties'
+own filings in a case that is still open.
+
+\textbf{Retrieval-augmented generation.} RAG grounds generation in retrieved
+passages~\cite{lewis2020rag}. Dense passage retrieval~\cite{karpukhin2020dpr} often beats
+BM25~\cite{robertson1994bm25}, and a replication found a dense--sparse hybrid better than
+either alone on open-domain QA~\cite{ma2021replication}. We use BGE-M3~\cite{chen2024bge}
+with FAISS~\cite{johnson2019faiss}.
+
+\textbf{Courts and the new Acts.} Hildebrandt argues that statistical legal AI should not
+be mistaken for law~\cite{hildebrandt2018law}. India's Supreme Court launched SUPACE for
+legal research in 2021~\cite{supace2021}. Table~\ref{tab:existing} lists public resources
+for the new Acts, and Table~\ref{tab:prior} compares the research tasks above with ours.
+
+\begin{table}[t]
+\centering
+\caption{Research tasks in prior legal NLP work and in BNS-JDSS}
+\label{tab:prior}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{2.2cm}p{1.6cm}p{2.5cm}c@{}}
+\toprule
+\textbf{Work} & \textbf{Jurisdiction} & \textbf{Task} & \textbf{Predicts outcome}\\
+\midrule
+Aletras et al.~\cite{aletras2016predicting} & ECHR & Violation prediction & yes\\
+Zhong et al.~\cite{zhong2020legal} & China & Charge, article, term & yes\\
+ILDC~\cite{malik2021ildc} & India (SC) & Prediction + explanation & yes\\
+PredEx~\cite{nigam2024predex} & India & Prediction + explanation & yes\\
+LexGLUE~\cite{chalkidis2021lexglue} & EU, US & Classification benchmark & --\\
+LegalBench~\cite{guha2023legalbench} & mainly US & Reasoning benchmark & --\\
+InLegalNER~\cite{kalamkar2022ner} & India & Entities in judgments & no\\
+\midrule
+\textbf{BNS-JDSS} & India (BNS, BNSS, BSA) & Retrieval, claims, contradictions, report for review & no\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Public resources for the new criminal laws (search in 2026; not exhaustive)}
+\label{tab:existing}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{2.6cm}p{2.7cm}p{2.4cm}@{}}
+\toprule
+\textbf{Resource} & \textbf{Content} & \textbf{Missing for our task}\\
+\midrule
+GSMS-B sections~\cite{gsmsb2025} & BNS/BNSS/BSA text by section & Queries, labels\\
+open-laws~\cite{openlaws2026} & Bare acts; IPC$\leftrightarrow$BNS, CrPC$\leftrightarrow$BNSS maps & Retrieval benchmark\\
+JITS Legal~\cite{jits2026} & Judgments with inferred IPC$\rightarrow$BNS maps & Party claims\\
+PoliceDristi~\cite{policedristi} & 190 summaries, 38 BNS charges & Case workflow\\
+BNS RAG demo~\cite{bnsragdemo} & Cited QA, citation check & Both parties, review\\
+InLegalNER~\cite{kalamkar2022ner} & Entities in judgments & FIRs, submissions\\
+\midrule
+\textbf{This work} & Case pipeline, Hindi queries, contradiction pairs & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ═════════════════════════════════════════════════════════════════════
+\section{System Design}
+\label{sec:system}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{arch.png}
+\caption{Architecture and data flow of BNS-JDSS. Grey boxes hold stored data; the blue box
+is the human step; dashed arrows denote writes to the audit log.}
+\label{fig:arch}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{workflow.png}
+\caption{How a case moves through BNS-JDSS, with the role that performs each step.}
+\label{fig:workflow}
+\end{figure*}
+
+Figure~\ref{fig:arch} shows the four layers: document ingestion; the legal knowledge base
+and its indexes; the AI pipeline (claim extraction, contradiction labelling, retrieval,
+analysis); and the application layer (REST API, web interface, review, audit). The backend
+uses Django~5 and Django REST Framework with 37 models and 91 API routes; the frontend has
+17 pages and a public landing page. Table~\ref{tab:scale} gives the size of the code and the
+contents of the database at the time of writing.
+
+\begin{table}[t]
+\centering
+\caption{Size of the implementation and database contents}
+\label{tab:scale}
+% code size: college report, Table "Size of the implementation" (measured from the repository)
+% DB rows: read-only Django ORM count, config.settings.dev, 9 Dec 2026
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lr@{\hspace{10pt}}lr@{}}
+\toprule
+\multicolumn{2}{@{}l}{\textbf{Code}} & \multicolumn{2}{l@{}}{\textbf{Database rows}}\\
+\midrule
+Python lines & $\approx$23,900 & Cases & 16\\
+Test lines & $\approx$8,700 & Submissions & 29\\
+Test files / tests & 36 / 710 & Claims & 189\\
+Templates, JS, CSS & $\approx$6,000 & Analyses / findings & 19 / 361\\
+Models & 37 & Reports / sections & 20 / 360\\
+API routes & 91 & Contradiction examples & 87\\
+Web pages & 17 + 1 & NER suggestions & 141\\
+DB size & 41.3\,MB & Audit events & 47,665\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Roles and case workflow}
+
+Five roles mirror a courtroom (Fig.~\ref{fig:workflow}). \emph{Prosecution} registers a case
+and assigns \emph{defence} counsel; both file documents, evidence, witnesses and
+submissions. The \emph{reviewer} (the judge) sees every case, reviews each AI finding and
+report section, resolves contradiction flags, finalises the report and records the judicial
+decision in a separate field. \emph{Admin} manages users and the audit log; \emph{research}
+accounts are read-only. Non-privileged users see a case only if they created it, are
+assigned as counsel, or filed in it; other cases' documents, analyses and reports return
+HTTP~404.
+
+\subsection{Document ingestion}
+
+Uploads (PDF, DOCX, TXT) are hashed with SHA-256 and stored page by page. A PDF without a
+text layer is marked \textsc{needs\_ocr}; EasyOCR then renders each page at 200\,dpi, orders
+the detected boxes into lines and records a mean confidence (0.83 on a test page; 24\,s
+for the first run, 1.2\,s afterwards). Each page is scanned for prompt injection
+(Section~\ref{sec:safety}).
+
+\subsection{Knowledge base}
+
+The Acts were parsed from the official PDFs into 1,059 sections with heading, text,
+punishment, bailable and cognizable flags, the replaced IPC section, source URL, page range
+and a verification status. The first extraction was wrong in 470 sections: 35 were
+missing because their headings wrap onto a second line, 367 contained page numbers and
+running headers, and 68 held table-of-contents lines, rows of the CrPC--BNSS comparison
+tables, or, for BSA ss.166--167, about 156,000 characters running to the end of the Act.
+Repair scripts fixed them from the same PDFs, kept a backup of every changed row and support
+restoring it. Four sections (BNS 255, BNSS 79, BSA 169, 170) still need a manual check, and
+no section has yet been verified by a person. Table~\ref{tab:kb} gives the size of the
+knowledge base per Act and Table~\ref{tab:repair} the extraction errors that were repaired.
+BNSS sections are the longest on average (1,374 characters), and the longest section in the
+knowledge base has 13,108 characters (BNS).
+
+\begin{table}[t]
+\centering
+\caption{Knowledge base per Act (English text; characters of statutory text)}
+\label{tab:kb}
+% source: read-only Django ORM over legal_sources.Section / Chapter / Subsection / RetrievalChunk
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Act} & \textbf{Ch.} & \textbf{Sec.} & \textbf{Subs.} & \textbf{Chunks} & \textbf{Mean} & \textbf{Median} & \textbf{Max}\\
+\midrule
+BNS  & 20 & 358 & 820 & 1,091 & 1,096 & 636 & 13,108\\
+BNSS & 12 & 531 & 822 & 1,580 & 1,374 & 946 & 10,271\\
+BSA  & 12 & 170 & 350 & 463   & 896   & 523 & 7,351\\
+\midrule
+Total & 44 & 1,059 & 1,992 & 3,134 & & &\\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}{\scriptsize Chunks: subsection-level chunks stored in the database; the
+retrieval index uses the 1,375 section windows of Section~\ref{sec:retrieval}.\par}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Errors found in the first extraction of the English text}
+\label{tab:repair}
+% source: college report, Chapter 6.1; knowledge-base repair scripts (backups kept)
+\footnotesize
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Error} & \textbf{Sections}\\
+\midrule
+Missing (heading wrapped onto a second line) & 35\\
+Page numbers and running headers in the text & 367\\
+Text from the wrong place (contents, comparison tables, run-on) & 68\\
+\midrule
+Total repaired & 470\\
+Still to be checked by hand & 4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Hindi section text.} We added the official Hindi text of each Act. The source is the original
+Hindi file of each Act on India Code (indiacode.nic.in, now indiacode.gov.in); the e-Gazette
+editions contain only English. All 525 pages (BNS 145, BNSS 319, BSA 61) are ``Microsoft: Print To
+PDF'' output with no ToUnicode map, so the text layer has 0 Devanagari code points. Every page was
+read with Tesseract 5.4 (\texttt{hin}, tessdata\_best, 300\,dpi), and numbers were re-read with \texttt{eng}. The text is split
+at the printed section numbers, matched to the English row by Act and section number, and given
+a status from checks on script share, vowel-sign order, length ratio to the English text,
+agreement of the numbers, and OCR confidence. No machine translation is used. Only the Hindi
+columns are written, after a database backup, and a second import changes no rows.
+The English text, which is authoritative for analysis, citations and reports, covers all 1,059 sections; the Hindi text, used for display and Devanagari matching, covers 745 (BNS 309 of 358, BNSS 285 of 531, BSA 151 of 170). Table~\ref{tab:hindi_import} and Fig.~\ref{fig:import} give the result: 745 of 1,059 sections are ``verified'', which means only that
+they passed the automatic checks, and only these 745 (70.3\%) have Hindi text in the database. The other 314 are
+empty and flagged (301 \emph{needs\_review}, 7 missing, 6 unmatched); 241 of the
+\emph{needs\_review} sections are in the BNSS (of 531). In a spot check of 30 verified sections (10 BNS, 15 BNSS, 5 BSA; 5,100 words) word
+accuracy was 99.1\% (48 errors), but only 12 of 30 sections (40\%, Wilson 95\% CI 24.6--57.7\%)
+were error-free. The reviewer was the implementing software agent reading page images, not a
+human or a lawyer. The main errors are the vowel sign \emph{ai} for \emph{e} in the word
+``mein'' (154 remain in verified text), damaged conjuncts, and grey marginal headings. The
+interface shows English and Hindi side by side with the note that the English text is authoritative.
+Table~\ref{tab:ocr} breaks the spot check down by Act: the BSA sample has the lowest word
+accuracy (98.2\%) and the BNSS sample the highest (99.5\%). Table~\ref{tab:flags} gives the
+reason each flagged section was held back. Two checks account for almost all of them: the
+numbers in the Hindi and English text differ (153) or the length ratio is out of range
+(142). Many BNSS cases come from the CrPC comparison notes inside the stored English BNSS
+text, which the checks compare against.
+
+\begin{table}[t]
+\centering
+\caption{Hindi OCR spot check of 30 verified sections, by Act}
+\label{tab:ocr}
+% source: data/validation/hindi_spot_check_result.json, hindi_spot_check_score.json
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Act} & \textbf{Sections} & \textbf{Error-free} & \textbf{Words} & \textbf{Errors} & \textbf{Word acc.}\\
+\midrule
+BNS  & 10 & 3  & 2,600 & 28 & 98.9\%\\
+BNSS & 15 & 8  & 1,956 & 10 & 99.5\%\\
+BSA  & 5  & 1  & 544   & 10 & 98.2\%\\
+\midrule
+Total & 30 & 12 & 5,100 & 48 & 99.1\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Reasons for holding back Hindi sections (primary reason per section)}
+\label{tab:flags}
+% source: data/validation/hindi_flagged.md (generated from hindi_import_report.json)
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\textbf{Status} & \textbf{Reason} & \textbf{BNS} & \textbf{BNSS} & \textbf{BSA} & \textbf{Total}\\
+\midrule
+needs\_review & numbers mismatch & 10 & 139 & 4 & 153\\
+needs\_review & length ratio      & 33 & 100 & 9 & 142\\
+needs\_review & OCR artefact      & 3  & 1   & 1 & 5\\
+needs\_review & vowel-sign order  & 0  & 1   & 0 & 1\\
+unmatched     & merged sections   & 2  & 2   & 2 & 6\\
+missing       & skipped number    & 1  & 3   & 3 & 7\\
+\midrule
+\multicolumn{2}{@{}l}{Total held back} & 49 & 246 & 19 & 314\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{English and Hindi sections per Act, and Hindi import status}
+\label{tab:hindi_import}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Act & \shortstack[r]{PDF\\pp.} & Eng. & \shortstack[r]{Hindi\\verified} & \shortstack[r]{Needs\\review} & Miss. & Unm.\\
+\midrule
+BNS  & 145 & 358  & 309 & 46  & 1 & 2\\
+BNSS & 319 & 531  & 285 & 241 & 3 & 2\\
+BSA  & 61  & 170  & 151 & 14  & 3 & 2\\
+Total & 525 & 1,059 & 745 & 301 & 7 & 6\\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}{\scriptsize Eng.: English sections; Hindi verified: sections that have Hindi text; Miss.: missing; Unm.: unmatched.\par}
+\end{table}
+\begin{figure}[t]
+\centering
+% data: data/validation/hindi_import_report.json (acts[].counts)
+\begin{tikzpicture}
+\begin{axis}[
+  xbar stacked, bar width=9pt, width=\columnwidth, height=3.3cm,
+  xmin=0, xmax=560, xlabel={Sections}, xlabel style={font=\scriptsize},
+  symbolic y coords={BSA,BNSS,BNS}, ytick=data, tick label style={font=\scriptsize},
+  enlarge y limits=0.3, xmajorgrids, grid style={gray!25},
+  legend style={font=\tiny, at={(0.5,1.04)}, anchor=south, legend columns=4, draw=none},
+  nodes near coords, nodes near coords style={font=\tiny, text=white},
+  point meta=explicit symbolic]
+\addplot[fill=cnavy] coordinates {(309,BNS) (285,BNSS) (151,BSA)} ;
+\addplot[fill=camber] coordinates {(46,BNS) (241,BNSS) (14,BSA)} ;
+\addplot[fill=cred, nodes near coords={}] coordinates {(1,BNS) (3,BNSS) (3,BSA)};
+\addplot[fill=cgrey, nodes near coords={}] coordinates {(2,BNS) (2,BNSS) (2,BSA)};
+\legend{Verified, Needs review, Missing, Unmatched}
+\end{axis}
+\end{tikzpicture}
+\caption{Hindi import status per Act. BNSS has the most sections needing review (241 of 531).}
+\label{fig:import}
+\end{figure}
+
+% ═════════════════════════════════════════════════════════════════════
+\section{Retrieval}
+\label{sec:retrieval}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=0.32cm]
+\node[io] (q) {Query (English / Hinglish / Devanagari)};
+\node[blk, below=of q, minimum width=4.6cm] (exp)
+     {Hindi glossary: append English terms\\(43 concepts; English queries unchanged)};
+\node[blk, below=of exp, minimum width=4.6cm] (bm) {BM25 over 1,375 windows};
+\node[blk, below=of bm, minimum width=4.6cm] (de) {BGE-M3 embeddings + FAISS (cosine)};
+\node[blk, below=of de, minimum width=4.6cm] (fu)
+     {Min-max scale and fuse, $\alpha=0.1$;\\section score = best window};
+\node[dec, below=0.4cm of fu, xshift=-1.3cm] (ex) {Query\\expanded?};
+\node[blk, right=0.45cm of ex, minimum width=2.4cm] (rr)
+     {Re-rank top 10\\bge-reranker-v2-m3\\$\beta=0.25$};
+\node[io, below=0.5cm of ex, xshift=1.3cm] (out) {Ranked sections with both scores};
+\draw[arr] (q) -- (exp);
+\draw[arr] (exp) -- (bm);
+\draw[arr] (bm) -- (de);
+\draw[arr] (de) -- (fu);
+\draw[arr] (fu.south -| ex.north) -- (ex.north);
+\draw[arr] (ex) -- node[lab, above]{no} (rr);
+\draw[arr] (ex.south) -- node[lab, left]{yes} (ex.south |- out.north);
+\draw[arr] (rr.south) -- (rr.south |- out.north);
+\end{tikzpicture}
+\caption{Retrieval pipeline. Expanded Hindi queries skip re-ranking, which lowered their MRR.}
+\label{fig:retrieval}
+\end{figure}
+
+Fig.~\ref{fig:retrieval} shows the pipeline. BGE-M3 reads at most 512 tokens, but many
+sections are longer; BNS s.303 (Theft) is about 6,000 characters and its punishment clause
+starts near character 5,300. We therefore split each section into windows of at most 1,800
+characters at line boundaries, each prefixed with ``Section $n$: heading'', giving 1,375
+windows (214 sections need more than one). BM25 and the dense model score every window; a
+section takes its best window.
+
+\textbf{Sparse and dense scores.} Text is lower-cased and split on non-alphanumeric
+characters, and stop words are removed; a separate Devanagari tokeniser normalises nukta,
+chandrabindu and homorganic nasals for the Hindi index. BM25~\cite{robertson1994bm25} scores
+a window $d$ for query terms $t\in q$ as
+\begin{equation}
+s_{\text{BM25}}(q,d)=\sum_{t\in q}\mathrm{idf}(t)\,
+\frac{f_{t,d}\,(k_1+1)}{f_{t,d}+k_1\left(1-b+b\,\frac{|d|}{\overline{|d|}}\right)},
+\label{eq:bm25}
+\end{equation}
+with term frequency $f_{t,d}$, window length $|d|$, mean length $\overline{|d|}$,
+$k_1=1.5$ and $b=0.75$ (the rank-bm25 defaults). The dense score is the inner product of
+L2-normalised BGE-M3 vectors, $s_{\text{dense}}(q,d)=\mathbf{e}_q^{\top}\mathbf{e}_d$, which
+FAISS computes.
+
+\textbf{Fusion.} BM25 scores are divided by the query maximum and cosine scores are min-max
+scaled, since raw cosines occupy a narrow band (about 0.4--0.65) and would otherwise be
+dominated by BM25:
+\begin{equation}
+\hat{s}_{\text{BM25}}=\frac{s_{\text{BM25}}(q,d)}{\max_{d'} s_{\text{BM25}}(q,d')},\quad
+\hat{s}_{\text{dense}}=\frac{s_{\text{dense}}(q,d)-m_q}{M_q-m_q},
+\label{eq:norm}
+\end{equation}
+where $m_q$ and $M_q$ are the smallest and largest dense score over the candidates of $q$:
+\begin{equation}
+s_{\text{hyb}}(q,d)=\alpha\,\hat{s}_{\text{BM25}}(q,d)+(1-\alpha)\,\hat{s}_{\text{dense}}(q,d),
+\quad \alpha=0.1 .
+\label{eq:fusion}
+\end{equation}
+A section's score is the maximum over its windows, $s(q,S)=\max_{d\in S}s_{\text{hyb}}(q,d)$.
+
+\textbf{Re-ranking.} The top $N=10$ sections are re-scored by a cross-encoder that reads the
+query with the section's best-matching window:
+\begin{equation}
+s_{\text{final}}=\beta\,\sigma(z_{\text{rerank}})+(1-\beta)\,s_{\text{hyb}},\quad \beta=0.25 .
+\label{eq:rerank}
+\end{equation}
+Pair scores are cached; if the re-ranker cannot load, the first-stage order is returned.
+
+\textbf{Hindi.} The Acts are in English and BGE-M3 handles romanised Hindi poorly. A fixed
+glossary of 43 legal concepts with 163 spellings maps words such as \emph{chori} to
+\emph{theft, stolen property} and \emph{saza} to \emph{punishment}. Romanised queries use
+the expanded query; Devanagari queries average the scores of the original and expanded
+queries. Hindi text has its own BM25 and FAISS index with windows of 900 characters, kept
+apart from the English index. Table~\ref{tab:hyper} lists every setting used in the
+experiments.
+
+\begin{table}[t]
+\centering
+\caption{Settings used in all experiments}
+\label{tab:hyper}
+% sources: config/settings/base.py (RERANK_CANDIDATES, RERANK_BLEND), apps/retrieval/services.py
+% (HINDI_WINDOW_CHARS), docs/MODEL_CONFIGURATION.md (LLM), rank_bm25.BM25Okapi defaults
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lp{4.4cm}@{}}
+\toprule
+\textbf{Component} & \textbf{Setting}\\
+\midrule
+English windows & $\le$1,800 characters; 1,375 windows\\
+Hindi windows & $\le$900 characters; separate index\\
+BM25 & $k_1=1.5$, $b=0.75$\\
+Dense encoder & BGE-M3, 32-bit, 512 tokens, cosine\\
+Fusion weight & $\alpha=0.1$ (Eq.~\ref{eq:fusion})\\
+Re-ranker & bge-reranker-v2-m3, top $N=10$, $\beta=0.25$\\
+Hindi glossary & 43 concepts, 163 spellings\\
+LLM & Qwen2.5-7B-Instruct (Ollama), context 8,192, temperature 0.1, 4,096 output tokens, $\approx$39 tokens/s\\
+Analysis input & 15 retrieved provisions; $\le$20 claims per submission\\
+OCR & EasyOCR 200\,dpi (uploads); Tesseract 5.4 \texttt{hin} 300\,dpi (Hindi Acts)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ═════════════════════════════════════════════════════════════════════
+\section{LLM Pipeline and Safeguards}
+\label{sec:safety}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=0.3cm]
+\node[io] (s) {Submission filed (prosecution / defence)};
+\node[blk, below=of s] (inj) {Prompt-injection scan (rules)};
+\node[blk, below=of inj] (cl) {LLM: extract $\le$20 claims (JSON)\\all marked \emph{allegation}};
+\node[dec, below=of cl] (f) {Forced\\re-run?};
+\node[blk, right=0.25cm of f, minimum width=1.9cm] (sup) {Supersede old\\machine claims};
+\node[blk, below=of f] (cit) {Verify citations against KB\\+ rule-based provisions};
+\node[blk, below=of cit] (iss) {Create disputed issues};
+\node[dec, below=of iss] (den) {Blanket\\denial?};
+\node[blk, right=0.25cm of den, minimum width=1.9cm] (dc) {Label: different\\context (no LLM)};
+\node[blk, below=of den] (lab) {LLM: 5-way relation label};
+\node[dat, below=of lab] (ds) {Save pair to contradiction dataset;\\flag if direct / possible};
+\draw[arr] (s) -- (inj); \draw[arr] (inj) -- (cl); \draw[arr] (cl) -- (f);
+\draw[arr] (f) -- node[lab]{yes} (sup);
+\draw[arr] (sup.south) |- (cit.east);
+\draw[arr] (f) -- node[lab]{no} (cit);
+\draw[arr] (cit) -- (iss); \draw[arr] (iss) -- (den);
+\draw[arr] (den) -- node[lab]{yes} (dc);
+\draw[arr] (dc.south) |- (ds.east);
+\draw[arr] (den) -- node[lab]{no} (lab);
+\draw[arr] (lab) -- (ds);
+\end{tikzpicture}
+\caption{Processing of a submission. Each step tolerates failure of the others.}
+\label{fig:submission}
+\end{figure}
+
+The LLM sits behind an adapter with a deterministic mock (for tests), a local GGUF back end
+and any OpenAI-compatible endpoint. Our runs used Qwen2.5-7B-Instruct~\cite{qwen25} through
+Ollama with an 8,192-token context and temperature 0.1, which fits fully in the 8\,GB GPU;
+the retrieval models then run on the CPU. An 8B vision-language model did not fit and took
+about 25 minutes per case; a 4B model returned no claims.
+
+\textbf{Submissions} (Fig.~\ref{fig:submission}). Claims are extracted as JSON with their
+source passage and citations. Each citation is looked up in the knowledge base (exists,
+text matches, not found), and provisions found by a rule-based extractor that the LLM
+missed are added. Each prosecution--defence pair of factual claims receives one of five
+labels: direct contradiction, possible inconsistency, consistent, different context, or
+insufficient information; only the first two raise a flag. A blanket denial (``the accused
+denies all allegations'') disputes the case as a whole, so such pairs are labelled
+\emph{different context} without calling the model.
+
+\textbf{Case analysis.} A snapshot of the case (both sides' claims, disputed issues,
+evidence and witness summaries) is stored with the analysis and turned into a retrieval
+query. Fifteen provisions are given to the LLM, each with a fixed cite key such as
+\texttt{BNS s.303}. The model returns agreed and disputed facts, evidence links, legal
+ingredients, exceptions, procedural questions, authorities, counterarguments, missing
+information, questions for the reviewer and an uncertainty statement. Citations that match
+no retrieved provision are not attached. Analyses run in a background thread and are
+versioned; a comparison view lists findings added or dropped between versions. The findings
+fill an 18-section report, exported as HTML or PDF, whose last section is left for the
+reviewer (Fig.~\ref{fig:screens}). Figs.~\ref{fig:screens2} and~\ref{fig:screens3} show the
+case, submission and legal search screens.
+
+\textbf{Safeguards.} Every claim is stored as an allegation and no code path changes that.
+Every prompt forbids deciding guilt, inventing citations or judging credibility, and states
+that party text is untrusted data; party text appears only in the user message. A pattern
+scanner in English, Hindi and romanised Hindi flags attempts to override instructions,
+address the model or dictate an outcome; a hit is shown on the document and added to the
+analysis as a finding written by the scanner, so the model cannot suppress it. On 8 attack
+sentences and 6 ordinary legal sentences that we wrote, it flagged all attacks and no
+ordinary sentence. A forced re-extraction marks earlier machine claims and citations as
+superseded instead of duplicating them, and keeps human-verified claims. Reviewer edits are
+stored apart from the AI text, and Django signals write every create, update and delete of
+tracked models to an append-only audit table with old and new values.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.49\textwidth]{08_analysis.png}\hfill
+\includegraphics[width=0.49\textwidth]{09_report.png}
+\caption{Left: a versioned case analysis by the local LLM with its executive summary and
+questions for the reviewer. Right: the 18-section report awaiting review, with HTML/PDF
+export and finalisation (synthetic case SYN/2024/001).}
+\label{fig:screens}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.49\textwidth]{05_case_detail.png}\hfill
+\includegraphics[width=0.49\textwidth]{07_submissions.png}
+\caption{Left: case detail with the case information, incident summary, tabs and actions
+(upload, run analysis, generate report). Right: the submissions of both parties with their
+claim and citation counts (synthetic case SYN/2024/001).}
+\label{fig:screens2}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.49\textwidth]{06_legal_search.png}\hfill
+\includegraphics[width=0.49\textwidth,height=0.276\textwidth,keepaspectratio]{13_hindi_search.png}
+\caption{Left: legal source search for ``punishment for stealing a mobile phone''; the top
+result is BNS 305, the first error in Table~\ref{tab:errors}. Right: a section with the
+English and Hindi toggle and the note that the English text is authoritative.}
+\label{fig:screens3}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{er.png}
+\caption{Main data model (simplified; 37 models in total).}
+\label{fig:er}
+\end{figure}
+
+\textbf{Datasets.} Fig.~\ref{fig:er} shows the main data model. Every judged claim pair,
+including negatives, is saved as a contradiction example with the model's label in a
+read-only field beside the reviewer's label. Named-entity suggestions from the rule-based
+tagger are reviewed span by span, again keeping the tagger's label, so agreement can be
+measured once people label the data. Table~\ref{tab:contra} shows the datasets as they
+stand. The 87 contradiction examples come from 11 cases and all carry the model's label
+only; 70 of them (80\%) are \emph{different context}, and only one is a direct contradiction. None has been reviewed yet, so the table describes
+the model's behaviour and not the truth.
+
+\begin{table}[t]
+\centering
+\caption{Annotation datasets in the database (model labels, not yet reviewed)}
+\label{tab:contra}
+% source: read-only Django ORM over datasets.ContradictionExample, submissions.ContradictionFlag,
+% datasets.LegalNERAnnotation (9 Dec 2026)
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llr@{}}
+\toprule
+\textbf{Dataset} & \textbf{Label} & \textbf{Count}\\
+\midrule
+\multirow{5}{*}{\shortstack[l]{Contradiction\\examples (87)}} & different context & 70\\
+ & possible inconsistency & 12\\
+ & consistent & 4\\
+ & direct contradiction & 1\\
+ & insufficient information & 0\\
+\midrule
+\multirow{2}{*}{\shortstack[l]{Contradiction\\flags (37)}} & dismissed & 31\\
+ & open & 6\\
+\midrule
+\multirow{5}{*}{\shortstack[l]{NER\\suggestions (141)}} & legal provision & 117\\
+ & date & 18\\
+ & organisation & 3\\
+ & case number & 2\\
+ & person & 1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ═════════════════════════════════════════════════════════════════════
+\section{Evaluation}
+\label{sec:eval}
+
+\subsection{Setup}
+
+We wrote five query sets, each query paired with one expected section whose heading we
+checked: a \emph{development} set (26 English queries, used to choose $\alpha$, the
+re-ranker and $\beta$), a \emph{held-out} set (34, written before tuning), a
+\emph{long-section} set (16, answer beyond the 512-token limit), a \emph{Hinglish} set (24)
+and a \emph{Devanagari} set (12). A hit needs the right act and section. We report MRR and
+Recall@$k$; ``pooled'' is the mean over the 76 English queries. All numbers are on the
+repaired window index with 32-bit BGE-M3 embeddings on an RTX 4070 Laptop GPU (8\,GB).
+With $r_q$ the rank of the expected section in the top 10 for query $q$ ($1/r_q=0$ if it is
+absent),
+\begin{equation}
+\mathrm{MRR}=\frac{1}{|Q|}\sum_{q\in Q}\frac{1}{r_q},\qquad
+\mathrm{R@}k=\frac{1}{|Q|}\sum_{q\in Q}\mathbf{1}[r_q\le k].
+\label{eq:metrics}
+\end{equation}
+Table~\ref{tab:persets} collects the results on every query set.
+
+\begin{table}[t]
+\centering
+\caption{Results on every query set. First stage is the hybrid retriever with $\alpha=0.1$}
+\label{tab:persets}
+% sources: data/validation/hybrid_weight_tuning.json (dev, held-out, alpha 0.1);
+% index_variants.json (long, window-level, 0.1); reranker_eval_bge-reranker-v2-m3.json
+% (results 10 / 0.25); hindi_eval_after_multilingual.json (Hindi sets, current index)
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Set ($n$)} & \textbf{Mode} & \textbf{MRR} & \textbf{R@1} & \textbf{R@3} & \textbf{R@5}\\
+\midrule
+Dev (26)      & first stage & 0.839 & 0.731 & 0.923 & 0.962\\
+              & re-ranked   & 0.904 & 0.808 & --    & 1.000\\
+Held-out (34) & first stage & 0.855 & 0.765 & 0.971 & 1.000\\
+              & re-ranked   & 0.902 & 0.824 & --    & 1.000\\
+Long (16)     & first stage & 0.655 & 0.562 & 0.688 & 0.688\\
+              & re-ranked   & 0.773 & 0.688 & --    & 0.875\\
+\midrule
+Hinglish (24) & original    & 0.104 & 0.083 & 0.083 & 0.125\\
+              & expanded (used) & 0.610 & 0.458 & 0.750 & 0.875\\
+              & re-ranked   & 0.584 & 0.417 & --    & 0.833\\
+Devanagari (12) & original  & 0.662 & 0.583 & 0.750 & 0.750\\
+              & glossary (used) & 0.764 & 0.583 & -- & 1.000\\
+              & re-ranked   & 0.589 & 0.333 & --    & 1.000\\
+Devanagari-hi (25) & original & 0.834 & 0.760 & 0.880 & 0.920\\
+              & glossary (used) & 0.771 & 0.640 & -- & 0.960\\
+              & no glossary & 0.850 & 0.760 & --    & 0.960\\
+              & re-ranked   & 0.760 & 0.640 & --    & 0.880\\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}{\scriptsize --: not recorded by the evaluation script for this mode.
+Devanagari-hi is a second set of 25 Devanagari queries written for the Hindi index.\par}
+\end{table}
+
+\subsection{Retrieval strategies and index layout}
+
+\begin{table}[t]
+\centering
+\caption{MRR by strategy and layout, before re-ranking}
+\label{tab:modes}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Configuration} & \textbf{Dev} & \textbf{Held} & \textbf{Long} & \textbf{Pool}\\
+\midrule
+BM25 only ($\alpha=1$)           & 0.565 & 0.618 & 0.534 & 0.583\\
+Dense only ($\alpha=0$)          & 0.810 & \textbf{0.858} & 0.638 & 0.795\\
+Hybrid, $\alpha=0.4$             & 0.743 & 0.797 & \textbf{0.686} & 0.755\\
+Hybrid, $\alpha=0.1$ (used)      & \textbf{0.839} & 0.855 & 0.655 & \textbf{0.808}\\
+\midrule
+Whole section, first 512 tokens  & 0.798 & 0.817 & 0.544 & 0.753\\
+Windows of 1,800 chars (used)    & \textbf{0.839} & \textbf{0.855} & \textbf{0.655} & \textbf{0.808}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:modes} (top) shows that BM25 alone is weakest on everyday phrasing. The
+chosen $\alpha=0.1$ beats dense-only retrieval on the development set (0.839 vs.\ 0.810), but
+the two tie on the held-out set (0.855 vs.\ 0.858), so the benefit of the BM25 term is not
+confirmed there. Held-out Recall@5 is 1.00. The long-section set prefers more BM25 (0.769 at
+$\alpha=0.3$). Windows raise MRR on every set (bottom), by 0.11 on long sections, since
+embedding only a section's first 512 tokens cannot reach a late punishment clause.
+Fig.~\ref{fig:alpha} shows the full $\alpha$ sweep: on the held-out set MRR falls from 0.858 at $\alpha=0$ to 0.618 at $\alpha=1$, and the development set peaks at 0.842 for $\alpha=0.2$.
+\begin{figure}[t]
+\centering
+% data: data/validation/hybrid_weight_tuning.json (dev[alpha].MRR, held_out[alpha].MRR)
+\begin{tikzpicture}
+\begin{axis}[
+  width=\columnwidth, height=4.4cm, xlabel={$\alpha$ (0 = dense only, 1 = BM25 only)},
+  ylabel={MRR}, label style={font=\scriptsize}, tick label style={font=\scriptsize},
+  xmin=0, xmax=1, ymin=0.5, ymax=0.9, xtick={0,0.2,...,1}, ymajorgrids, grid style={gray!25},
+  legend style={font=\tiny, at={(0.98,0.97)}, anchor=north east, draw=none}]
+\addplot[cnavy, thick, mark=*, mark size=1.3pt] coordinates {(0.0,0.810) (0.1,0.839) (0.2,0.842) (0.3,0.779) (0.4,0.743) (0.5,0.727) (0.6,0.654) (0.7,0.647) (0.8,0.601) (0.9,0.578) (1.0,0.565)};
+\addplot[camber, thick, mark=square*, mark size=1.3pt] coordinates {(0.0,0.858) (0.1,0.855) (0.2,0.841) (0.3,0.805) (0.4,0.797) (0.5,0.744) (0.6,0.672) (0.7,0.655) (0.8,0.647) (0.9,0.628) (1.0,0.618)};
+\legend{Development (26), Held-out (34)}
+\end{axis}
+\end{tikzpicture}
+\caption{MRR against the hybrid weight $\alpha$. The curve falls once BM25 carries more than about 0.2 of the weight.}
+\label{fig:alpha}
+\end{figure}
+
+\subsection{Re-ranking}
+
+\begin{table}[t]
+\centering
+\caption{Re-ranking the top 10 ($\beta=0.25$). Time per query for 20 candidates on GPU}
+\label{tab:rerank}
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Re-ranker} & \textbf{Dev} & \textbf{Held} & \textbf{Long} & \textbf{Pool} & \textbf{s/q}\\
+\midrule
+None (first stage)        & 0.839 & 0.855 & 0.655 & 0.808 & --\\
+mmarco-mMiniLMv2-L12      & 0.871 & \textbf{0.914} & 0.655 & 0.845 & 0.17\\
+bge-reranker-base         & 0.888 & 0.877 & 0.689 & 0.842 & 0.37\\
+bge-reranker-v2-m3 (used) & \textbf{0.904} & 0.902 & \textbf{0.773} & \textbf{0.875} & 1.07\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=7pt, width=\columnwidth, height=4.3cm,
+  ymin=0.4, ymax=1.0, ylabel={MRR}, ylabel style={font=\scriptsize},
+  symbolic x coords={Dev,Held-out,Long,Pooled}, xtick=data,
+  tick label style={font=\scriptsize},
+  legend style={font=\tiny, at={(0.5,1.03)}, anchor=south, legend columns=4,
+                draw=none},
+  enlarge x limits=0.18, ymajorgrids, grid style={gray!25}]
+\addplot[fill=gray!45] coordinates {(Dev,0.565) (Held-out,0.618) (Long,0.534) (Pooled,0.583)};
+\addplot[fill=blue!35] coordinates {(Dev,0.810) (Held-out,0.858) (Long,0.638) (Pooled,0.795)};
+\addplot[fill=blue!65] coordinates {(Dev,0.839) (Held-out,0.855) (Long,0.655) (Pooled,0.808)};
+\addplot[fill=orange!70] coordinates {(Dev,0.904) (Held-out,0.902) (Long,0.773) (Pooled,0.875)};
+\legend{BM25, Dense, Hybrid, Hybrid+re-rank}
+\end{axis}
+\end{tikzpicture}
+\caption{MRR of each retrieval stage on the English query sets.}
+\label{fig:mrr}
+\end{figure}
+
+Table~\ref{tab:rerank} and Fig.~\ref{fig:mrr}: bge-reranker-v2-m3 is best on the development
+and long-section sets and raises pooled MRR from 0.808 to 0.875; the smaller MiniLM model is
+best on the held-out set and six times faster but does not help long sections. With
+$\beta=0.25$, re-ranking 20 instead of 10 candidates changed MRR by less than 0.001, and the
+re-ranker alone ($\beta=1$, pooled 0.852) was worse than the blend. Showing the re-ranker
+the start of each section instead of the best window dropped long-section MRR below the
+first stage. A full search with expansion, hybrid retrieval and re-ranking took
+0.35--0.39\,s on the GPU; re-ranking 20 candidates took 9--21\,s on the CPU. GPU and CPU
+gave identical MRR in all 45 configurations compared. Loading the models in 16-bit floats
+halved GPU memory (4.7\,GB to 2.3\,GB) but moved one held-out query, so we keep 32-bit.
+
+\subsection{Ablation}
+Table~\ref{tab:ablation} removes one component at a time from the full English pipeline.
+Removing the re-ranker costs 0.065 MRR on the development set and 0.118 on long sections;
+removing the windows costs another 0.111 on long sections; removing the dense model is the
+largest loss (development 0.839$\rightarrow$0.565). Fig.~\ref{fig:beta} varies the blend
+weight $\beta$ of Eq.~\ref{eq:rerank}: any $\beta$ between 0.25 and 0.75 beats both the first
+stage ($\beta=0$) and the re-ranker alone ($\beta=1$) on all three sets. For the Hindi sets
+the glossary matters most for Hinglish (0.104 without it), while on the 25-query Devanagari
+set the glossary lowers MRR (0.850$\rightarrow$0.771), probably because the Hindi index already
+matches the Devanagari words directly.
+
+\begin{table}[t]
+\centering
+\caption{Ablation (MRR). The full pipeline uses windows, hybrid retrieval ($\alpha=0.1$) and the re-ranker ($N=10$, $\beta=0.25$); each row below it removes or changes one component}
+\label{tab:ablation}
+% sources: reranker_eval_bge-reranker-v2-m3.json (results 10/0.25, 10/1.0, 5/0.25),
+% reranker_eval_full_section_text.json (10/0.25), hybrid_weight_tuning.json (alpha 0.0, 0.1, 1.0),
+% final_strategy_table_repaired.json (long, 1.0), index_variants.json (section-level, 0.1),
+% hindi_eval_after_multilingual.json (Hindi rows)
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{English configuration} & \textbf{Dev} & \textbf{Held} & \textbf{Long}\\
+\midrule
+Full pipeline (re-ranked) & \textbf{0.904} & 0.902 & \textbf{0.773}\\
+\quad re-rank on section start, not window & 0.869 & 0.887 & 0.602\\
+\quad re-ranker on top 5 only & 0.870 & 0.902 & 0.655\\
+\quad re-ranker score alone ($\beta=1$) & 0.853 & 0.895 & 0.760\\
+\quad no re-ranker (first stage) & 0.839 & 0.855 & 0.655\\
+\quad no re-ranker, no BM25 ($\alpha=0$) & 0.810 & 0.858 & 0.638\\
+\quad no re-ranker, no windows & 0.798 & 0.817 & 0.544\\
+\quad no re-ranker, no dense ($\alpha=1$) & 0.565 & 0.618 & 0.534\\
+\midrule
+\textbf{Hindi configuration} & \textbf{Hingl.} & \textbf{Dev.} & \textbf{Dev.-hi}\\
+\midrule
+Pipeline (glossary, no re-ranker) & \textbf{0.610} & \textbf{0.764} & 0.771\\
+\quad without glossary & 0.104 & 0.639 & \textbf{0.850}\\
+\quad with re-ranker & 0.584 & 0.589 & 0.760\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+% data: data/validation/reranker_eval_bge-reranker-v2-m3.json, results["10"][beta][set]["MRR"]
+\begin{tikzpicture}
+\begin{axis}[
+  width=\columnwidth, height=4.2cm, xlabel={Blend weight $\beta$ (0 = first stage, 1 = re-ranker only)},
+  ylabel={MRR}, label style={font=\scriptsize}, tick label style={font=\scriptsize},
+  xmin=0, xmax=1, ymin=0.6, ymax=0.95, xtick={0,0.25,0.5,0.75,1}, ymajorgrids, grid style={gray!25},
+  legend style={font=\tiny, at={(0.5,1.03)}, anchor=south, legend columns=3, draw=none}]
+\addplot[cnavy, thick, mark=*, mark size=1.3pt] coordinates {(0,0.839) (0.25,0.904) (0.5,0.904) (0.75,0.878) (1,0.853)};
+\addplot[camber, thick, mark=square*, mark size=1.3pt] coordinates {(0,0.855) (0.25,0.902) (0.5,0.900) (0.75,0.914) (1,0.895)};
+\addplot[cteal, thick, mark=triangle*, mark size=1.6pt] coordinates {(0,0.655) (0.25,0.773) (0.5,0.781) (0.75,0.791) (1,0.760)};
+\legend{Development (26), Held-out (34), Long-section (16)}
+\end{axis}
+\end{tikzpicture}
+\caption{MRR against the re-ranker blend weight $\beta$ (top 10 candidates, bge-reranker-v2-m3).}
+\label{fig:beta}
+\end{figure}
+
+\subsection{Error analysis}
+To see where the first stage fails, we took the stored top-10 lists of the production search
+function for the development set (the English regression file), which reproduce its MRR of
+0.839. Fig.~\ref{fig:recallk} shows Recall@$k$: 0.731 at $k=1$, 0.923 at $k=2$, 0.962 at
+$k=5$ and 1.000 from $k=8$. Table~\ref{tab:errors} lists the seven queries whose expected
+section is not ranked first. In five of them the top result is a related offence in the
+same part of the Act: theft in a dwelling (BNS 305) above theft (303), making a false
+document (335) above forgery (336), hurt by dangerous weapons (118) above hurt (115),
+grievous hurt by acid (124) above grievous hurt (116), and kidnapping a child under ten (97)
+above kidnapping (137). The everyday words of the query (``mobile phone'', ``child'',
+``fracture'') match the more specific section better than the general one. The re-ranker,
+which reads the whole window, fixes part of this: it raises development Recall@1 from 0.731
+to 0.808 (Table~\ref{tab:persets}).
+
+\begin{figure}[t]
+\centering
+% data: data/validation/english_regression_after.json (top-10 lists, search_persistent_index,
+% rerank=False) with the expected sections of scripts/compare_retrieval_modes.py BENCHMARK
+\begin{tikzpicture}
+\begin{axis}[
+  width=\columnwidth, height=3.8cm, xlabel={$k$}, ylabel={Recall@$k$},
+  label style={font=\scriptsize}, tick label style={font=\scriptsize},
+  xmin=1, xmax=10, ymin=0.7, ymax=1.02, xtick={1,...,10}, ymajorgrids, grid style={gray!25}]
+\addplot[cnavy, thick, mark=*, mark size=1.3pt] coordinates {(1,0.731) (2,0.923) (3,0.923) (4,0.923) (5,0.962) (6,0.962) (7,0.962) (8,1.000) (9,1.000) (10,1.000)};
+\end{axis}
+\end{tikzpicture}
+\caption{Recall@$k$ of the first stage on the development set (26 queries).}
+\label{fig:recallk}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Development queries whose expected section is not ranked first (first stage)}
+\label{tab:errors}
+% source: data/validation/english_regression_after.json; section headings from the knowledge base
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}p{3.3cm}lcl@{}}
+\toprule
+\textbf{Query} & \textbf{Expected} & \textbf{Rank} & \textbf{Ranked first}\\
+\midrule
+punishment for stealing a mobile phone & BNS 303 & 8 & BNS 305\\
+slapping or causing minor hurt to a person & BNS 115 & 5 & BNS 118\\
+cheating a person to deliver property dishonestly & BNS 318 & 2 & BNS 320\\
+forging a document & BNS 336 & 2 & BNS 335\\
+defaming a person by publishing false statements & BNS 356 & 2 & BNS 353\\
+kidnapping a child & BNS 137 & 2 & BNS 97\\
+causing a bone fracture to someone & BNS 116 & 2 & BNS 124\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Hindi queries}
+
+\begin{table}[t]
+\centering
+\caption{Hindi queries, first stage. MRR, Recall@1, Recall@5}
+\label{tab:hindi}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\textbf{Set} & \textbf{Query used} & \textbf{MRR} & \textbf{R@1} & \textbf{R@5}\\
+\midrule
+\multirow{2}{*}{Hinglish (24)} & original & 0.104 & 0.083 & 0.125\\
+ & expanded (used) & \textbf{0.610} & \textbf{0.458} & \textbf{0.875}\\
+\midrule
+\multirow{3}{*}{Devanagari (12)} & original & 0.662 & \textbf{0.583} & 0.750\\
+ & expanded & 0.679 & 0.417 & 0.917\\
+ & average (used) & \textbf{0.764} & \textbf{0.583} & \textbf{1.000}\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[t]
+\centering
+% data: data/validation/multilingual_eval.json ("<set>/plain", "<set>/pipeline" MRR)
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=9pt, width=\columnwidth, height=4.1cm,
+  ymin=0, ymax=1.3, ylabel={MRR}, label style={font=\scriptsize},
+  symbolic x coords={Hinglish,Devanagari,English dev}, xtick=data,
+  tick label style={font=\scriptsize}, enlarge x limits=0.25, ymajorgrids, grid style={gray!25},
+  legend style={font=\tiny, at={(0.5,1.03)}, anchor=south, legend columns=2, draw=none},
+  nodes near coords, nodes near coords style={font=\tiny, rotate=90, anchor=west, /pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=3}]
+\addplot[fill=cgrey] coordinates {(Hinglish,0.104) (Devanagari,0.662) (English dev,0.839)};
+\addplot[fill=cnavy] coordinates {(Hinglish,0.610) (Devanagari,0.764) (English dev,0.839)};
+\legend{Original query, With glossary expansion}
+\end{axis}
+\end{tikzpicture}
+\caption{First-stage MRR with and without glossary expansion on the Hinglish (24), Devanagari (12) and English development (26) sets.}
+\label{fig:gloss}
+\end{figure}
+
+BGE-M3 handles romanised Hindi poorly (MRR 0.104); appending English terms raises it to 0.610
+(Table~\ref{tab:hindi}). For Devanagari, averaging the original and expanded scores gives the
+best MRR and Recall@5 of 1.00 (Fig.~\ref{fig:gloss}). Re-ranking hurt Hindi queries (Hinglish 0.610$\rightarrow$0.584,
+Devanagari 0.764$\rightarrow$0.582), probably because the mixed Hindi--English query is unlike
+the re-ranker's training data, so expanded queries skip it. These choices were made on the
+same small sets, and the queries and glossary share one author's vocabulary.
+
+Indexing the official Hindi text left English retrieval unchanged: held-out MRR is 0.855 first
+stage and 0.902 re-ranked, Recall@5 is 1.00, and the top-10 lists and index hashes are identical.
+Hinglish stays at 0.610. Devanagari changes by less than 0.05 on 12 to 25 queries: on the
+25-query Devanagari set without the glossary MRR went 0.834$\rightarrow$0.850 and Recall@5
+0.92$\rightarrow$0.96, with the glossary 0.780$\rightarrow$0.771, and on the 12-query set
+0.764$\rightarrow$0.764 with and 0.662$\rightarrow$0.639 without it. None of this is significant.
+Warm latency went from 0.233 to 0.243\,s (Devanagari) and from 0.152 to 0.138\,s (English); the 95th percentile for Devanagari rose from 0.299 to 0.349\,s (Fig.~\ref{fig:latency}). Table~\ref{tab:latency} separates the search function from the
+full API call; the API adds at most 0.025\,s to the mean.
+The Hindi text adds Hindi display and direct Devanagari matching, but it did not measurably
+improve Hindi retrieval accuracy.
+
+\begin{table}[t]
+\centering
+\caption{Warm search time in seconds (30 queries per type), mean / 95th percentile}
+\label{tab:latency}
+% source: data/validation/search_latency_before.json, search_latency_after.json
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Search function}} & \multicolumn{2}{c}{\textbf{API call}}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+\textbf{Query type} & \textbf{Before} & \textbf{After} & \textbf{Before} & \textbf{After}\\
+\midrule
+English    & 0.151 / 0.172 & 0.138 / 0.164 & 0.176 / 0.184 & 0.152 / 0.184\\
+Devanagari & 0.233 / 0.299 & 0.243 / 0.349 & 0.238 / 0.318 & 0.250 / 0.340\\
+Hinglish   & 0.173 / 0.216 & 0.149 / 0.203 & 0.171 / 0.221 & 0.152 / 0.234\\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}{\scriptsize Before and after indexing the Hindi text.\par}
+\end{table}
+
+\begin{figure}[t]
+\centering
+% data: data/validation/search_latency_before.json and search_latency_after.json (function_mean_s, function_p95_s)
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=5pt, width=\columnwidth, height=4.2cm,
+  ymin=0, ymax=0.42, ylabel={Search time (s)}, label style={font=\scriptsize},
+  symbolic x coords={English,Devanagari,Hinglish}, xtick=data,
+  tick label style={font=\scriptsize}, enlarge x limits=0.22, ymajorgrids, grid style={gray!25},
+  legend style={font=\tiny, at={(0.5,1.03)}, anchor=south, legend columns=2, draw=none}]
+\addplot[fill=cgrey] coordinates {(English,0.151) (Devanagari,0.233) (Hinglish,0.173)};
+\addplot[fill=cnavy] coordinates {(English,0.138) (Devanagari,0.243) (Hinglish,0.149)};
+\addplot[fill=cgrey!55] coordinates {(English,0.172) (Devanagari,0.299) (Hinglish,0.216)};
+\addplot[fill=cteal] coordinates {(English,0.164) (Devanagari,0.349) (Hinglish,0.203)};
+\legend{Mean before, Mean after, p95 before, p95 after}
+\end{axis}
+\end{tikzpicture}
+\caption{Search time per query type, before and after indexing the Hindi text (30 queries each).}
+\label{fig:latency}
+\end{figure}
+\subsection{LLM pipeline runs}
+
+\begin{table}[t]
+\centering
+\caption{Measured run times (RTX 4070 Laptop GPU, Qwen2.5-7B)}
+\label{tab:time}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lp{3.6cm}@{}}
+\toprule
+\textbf{Operation} & \textbf{Measured}\\
+\midrule
+Search with re-ranking & 0.35--0.39\,s per query\\
+Search page (no re-ranker) & 0.13--0.25\,s\\
+Index build & $\approx$1\,min GPU; $\approx$11\,min CPU\\
+Claim extraction & 10--70\,s per submission (14 runs)\\
+Case analysis & 82--211\,s; 15--16 provisions; 12--25 findings (9 cases)\\
+OCR, one page & 24\,s first run; 1.2\,s after\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We ran the full pipeline on ten synthetic cases (Table~\ref{tab:time}). Extraction produced
+2--4 claims per defence submission and 8--10 per prosecution submission. No person has yet
+judged the quality of the findings, so we report only counts and times.
+
+A scripted benchmark (\texttt{eval\_llm\_pipeline.py}) re-ran extraction for both
+submissions and then the analysis on each case inside a transaction that is rolled back,
+and checked the output automatically (Table~\ref{tab:cases}). All ten analyses completed
+with all 14 output keys and the AI label on the executive summary, and none was truncated.
+In this run the analysis took 72.0--175.7\,s and the extraction of both submissions,
+including contradiction labelling of every cross-party pair, 142.8--424.5\,s per case.
+The 183 findings are spread over eight types (Fig.~\ref{fig:findings}); 51 state a
+prosecution position and 51 a defence position. Of the cited sections, 102 matched a retrieved
+provision, 5 citations were dropped because they matched none, and 32 provisions were
+attached by the rule-based extractor. The verdict-wording check (a list of 11 patterns such
+as ``is guilty'' or ``conclusively proves'') matched in two cases; in both the match was not
+a verdict by the model. In case 002 it matched ``not conclusively established'', and in
+case 009 it matched party positions that the model attributed to the parties (``the
+prosecution claims that \ldots\ is guilty'', ``the defence \ldots\ claims that \ldots\ is
+innocent''). A 4B vision-language model run through the same script returned no claims in
+any of the ten cases and one finding per case.
+
+\begin{table}[t]
+\centering
+\caption{Automatic checks of the LLM pipeline on ten synthetic cases (Qwen2.5-7B)}
+\label{tab:cases}
+% source: data/validation/llm_pipeline_bns-qwen25-7b.json
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Case} & \textbf{Claims} & \textbf{Extr.} & \textbf{Anal.} & \textbf{Find.} & \textbf{Refs} & \textbf{Drop.} & \textbf{Auto}\\
+ & D/P & s & s & & matched & & \\
+\midrule
+001 & 2/10 & 142.8 & 121.5 & 24 & 10 & 2 & 4\\
+002 & 3/10 & 163.6 & 122.8 & 17 & 8  & 1 & 4\\
+003 & 2/19 & 227.7 & 80.0  & 16 & 9  & 0 & 2\\
+004 & 4/12 & 196.5 & 97.3  & 18 & 9  & 0 & 4\\
+005 & 2/10 & 196.8 & 84.5  & 16 & 7  & 1 & 4\\
+006 & 3/12 & 240.7 & 72.0  & 9  & 6  & 0 & 2\\
+007 & 4/7  & 424.5 & 156.4 & 17 & 13 & 0 & 4\\
+008 & 4/9  & 266.9 & 125.1 & 26 & 15 & 1 & 2\\
+009 & 3/21 & 350.9 & 175.7 & 20 & 11 & 0 & 2\\
+010 & 4/10 & 207.1 & 115.8 & 20 & 14 & 0 & 4\\
+\midrule
+Total & 31/120 & & & 183 & 102 & 5 & 32\\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}{\scriptsize D/P: defence/prosecution claims. Extr.: extraction of both
+submissions with contradiction labelling. Drop.: citations matching no retrieved provision.
+Auto: provisions added by the rule-based extractor.\par}
+\end{table}
+
+\begin{figure}[t]
+\centering
+% data: data/validation/llm_pipeline_bns-qwen25-7b.json, sum of findings[type] over the ten cases
+\begin{tikzpicture}
+\begin{axis}[
+  xbar, bar width=6pt, scale only axis, width=0.6\columnwidth, height=3.6cm,
+  xmin=0, xmax=42, xlabel={Findings (10 cases)}, label style={font=\scriptsize},
+  symbolic y coords={Evidence link,Counterargument,Legal authority,Legal ingredient,Missing information,Procedural question,Uncertainty,Disputed fact},
+  ytick=data, tick label style={font=\scriptsize}, xmajorgrids, grid style={gray!25},
+  enlarge y limits=0.08, nodes near coords, nodes near coords style={font=\tiny}]
+\addplot[fill=cnavy] coordinates {(10,Evidence link) (16,Counterargument) (17,Legal authority) (21,Legal ingredient) (22,Missing information) (30,Procedural question) (32,Uncertainty) (35,Disputed fact)};
+\end{axis}
+\end{tikzpicture}
+\caption{Findings of the ten benchmark analyses by type (183 in total).}
+\label{fig:findings}
+\end{figure}
+
+An earlier binary prompt (``do these claims contradict?'') raised 31 flags on three cases.
+With the five-label prompt, the 32 cross-party pairs were labelled consistent (4), different
+context (21) and possible inconsistency (7), with no direct contradiction. All 7 possible
+inconsistencies paired a fact with a blanket denial, which motivated the denial rule; every
+dismissed flag was kept and can be restored. These are model labels until reviewers label
+the same pairs.
+
+\textbf{Entity extraction and tests.} Against the metadata of the ten cases, the rule-based
+extractor found all 20 parties, 10 offence sections, 10 dates and 10 case numbers (recall
+only; two patterns were added after seeing these documents). The system passes 710
+automated tests covering permissions and case isolation, allegation handling, prompt
+injection, non-duplicating re-extraction, audit immutability, retrieval and export.
+
+% ═════════════════════════════════════════════════════════════════════
+\section{Threats to Validity}
+\label{sec:threats}
+
+\textbf{Internal validity.} The authors wrote all queries and the glossary, and $\alpha$,
+$\beta$, the re-ranker and the window size were chosen on the development set; only the
+held-out set was written before tuning. With 12 to 34 queries per set, one query moves MRR by
+0.03--0.06, so differences below that, such as dense-only against hybrid on the held-out set
+(0.858 against 0.855), are not evidence either way. The Hindi spot check was done by the
+implementing software agent, not by a person.
+
+\textbf{Construct validity.} Each query has exactly one expected section, although some
+questions are answered by two sections (for example theft and theft in a dwelling,
+Table~\ref{tab:errors}); MRR then understates the retriever. The checks of the LLM output
+are automatic: key presence, labels, citation matching and a list of verdict phrases. They
+show that the output has the required form, not that it is legally correct, and the phrase
+list gave two false matches (Section~\ref{sec:eval}).
+
+\textbf{External validity.} All cases are synthetic, short and written by the authors, all
+measurements come from one laptop GPU and one 7B model, and the English text of the Acts
+comes from a single set of PDFs. Results on real case files, other models or other
+hardware may differ.
+
+% ═════════════════════════════════════════════════════════════════════
+\section{Ethical and Legal Considerations}
+\label{sec:ethics}
+
+\textbf{Role of the system.} BNSS s.530 provides that trials, inquiries and proceedings
+under the Sanhita ``may be held in electronic mode, by use of electronic communication or use
+of audio-video electronic means''. The section is about how a court conducts its
+proceedings; it gives no role to automated decision-making. BNS-JDSS is a research and
+training prototype and is not meant for use in actual proceedings.
+
+\textbf{Human in the loop.} The system never predicts guilt or innocence. Every claim stays
+an allegation, every AI finding and report section needs a reviewer's decision, the last
+report section is left to the reviewer, and the judicial decision is a separate field that
+only a person fills in. Machine labels are stored apart from reviewer labels, so the model's
+output cannot silently become ground truth.
+
+\textbf{Fairness between parties.} Both sides' claims enter the same prompt in the same
+form, findings record a prosecution and a defence position, and the contradiction labels
+treat the two sides alike. We have not measured whether the model favours one side; this
+needs human-labelled cases.
+
+\textbf{Data protection.} All case data in this work is synthetic, the LLM runs locally so
+no case text leaves the machine, uploads are hashed, access is limited by role and case,
+and every change is written to an append-only audit log. Use with real data would also have
+to comply with the Digital Personal Data Protection Act, 2023.
+
+% ═════════════════════════════════════════════════════════════════════
+\section{Limitations}
+\label{sec:limits}
+
+\begin{itemize}
+\item The query sets are small, author-written and have one expected section each; several
+settings were chosen on the sets we report.
+\item No section is yet human-verified; four sections still hold suspect text, and the BNSS
+text contains editorial notes from the annotated source PDF.
+\item The Hindi text comes from OCR: 301 sections (241 of 531 in the BNSS) still need review,
+only 12 of 30 sampled sections were error-free, and indexing the Hindi text gave no
+significant gain in Hindi retrieval.
+\item The LLM output has not been evaluated by legal professionals, and the contradiction
+and NER labels are machine labels until reviewers label them.
+\item The injection scanner is a pattern list and will miss paraphrased attacks.
+\item Cases are argued in writing; there is no live hearing, objection handling, live witness
+examination or daily order sheet.
+\item Background jobs use a server thread, suitable for one machine, and PDF export does not
+shape Devanagari text.
+\end{itemize}
+
+% ═════════════════════════════════════════════════════════════════════
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+
+BNS-JDSS follows a criminal case under the BNS, BNSS and BSA from registration to a
+human-reviewed report, with symmetric treatment of the parties and an audit trail of every
+change. Windowed hybrid retrieval reaches a held-out MRR of 0.855 (0.902 with re-ranking), a
+43-concept glossary lifts romanised Hindi MRR from 0.104 to 0.610, and a 7B local model
+drafts a source-cited analysis in under four minutes per case on a laptop, so no case text
+leaves the machine. Checking the extracted law found 470 faulty sections, a reminder that
+legal AI needs verified source text before its output can be trusted.
+
+Future work follows BNSS s.530 and aims at a courtroom mode for training and moot courts,
+always with a human judge:
+\begin{itemize}
+\item a presiding-officer role, hearings with dates and a cause list, and adjournments;
+\item a live hearing room with turns for each side and an objection button on which the
+judge rules;
+\item live examination-in-chief, cross-examination and re-examination, with an alert when an
+answer differs from an earlier statement;
+\item marking of exhibits during the hearing, a signed daily order sheet and a transcript.
+\end{itemize}
+On the data side we plan:
+\begin{itemize}
+\item human verification of all 1,059 English sections and review of the 301 held-back
+Hindi sections against the PDFs, the BNSS first;
+\item parallel queries in English, Devanagari and romanised Hindi written by people outside
+the team, including queries that use old IPC numbers, and more than one relevant section
+per query where the law requires it;
+\item contradiction pairs labelled by two annotators with measured agreement (Cohen's
+$\kappa$), and a legal evaluation of the generated findings;
+\item a public release with annotation guidelines, a datasheet and baseline results.
+\end{itemize}
+
+\section*{Acknowledgment}
+We thank Dr.\ Rahul Moriwal for his guidance and the Department of Computer Science and
+Engineering, GLA University, for its support. We also thank Dr.\ Ruby Panwar, Course
+Coordinator, for reviewing and approving the project proposal and for her timely guidance. All case data in this work is synthetic.
+
+% ═════════════════════════════════════════════════════════════════════
+\begin{thebibliography}{99}
+\footnotesize
+
+\bibitem{bnsmha2023}
+Ministry of Home Affairs, Government of India, \emph{Bharatiya Nyaya Sanhita, 2023;
+Bharatiya Nagarik Suraksha Sanhita, 2023; Bharatiya Sakshya Adhiniyam, 2023}, The Gazette
+of India Extraordinary, 2023.
+
+\bibitem{zhong2020legal}
+Z.~Zhong \emph{et al.}, ``Legal judgment prediction via multi-perspective bi-feedback
+network,'' in \emph{Proc. IJCAI}, 2020, pp. 4085--4091.
+
+\bibitem{chalkidis2021lexglue}
+I.~Chalkidis \emph{et al.}, ``LexGLUE: A benchmark dataset for legal language understanding
+in English,'' in \emph{Proc. ACL}, 2022, pp. 4310--4330.
+
+\bibitem{guha2023legalbench}
+N.~Guha \emph{et al.}, ``LegalBench: A collaboratively built benchmark for measuring legal
+reasoning in large language models,'' in \emph{Proc. NeurIPS}, 2023.
+
+\bibitem{aletras2016predicting}
+N.~Aletras, D.~Tsarapatsanis, D.~Preo\c{t}iuc-Pietro, and V.~Lampos, ``Predicting judicial
+decisions of the European Court of Human Rights: A natural language processing
+perspective,'' \emph{PeerJ Comput. Sci.}, vol.~2, e93, 2016.
+
+\bibitem{malik2021ildc}
+V.~Malik \emph{et al.}, ``ILDC for CJPE: Indian legal documents corpus for court judgment
+prediction and explanation,'' in \emph{Proc. ACL}, 2021, pp. 4046--4062.
+
+\bibitem{nigam2024predex}
+S.~K. Nigam, A.~Sharma, D.~Khanna, N.~Shallum, K.~Ghosh, and A.~Bhattacharya, ``Legal
+judgment reimagined: PredEx and the rise of intelligent AI interpretation in Indian
+courts,'' arXiv:2406.04136, 2024.
+
+\bibitem{chalkidis2020legalbert}
+I.~Chalkidis, M.~Fergadiotis, P.~Malakasiotis, N.~Aletras, and I.~Androutsopoulos,
+``LEGAL-BERT: The muppets straight out of law school,'' in \emph{Findings of EMNLP}, 2020,
+pp. 2898--2904.
+
+\bibitem{paul2023pretrained}
+S.~Paul, A.~Mandal, P.~Goyal, and S.~Ghosh, ``Pre-trained language models for the legal
+domain: A case study on Indian law,'' in \emph{Proc. ICAIL}, 2023, pp. 187--196.
+
+\bibitem{kalamkar2022ner}
+P.~Kalamkar \emph{et al.}, ``Named entity recognition in Indian court judgments,'' in
+\emph{Proc. Natural Legal Language Processing Workshop}, 2022.
+
+\bibitem{lewis2020rag}
+P.~Lewis \emph{et al.}, ``Retrieval-augmented generation for knowledge-intensive NLP
+tasks,'' in \emph{Proc. NeurIPS}, 2020.
+
+\bibitem{karpukhin2020dpr}
+V.~Karpukhin \emph{et al.}, ``Dense passage retrieval for open-domain question answering,''
+in \emph{Proc. EMNLP}, 2020, pp. 6769--6781.
+
+\bibitem{robertson1994bm25}
+S.~E. Robertson and S.~Walker, ``Some simple effective approximations to the 2-Poisson model
+for probabilistic weighted retrieval,'' in \emph{Proc. SIGIR}, 1994, pp. 232--241.
+
+\bibitem{ma2021replication}
+X.~Ma, K.~Sun, R.~Pradeep, and J.~Lin, ``A replication study of dense passage retriever,''
+arXiv:2104.05740, 2021.
+
+\bibitem{chen2024bge}
+J.~Chen \emph{et al.}, ``BGE M3-Embedding: Multi-lingual, multi-functionality,
+multi-granularity text embeddings through self-knowledge distillation,'' arXiv:2402.03216,
+2024.
+
+\bibitem{johnson2019faiss}
+J.~Johnson, M.~Douze, and H.~J\'egou, ``Billion-scale similarity search with GPUs,''
+\emph{IEEE Trans. Big Data}, vol.~7, no.~3, pp. 535--547, 2021.
+
+\bibitem{qwen25}
+Qwen Team, ``Qwen2.5 technical report,'' arXiv:2412.15115, 2024.
+
+\bibitem{hildebrandt2018law}
+M.~Hildebrandt, ``Law as computation in the era of artificial legal intelligence: Speaking
+law to the power of statistics,'' \emph{Univ. Toronto Law J.}, vol.~68, suppl.~1,
+pp. 12--35, 2018.
+
+\bibitem{supace2021}
+IndiaAI, ``AI is set to reform justice delivery in India,'' 2021. [Online]. Available:
+\url{https://indiaai.gov.in/article/ai-is-set-to-reform-justice-delivery-in-india}
+
+\bibitem{gsmsb2025}
+GSMS-B, ``indian-legal-sections-bns-bnss-bsa-2023,'' Hugging Face dataset. [Online].
+Available: \url{https://huggingface.co/datasets/GSMS-B/indian-legal-sections-bns-bnss-bsa-2023}
+
+\bibitem{openlaws2026}
+KanoonHQ, ``open-laws,'' Hugging Face dataset. [Online]. Available:
+\url{https://huggingface.co/datasets/kanoonhq/open-laws}
+
+\bibitem{jits2026}
+``JITS Legal: A deterministic, rule-based dataset of Indian court judgments with statute,
+citation, and IPC$\rightarrow$BNS transition annotations,'' 2026. [Online]. Available:
+\url{https://viverun.dev/papers/jits-legal.pdf}
+
+\bibitem{policedristi}
+``PoliceDristi,'' Hugging Face dataset. [Online]. Available:
+\url{https://huggingface.co/datasets/happyman11/PoliceDristi}
+
+\bibitem{bnsragdemo}
+``bns-legal-rag-demo,'' GitHub repository. [Online]. Available:
+\url{https://github.com/goyashek/bns-legal-rag-demo}
+
+\end{thebibliography}
+
+\end{document}

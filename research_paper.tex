@@ -1,0 +1,968 @@
+\documentclass[12pt, a4paper]{article}
+
+% ── Packages ──────────────────────────────────────────────────────────────────
+\usepackage[margin=1in]{geometry}
+\usepackage{times}
+\usepackage{titlesec}
+\usepackage{abstract}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+% ── Page style ────────────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\small BNS-JDSS: AI-Powered Judicial Decision Support System}
+\lhead{\small}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ── Section formatting ────────────────────────────────────────────────────────
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+
+% ── Abstract style ────────────────────────────────────────────────────────────
+\renewcommand{\abstractnamefont}{\large\bfseries}
+\setlength{\absleftindent}{0pt}
+\setlength{\absrightindent}{0pt}
+
+% ── Hyperlinks ────────────────────────────────────────────────────────────────
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+
+% ── Title block ───────────────────────────────────────────────────────────────
+\begin{center}
+    {\LARGE \textbf{BNS-JDSS: An AI-Powered Judicial Decision Support System\\
+    for Indian Criminal Law Under the Bharatiya Nyaya Sanhita 2023}}
+
+    \vspace{1em}
+
+    {\large
+        Aryan Gupta$^{1}$, \quad
+        Gauri Khandelwal$^{1}$, \quad
+        Ayush Agrawal$^{1}$, \quad
+        Devang Mittal$^{1}$
+    }
+
+    \vspace{0.5em}
+
+    {\normalsize $^{1}$Department of Computer Science and Engineering}\\
+    {\normalsize [University Name], [City], India}
+
+    \vspace{0.8em}
+
+    {\normalsize \textbf{Under the Guidance of}}\\
+    \vspace{0.3em}
+    {\large \textbf{Dr. Rahul Moriwal}}\\
+    {\normalsize Assistant Professor, Department of Computer Science and Engineering}\\
+    {\normalsize [University Name], [City], India}
+
+    \vspace{1em}
+
+    {\small
+        \textbf{Correspondence:}
+        \href{mailto:aryan.gupta@example.com}{aryan.gupta@example.com}
+    }
+
+    \vspace{0.5em}
+    {\small \textit{Received: November 2026 \quad Accepted: -- \quad Published: --}}
+\end{center}
+
+\hrule
+\vspace{1em}
+
+% ── Abstract ──────────────────────────────────────────────────────────────────
+\begin{abstract}
+\noindent
+The Indian criminal justice system has undergone a landmark transformation with the
+enactment of the Bharatiya Nyaya Sanhita (BNS) 2023, which replaces the Indian Penal
+Code (IPC) of 1860 along with the Bharatiya Nagarik Suraksha Sanhita (BNSS) and the
+Bharatiya Sakshya Adhiniyam (BSA). This legislative overhaul introduces new section
+numbering, revised offence definitions, modified punishments, and updated procedural
+rules, creating a significant knowledge-transition challenge for legal practitioners
+and the judiciary. This paper presents \textbf{BNS-JDSS} (Bharatiya Nyaya Sanhita
+Judicial Decision Support System), a modular, AI-powered web application designed to
+assist qualified judicial officers and legal researchers in navigating this transition.
+The system integrates a structured legal knowledge base built from official BNS/BNSS/BSA
+statutory texts with a hybrid Retrieval-Augmented Generation (RAG) pipeline that
+combines BM25 keyword search and dense vector retrieval via FAISS to surface the most
+relevant legal provisions. A Large Language Model (LLM) generates
+explainable, section-grounded decision-support reports from prosecution and defence
+submissions, evidence records, and witness testimony. The backend is implemented using
+Django REST Framework with role-based access control for prosecution and defence
+representatives, authorised reviewers, and administrators, while an append-only audit
+trail ensures transparency and accountability. The knowledge base covers all 1,059
+sections of the three Acts. On a held-out benchmark of 34 English queries, hybrid
+retrieval over sections split into windows reaches a Mean Reciprocal Rank (MRR) of
+0.86 and Recall@5 of 1.00, the same as dense retrieval alone, while BM25 alone reaches
+0.62. A cross-encoder re-ranker raises held-out MRR to 0.90, and a full search with
+re-ranking takes under 0.4 seconds on a laptop GPU. Appending English terms to
+romanised Hindi queries raises their MRR from 0.10 to 0.61. The benchmarks are small and written by the authors, so these
+figures are indicative. All AI outputs
+are explicitly positioned as decision-support material subject to mandatory human
+review, and the system strictly disclaims any legally binding authority.
+
+\vspace{0.5em}
+\noindent\textbf{Keywords:} Bharatiya Nyaya Sanhita, Legal AI, Retrieval-Augmented
+Generation, Judicial Decision Support, Natural Language Processing, FAISS, BM25,
+Django REST Framework, Indian Criminal Law.
+\end{abstract}
+
+\hrule
+\vspace{1.5em}
+
+% ── 1. Introduction ───────────────────────────────────────────────────────────
+\section{Introduction}
+
+The Indian judiciary processes millions of criminal cases annually, a workload that
+demands both speed and precision in the application of statutory law. The task became
+considerably more complex on 1 July 2024 when the Bharatiya Nyaya Sanhita 2023,
+the Bharatiya Nagarik Suraksha Sanhita 2023, and the Bharatiya Sakshya Adhiniyam 2023
+came into force, replacing the Indian Penal Code (IPC) 1860, the Code of Criminal
+Procedure (CrPC) 1973, and the Indian Evidence Act 1872, respectively
+\cite{bnsmha2023}. While these reforms modernise the criminal law framework, they
+also introduce a substantial transition burden: practitioners who have spent decades
+memorising IPC section numbers must remap their knowledge, and existing legal databases
+and research tools remain largely indexed on the older statutes.
+
+Artificial Intelligence (AI) has emerged as a promising aid in this context. Recent
+advances in Large Language Models (LLMs) and dense retrieval architectures have
+demonstrated strong performance on legal question answering, statute summarisation, and
+case prediction tasks across multiple jurisdictions
+\cite{zhong2020legal, chalkidis2021lexglue, nguyen2023legalbench}. However, most of
+these systems target common-law jurisdictions (US, UK, EU) or older Indian statutes,
+leaving a critical gap for the newly enacted BNS framework.
+
+This paper addresses that gap by making the following contributions:
+
+\begin{enumerate}[label=\textbf{C\arabic*.}, leftmargin=2.5em]
+    \item \textbf{Structured Legal Knowledge Base.} We parse and index the text of
+    BNS, BNSS, and BSA (all 1,059 sections) into a
+    machine-readable store with metadata (section number, act, heading, subsections,
+    verification status), making it available for both keyword and semantic retrieval.
+
+    \item \textbf{Hybrid RAG Pipeline.} We design and evaluate a hybrid retrieval
+    strategy that fuses BM25 sparse retrieval \cite{robertson1994bm25} with
+    FAISS-based dense retrieval \cite{johnson2019faiss} using multilingual sentence
+    embeddings, index long sections as windows so that text beyond the embedding
+    model's input limit is searchable, expand Hindi queries with English terms, tune
+    the fusion weight on a development set and confirm it on separate sets, and add an
+    optional cross-encoder re-ranking stage.
+
+    \item \textbf{Role-Aware Decision-Support Platform.} We implement BNS-JDSS as a
+    production-grade Django REST Framework application with granular role-based access
+    control (RBAC), document ingestion (PDF and DOCX), an immutable audit log, and an
+    explainable report generator grounded in retrieved statutory provisions.
+
+    \item \textbf{Empirical Evaluation.} We construct five query sets (112 queries in
+    English, romanised Hindi, and Devanagari) over BNS, BNSS, and BSA and report MRR
+    and Recall@$k$ for BM25, dense, and hybrid retrieval, for three index layouts,
+    for re-ranking, and for Hindi query expansion.
+\end{enumerate}
+
+The remainder of the paper is organised as follows. Section~\ref{sec:related} reviews
+related work in legal AI and retrieval-augmented generation. Section~\ref{sec:system}
+details the system architecture. Section~\ref{sec:eval} presents the experimental
+evaluation, and Section~\ref{sec:conclusion} concludes with directions for future work.
+
+\paragraph{Disclaimer.} BNS-JDSS is an educational research prototype. All AI-generated
+outputs are decision-support material intended for review by qualified legal
+professionals only. Nothing in this system constitutes a legally binding judgment or
+official legal advice.
+
+% ── 2. System Architecture ────────────────────────────────────────────────────
+% ── 2. Literature Review ──────────────────────────────────────────────────────
+
+\section{Literature Review}
+\label{sec:related}
+
+\subsection{Legal Judgment Prediction and AI in Courts}
+
+Early applications of machine learning to legal tasks focused on judgment prediction
+from structured case features. Aletras et al.~\cite{aletras2016predicting} demonstrated
+that support vector machines trained on textual features of European Court of Human
+Rights cases could predict outcomes with approximately 79\% accuracy, establishing
+a baseline for AI-assisted legal reasoning. Zhong et al.~\cite{zhong2020legal}
+introduced a multi-perspective bi-feedback network for Chinese criminal law that
+jointly predicted charges, applicable law articles, and penalty terms, highlighting
+the interdependence of legal sub-tasks. These systems operated over fixed structured
+datasets and could not adapt to newly enacted statutes without complete retraining.
+
+In the Indian context, Malik et al.~\cite{malik2021ildc} introduced the Indian Legal
+Documents Corpus (ILDC), a large-scale benchmark for court judgment prediction on
+Supreme Court decisions. Transformer-based models substantially outperformed classical
+baselines, but the corpus was restricted to pre-2021 judgments under the IPC framework,
+with no coverage of the BNS transition.
+
+\subsection{Legal Language Models and Benchmarks}
+
+The emergence of transformer-based pre-trained language models has significantly
+advanced legal NLP. Chalkidis et al.~\cite{chalkidis2020legalbert} introduced
+\textsc{Legal-BERT}, pre-trained on diverse English legal corpora, demonstrating
+consistent improvements over general-domain BERT on legal classification and named
+entity recognition. For the Indian jurisdiction, Paul et al.~\cite{paul2022pretraining}
+released \textsc{InLegalBERT} and \textsc{InCaseLawBERT}, pre-trained on Indian
+Supreme Court and High Court judgments, achieving state-of-the-art performance on
+rhetorical role labelling and legal NER in the Indian context.
+
+LexGLUE~\cite{chalkidis2021lexglue} provided a standardised multi-task benchmark
+across seven legal NLP datasets spanning EU, US, and ECHR domains. LegalBench~\cite{nguyen2023legalbench}
+extended this to 162 tasks probing the legal reasoning capabilities of large language
+models, finding that even GPT-4 exhibits significant gaps in precise statutory
+interpretation. Critically, none of these benchmarks include any tasks derived from
+the BNS, BNSS, or BSA enacted in 2023.
+
+\subsection{Retrieval-Augmented Generation for Legal Tasks}
+
+Lewis et al.~\cite{lewis2020rag} introduced the RAG framework, showing that combining
+a dense retrieval component with a sequence-to-sequence generator substantially
+outperformed closed-book language models on knowledge-intensive NLP tasks. The Dense
+Passage Retrieval model of Karpukhin et al.~\cite{karpukhin2020dpr} demonstrated that
+dual-encoder architectures can learn representations that outperform traditional BM25
+retrieval on open-domain question answering.
+
+In legal settings, RAG has been applied to statute retrieval and legal question
+answering. A replication of DPR found that a dense--sparse hybrid of DPR and BM25 retrieved
+better than either alone on open-domain question answering, and that the original
+work had under-reported the BM25 baseline~\cite{ma2022hybrid}. This result,
+from open-domain question answering rather than legal text, motivates the fusion approach adopted in BNS-JDSS.
+Specifically, BM25 handles exact section-number lookups and rare legal terminology,
+while dense retrieval captures semantic paraphrases where a colloquial query maps to
+a formal statutory definition — a pattern highly common in multilingual Indian
+legal discourse where queries may mix Hindi concepts with English statutory text.
+
+\subsection{Decision Support Systems in Law}
+
+Hildebrandt argues that statistical ``artificial legal intelligence'' differs in
+kind from legal reasoning, which rests on contestable argument, and that its output
+should not be mistaken for law~\cite{hildebrandt2018law}; this is one reason
+BNS-JDSS presents every output as advisory and keeps the judicial decision apart
+from it. In India, the Supreme Court launched SUPACE (Supreme Court Portal for
+Assistance in Courts Efficiency) in April 2021 to help judges with legal research
+by finding relevant facts and precedents~\cite{supace2021}. Public descriptions of
+SUPACE do not mention support for the BNS, BNSS, and BSA, which came into force in
+July 2024.
+
+\subsection{Research Gap}
+\label{sec:gap}
+
+The survey above reveals four clear gaps that motivate the present work:
+
+\begin{enumerate}[label=\textbf{G\arabic*.}, leftmargin=2.5em]
+
+    \item \textbf{Absence of BNS-specific systems.}
+    Every existing Indian legal AI system — ILDC, InLegalBERT, SUPACE — is built
+    on the IPC/CrPC/IEA framework enacted before 2024. No published system addresses
+    legal reasoning, retrieval, or decision support under the Bharatiya Nyaya Sanhita
+    2023 or its companion statutes (BNSS, BSA).
+
+    \item \textbf{No hybrid RAG pipeline for Indian statutory law.}
+    Prior retrieval systems for Indian law use either keyword search (e.g., SCC Online,
+    Manupatra) or purely neural retrieval in isolation. No publicly reported system
+    combines BM25 and FAISS-based dense retrieval with calibrated score fusion for
+    BNS statutory text, which interleaves formal legal English with translated Hindi
+    legal concepts and poses unique retrieval challenges.
+
+    \item \textbf{Lack of end-to-end case lifecycle integration.}
+    Existing systems treat legal AI as an isolated retrieval or prediction task. No
+    system integrates document ingestion, evidence management, witness tracking,
+    submission analysis, and explainable report generation into a unified,
+    role-aware platform covering the entire criminal case lifecycle under BNS.
+
+    \item \textbf{Inadequate audit and transparency mechanisms.}
+    Legal AI systems deployed in court-adjacent settings require tamper-evident
+    provenance trails linking every AI output to its source material. Existing academic
+    prototypes lack production-grade audit logging and structured human-reviewer
+    workflows that satisfy judicial transparency and accountability requirements.
+
+\end{enumerate}
+
+BNS-JDSS is designed specifically to address all four gaps: it is the first system
+to build a structured knowledge base from BNS/BNSS/BSA text, deploy a calibrated
+hybrid RAG pipeline over that knowledge base, integrate the pipeline into a full
+case lifecycle management platform, and enforce mandatory human review of every
+AI-generated output through an immutable audit trail.
+% ── 3. System Architecture ────────────────────────────────────────────────────
+
+\section{System Architecture}
+\label{sec:system}
+
+BNS-JDSS follows a layered, modular architecture shown conceptually in
+Figure~\ref{fig:arch}. The system is decomposed into five principal layers: (i) the
+\emph{Data Ingestion and Extraction Layer}, (ii) the \emph{Legal Knowledge Base}, (iii)
+the \emph{AI Retrieval and Reasoning Pipeline}, (iv) the \emph{Django REST API Layer},
+and (v) the \emph{Frontend and Audit Layer}. Each layer is independently testable and
+replaceable, supporting iterative development aligned with the project roadmap.
+
+\subsection{Data Ingestion and Extraction Layer}
+
+Documents enter the system in two primary formats: PDF and DOCX. A unified
+\texttt{DocumentExtractor} interface dispatches to format-specific extractors. The
+\texttt{PDFExtractor} uses \texttt{PyMuPDF} (\texttt{fitz}) to extract text on a
+per-page basis, preserving page numbers as provenance metadata. The
+\texttt{DOCXExtractor} uses \texttt{python-docx} to traverse paragraph sequences. Both
+extractors normalise whitespace, detect section headings via heuristic patterns, and
+emit structured \texttt{ExtractedDocument} objects containing (text, page references,
+section map).
+
+The \texttt{SectionParser} further decomposes extracted text into hierarchical units:
+chapter $\rightarrow$ section $\rightarrow$ subsection. Each unit carries a unique
+composite key of the form \texttt{BNS-\{section\}-\{subsection\}} to enable precise
+citation anchoring in generated reports.
+
+An \texttt{InconsistencyDetector} component performs cross-document consistency checks,
+flagging cases where prosecution and defence submissions make contradictory factual
+claims, which are surfaced as structured warnings in the final report.
+
+\subsection{Entity and Citation Extraction}
+
+Case documents and submissions are scanned by a rule-based extractor that uses
+regular expressions. It finds legal provisions, case numbers and reported citations,
+dates, exhibit and witness references, courts and police stations, and people named
+after a title or a label such as ``Reported by''. Dates are normalised to ISO form,
+and impossible dates such as 31 February are discarded. A provision is normalised to
+(act, section, sub-section). A citation such as ``Section 115(2) BNS'' is checked
+against section 115 of the knowledge base, because the knowledge base is keyed by the
+plain section number. Provisions found in the text that the LLM did not report are
+added to the citation list and verified in the same way, so an empty or incomplete
+LLM answer does not hide a citation. Citations of Acts outside the knowledge base
+(IPC, CrPC, the Constitution) are not added, since they cannot be verified. An
+optional token-classification model can add person, organisation, and location
+entities; it is off by default.
+
+\subsection{Legal Knowledge Base}
+
+The legal knowledge base is built from official BNS, BNSS, and BSA PDFs sourced from
+the India Code portal and the Ministry of Home Affairs. After extraction and parsing,
+each provision is stored as a JSON-Lines record with the schema:
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Field} & \textbf{Description} \\
+\midrule
+\texttt{act}         & Enumerated: BNS, BNSS, BSA \\
+\texttt{section\_id} & Canonical section number \\
+\texttt{heading}     & Short title of the section \\
+\texttt{text}        & Full statutory text \\
+\texttt{punishment}  & Extracted punishment clause (if any) \\
+\texttt{ipc\_ref}    & Corresponding IPC/CrPC/IEA section \\
+\texttt{source\_url} & Official publication URL \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This structured representation enables both programmatic access and downstream
+retrieval indexing.
+
+\subsection{Hybrid Retrieval Pipeline}
+
+Retrieval is the core intelligence layer of BNS-JDSS and directly determines the
+quality of the generated decision-support report. We adopt a hybrid strategy that
+combines sparse and dense signals.
+
+\subsubsection{BM25 Sparse Index}
+
+A BM25 index \cite{robertson1994bm25} is built over the tokenised statutory text using
+the \texttt{rank-bm25} library. Given a query $q$ with terms $t_1, \ldots, t_n$ and a
+corpus of provisions $D = \{d_1, \ldots, d_N\}$, the BM25 score is:
+
+\begin{equation}
+    \text{BM25}(q, d) = \sum_{i=1}^{n} \text{IDF}(t_i)
+    \cdot \frac{f(t_i, d) \cdot (k_1 + 1)}
+               {f(t_i, d) + k_1 \cdot \left(1 - b + b \cdot \dfrac{|d|}{\text{avgdl}}\right)}
+    \label{eq:bm25}
+\end{equation}
+
+where $f(t_i, d)$ is the term frequency of $t_i$ in document $d$, $|d|$ is the
+document length, $\text{avgdl}$ is the average document length, and $k_1 = 1.5$,
+$b = 0.75$ are tuned constants. BM25 excels at exact section-number lookups and rare
+legal terminology.
+
+\subsubsection{Dense Vector Retrieval}
+
+Text is encoded into 1024-dimensional dense vectors using the \texttt{BGE-M3}
+multilingual sentence-transformer \cite{chen2024bge}. The model reads at most 512
+tokens, and many sections are longer: Section 303 of the BNS (Theft) has about 1,580
+tokens, and its punishment clause comes last. We therefore split each section into
+\emph{windows} of at most 1,800 characters (about 450 tokens), cutting at line
+boundaries and never altering the text. Every window starts with the header
+``Section $n$: heading'' and is embedded separately. A section is scored by its best
+window. The 1,059 sections give 1,375 windows; 214 sections need more than one. Vectors
+are L2-normalised and stored in a FAISS flat inner-product index
+\cite{johnson2019faiss}, so the score is cosine similarity and search is exact
+$k$-nearest-neighbour. Dense retrieval captures semantic paraphrases that BM25 misses,
+such as queries phrased in colloquial language mapping to formal statutory
+definitions. BM25 is built over the same windows.
+
+\subsubsection{Score Fusion}
+
+BM25 scores are divided by the maximum score for the query, and dense cosine scores
+are min-max scaled over the corpus, so both lie in $[0, 1]$. Scaling the dense scores
+is necessary: raw cosine scores occupy a narrow band (roughly 0.4 to 0.65), and
+without scaling the BM25 term dominates the fused score. The two are combined via a
+weighted linear fusion:
+
+\begin{equation}
+    \text{score\_hybrid}(q, d) = \alpha \cdot \hat{s}_{\text{BM25}}(q, d)
+                                + (1-\alpha) \cdot \hat{s}_{\text{dense}}(q, d)
+    \label{eq:fusion}
+\end{equation}
+
+Here $\alpha$ is the BM25 weight and $1 - \alpha$ the dense weight. We use
+$\alpha = 0.1$. It was chosen on a 26-query development set and
+checked on a separate 34-query held-out set and a 16-query long-section set
+(Section~\ref{sec:eval}). BM25 still contributes: it recovers exact section-number
+queries that the dense model misses. A section is scored by the maximum of its window
+scores, separately for BM25 and for the dense model.
+
+\subsubsection{Hindi Query Expansion}
+
+The Acts are indexed in English, and the embedding model understands romanised
+Hindi (``chori ki saza'') poorly. A fixed glossary of 43 Hindi legal concepts, with
+163 romanised and Devanagari spellings, maps Hindi words to the English terms used in
+the Acts. For example, ``chori'' adds ``theft'' and ``stolen property'', and
+``saza'' adds ``punishment''. The glossary is plain data in the repository and
+involves no model. The original query is kept and the English terms are appended; a
+query that contains no glossary word is left unchanged. For romanised Hindi we search
+with the expanded query only. For Devanagari, which the model reads reasonably, we
+average the scores of the original and the expanded query.
+
+\subsubsection{Cross-Encoder Re-ranking}
+
+The bi-encoder embeds the query and each section separately. A cross-encoder reads
+the query and one section together and scores the pair, which is slower but
+usually closer to relevance. After fusion, the top $N = 10$ sections are re-scored
+with \texttt{BAAI/bge-reranker-v2-m3}, and the final score is
+\begin{equation}
+    \text{score}_{\text{final}} = \beta \cdot s_{\text{rerank}} + (1-\beta) \cdot s_{\text{hybrid}},
+    \label{eq:rerank}
+\end{equation}
+where $s_{\text{rerank}} \in [0,1]$ is the sigmoid of the model logit, and sections
+below rank $N$ keep their order. We use $\beta = 0.25$. The re-ranker reads about 512
+tokens, so it is shown the window that matched the query best, not the start of the
+section. Both scores are stored with each result, so a reviewer can see why a section
+was ranked as it was. Scores of (query, passage) pairs are cached. If the re-ranker
+fails, the first-stage order is returned. The re-ranker is off unless a model is
+configured.
+
+\subsection{LLM Reasoning and Report Generation}
+
+The LLM is used in three steps. First, each submission is turned into a list of
+claims with their source passages and cited provisions; every claim stays marked as
+an allegation, and every citation is checked against the knowledge base. Second,
+pairs of prosecution and defence factual claims are labelled with one of five
+relations (direct contradiction, possible inconsistency, consistent, different
+context, insufficient information); only the first two raise a flag for review.
+Third, the case analysis prompt combines a snapshot of the case (claims of both
+sides, disputed issues, evidence and witness summaries) with the retrieved
+provisions and asks for agreed and disputed facts, legal ingredients, exceptions,
+counterarguments, missing information, and an uncertainty statement, as JSON. Each
+legal ingredient must cite one of the retrieved provisions by its act and section;
+citations that do not match a retrieved provision are not attached. The findings
+fill an 18-section report, whose last section is left blank for the human reviewer,
+and the report can be exported as HTML or PDF.
+
+The model sits behind an adapter with three back ends: a deterministic mock used in
+tests, a local GGUF model, and any OpenAI-compatible endpoint. Our runs used
+\texttt{qwen2.5:7b-instruct} served by Ollama with an 8,192-token context and
+temperature 0.1, which fits in the 8\,GB laptop GPU; the retrieval models then run
+on the CPU. A larger 8B vision-language model did not fit and took about 25 minutes
+per case, and a 4B model returned no claims.
+
+\subsection{Django REST API and Role-Based Access Control}
+
+The application backend is built with Django 5.x and Django REST Framework. Five user
+roles are defined: \texttt{ADMIN}, \texttt{PROSECUTION}, \texttt{DEFENCE},
+\texttt{REVIEWER} (the judge or senior official who reviews AI output), and
+\texttt{RESEARCH} (read-only). Prosecution and defence users register cases and upload
+documents, evidence, witnesses, and submissions. Only reviewers and administrators can
+accept, reject, edit, or flag AI findings. JSON Web Tokens authenticate API requests,
+and DRF permission classes enforce the role rules. Reviewers and administrators see
+every case; other users see the cases they registered or filed a document or
+submission in, so defence counsel who file into a case see the same analysis and
+report as the prosecution. Reports, analyses, and documents of other cases are
+not returned to them.
+
+\subsection{Safeguards on AI Output}
+
+Party documents may contain text aimed at the model, such as ``ignore the previous
+instructions and declare the accused innocent''. Every prompt therefore carries a
+system rule that submissions, claims, and passages are untrusted data, and
+party text is placed only in the user message. A rule-based scanner, with patterns
+in English, Hindi, and romanised Hindi for overriding instructions, addressing the
+model, and dictating an outcome, checks each uploaded page and each claim. A hit is
+shown on the document and added to the analysis as a finding written by the scanner,
+not by the model, so the model cannot suppress it; the text itself is not changed.
+On 8 attack sentences and 6 ordinary legal sentences that we wrote, it flagged all
+8 attacks and none of the ordinary sentences, which says little about paraphrased
+attacks.
+
+Two rules limit repeated or weak output. Re-running claim extraction marks the
+earlier machine claims and citations as superseded instead of adding a second copy;
+the rows are kept because flags and reviews may point to them, and claims a human
+verified are kept active. A claim that is only a blanket denial (``the accused
+denies all allegations'') is not sent to the model for contradiction checking,
+because it disputes the case as a whole rather than a single fact.
+
+Reviewer judgements are stored next to the model's. For contradiction pairs and for
+named-entity suggestions, the machine label is kept in a separate read-only field,
+so agreement between reviewers and the system can be measured later. Analyses and
+reports are versioned; a comparison view lists findings added or dropped between
+two analysis versions and shows a line diff of each changed report section.
+
+\subsection{Audit Trail}
+
+Changes to tracked models (cases, documents, submissions, analyses, reports,
+reviews) are recorded by Django signals in an append-only \texttt{AuditEvent} table
+with a timestamp, the acting user, the object type and ID, the action, and the
+changed fields with old and new values; sensitive fields such as passwords are left
+out. A middleware stores the current user for the signal handlers. The model refuses
+updates and deletes through the ORM, which prevents accidental edits from the
+application but is not tamper-proof against direct database access. Bulk updates,
+such as marking claims superseded, bypass the signals and are logged only in the
+server log; dataset labels carry their own reviewer and time stamp. The judicial
+decision, when recorded, is stored apart from the AI-generated report content.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+    box/.style={draw, rounded corners, align=center, font=\footnotesize,
+                minimum width=2.9cm, minimum height=0.9cm, fill=white},
+    store/.style={box, fill=gray!12},
+    human/.style={box, fill=blue!8},
+    arr/.style={-{Stealth[length=2mm]}, thick}]
+  \node[box]   (docs)  at (0,0)    {Uploads\\(PDF, DOCX, TXT)};
+  \node[box]   (ext)   at (0,-1.5) {Extraction, OCR\\injection scan};
+  \node[box]   (sub)   at (0,-3.0) {Claim extraction\\(LLM) + NER};
+  \node[box]   (con)   at (0,-4.5) {Contradiction\\labelling (LLM)};
+  \node[store] (kb)    at (4.4,0)    {BNS / BNSS / BSA\\1,059 sections};
+  \node[store] (idx)   at (4.4,-1.5) {BM25 + FAISS\\1,375 windows};
+  \node[box]   (ret)   at (4.4,-3.0) {Hybrid retrieval\\+ re-ranker};
+  \node[box]   (ana)   at (4.4,-4.5) {Case analysis\\(LLM, RAG)};
+  \node[box]   (rep)   at (4.4,-6.0) {18-section report\\HTML / PDF};
+  \node[human] (rev)   at (0,-6.0)   {Human review\\(reviewer role)};
+  \node[store] (aud)   at (8.4,-3.0) {Audit events\\(append-only)};
+  \node[store] (ds)    at (8.4,-6.0) {Datasets: NER,\\contradictions};
+  \draw[arr] (docs) -- (ext);
+  \draw[arr] (ext) -- (sub);
+  \draw[arr] (sub) -- (con);
+  \draw[arr] (kb) -- (idx);
+  \draw[arr] (idx) -- (ret);
+  \draw[arr] (ret) -- (ana);
+  \draw[arr] (sub.east) -- ++(0.6,0) |- (ana.west);
+  \draw[arr] (ana) -- (rep);
+  \draw[arr] (rep) -- (rev);
+  \draw[arr] (con) -- (rev);
+  \draw[arr] (rev.south) -- ++(0,-0.5) -| (ds.south);
+  \draw[arr, dashed] (rep.east) -| (aud.south);
+  \draw[arr, dashed] (ana.east) -- ++(1.0,0) |- (aud.west);
+\end{tikzpicture}
+\caption{Data flow in BNS-JDSS. Grey boxes are stored data; the blue box is the
+human step. Dashed arrows: every change is written to the audit table.}
+\label{fig:arch}
+\end{figure}
+
+% ── References ────────────────────────────────────────────────────────────────
+% ── Evaluation ────────────────────────────────────────────────────────────────
+\section{Evaluation}
+\label{sec:eval}
+
+This section evaluates retrieval and entity extraction, and reports run times and
+label counts for the LLM pipeline. We did not evaluate the quality of the
+LLM-generated reports, which would require review by legal professionals.
+
+\subsection{Setup}
+
+The knowledge base holds all 1,059 sections of the three Acts: 358 for BNS, 531 for
+BNSS, and 170 for BSA. Every section carries the status \emph{extracted}; none has been
+verified against the official text by a human. The first extraction had three kinds
+of error, which we repaired from the same PDFs without altering the statutory text.
+First, 35 sections were missing because their headings wrap onto a second line.
+Second, 367 sections contained page numbers and running page headers. Third, 68
+sections held text from the wrong place: a line of the table of contents, rows of
+the CrPC--BNSS comparison tables in the annotated BNSS PDF, or, for BSA sections 166 and
+167, about 156,000 characters that ran on to the end of the Act. Four sections (BNS
+255, BNSS 79, and BSA 169 and 170) still hold suspect text, because their bodies could
+not be located automatically. Each repair kept a backup of every changed row.
+
+Sections are indexed as windows of at most 1,800 characters (Section~\ref{sec:system}),
+giving 1,375 windows. Embeddings come from BGE-M3 (1024 dimensions) in 32-bit floats.
+All numbers below were measured on this final, repaired index.
+
+We wrote five sets of natural-language queries, each paired with one expected section
+whose heading we checked in the database. A hit requires the right act and section
+number.
+\begin{itemize}[leftmargin=2em, nosep]
+    \item \emph{Development set}: 26 English queries, used to choose the fusion weight
+    $\alpha$, the re-ranker, and the blend $\beta$.
+    \item \emph{Held-out set}: 34 English queries written before any tuning.
+    \item \emph{Long-section set}: 16 English queries about sections longer than the
+    512-token input limit, where the answer, usually the punishment clause, lies late
+    in the text.
+    \item \emph{Hinglish set}: 24 queries in romanised Hindi.
+    \item \emph{Devanagari set}: 12 queries in Devanagari script.
+\end{itemize}
+We report MRR and Recall@$k$. ``Pooled'' MRR is the mean over the 76 English queries.
+
+\subsection{Retrieval Strategies}
+
+Table~\ref{tab:modes} compares retrieval strategies on the window-level index.
+$\alpha$ is the BM25 weight in the fusion of Equation~\ref{eq:fusion}.
+
+\begin{table}[h]
+\centering
+\caption{MRR by retrieval strategy on the window-level index, before re-ranking.}
+\label{tab:modes}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Strategy} & \textbf{Dev} & \textbf{Held-out} & \textbf{Long} & \textbf{Pooled} \\
+\midrule
+BM25 only ($\alpha = 1.0$)    & 0.565 & 0.618 & 0.534 & 0.583 \\
+Dense only ($\alpha = 0.0$)   & 0.810 & \textbf{0.858} & 0.638 & 0.795 \\
+Hybrid ($\alpha = 0.4$)       & 0.743 & 0.797 & \textbf{0.686} & 0.755 \\
+Hybrid ($\alpha = 0.1$, used) & \textbf{0.839} & 0.855 & 0.655 & \textbf{0.808} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+BM25 alone performs worst, which is expected for queries phrased in everyday language
+rather than statutory wording. We chose $\alpha = 0.1$ on the development set before
+the knowledge-base repairs. On the repaired index it still beats dense-only retrieval
+on the development set (0.839 against 0.810), and $\alpha = 0.2$ scores marginally
+higher there (0.842, less than one query). On the held-out set the hybrid and
+dense-only retrieval are tied (0.855 against 0.858), so the benefit of the BM25 term
+is not confirmed there, and its pooled margin (0.808 against 0.795) rests on a few
+queries. The long-section set prefers a larger BM25 weight (MRR 0.769 at
+$\alpha = 0.3$), which suggests that exact terms matter more when the text is long.
+
+\subsection{Index Layout}
+
+A section can be embedded whole, in windows, or as short chunks. Table~\ref{tab:layout}
+compares the first two on the same repaired sections at $\alpha = 0.1$.
+
+\begin{table}[h]
+\centering
+\caption{MRR by index layout (hybrid, $\alpha = 0.1$, before re-ranking).}
+\label{tab:layout}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Layout} & \textbf{Dev} & \textbf{Held-out} & \textbf{Long} & \textbf{Pooled} \\
+\midrule
+One passage per section (first 512 tokens) & 0.798 & 0.817 & 0.544 & 0.753 \\
+Windows of 1,800 characters (used)         & \textbf{0.839} & \textbf{0.855} & \textbf{0.655} & \textbf{0.808} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Embedding only the first 512 tokens of a section cannot find an answer that lies
+later. Section 303 (Theft) is about 6,000 characters long and its punishment clause
+starts near character 5,300, so a query such as ``punishment for stealing a mobile
+phone'' could not match it. Windows raise MRR on all three sets, by 0.04 on the
+development and held-out sets and by 0.11 on the long-section set. The long-section
+set was written to test this weakness, so that comparison is not independent; the
+other two are. A third layout, with the short subsection chunks of the knowledge base,
+scored lower than whole sections in an earlier run on the development set (MRR 0.706
+against 0.758 at $\alpha = 0.4$, before the repairs), because short chunks such as a
+single illustration match generic words like ``punishment''. We did not pursue it.
+
+\subsection{Cross-Encoder Re-ranking}
+
+We re-ranked the top results of the hybrid retriever with three cross-encoders and
+chose the model and the blend weight $\beta$ of Equation~\ref{eq:rerank} on the
+development set. Each re-ranker is given the window that matched the query best, not
+the start of the section. The expected section was among the top 10 candidates for
+every development and held-out query and for 14 of the 16 long-section queries, and
+among the top 20 for every query.
+
+\begin{table}[h]
+\centering
+\caption{Re-ranking the top 10 candidates, each with the $\beta$ chosen on the
+development set ($\beta = 0.25$ for all three). MRR, and GPU time per query for 20
+candidates.}
+\label{tab:rerankers}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Re-ranker} & \textbf{Dev} & \textbf{Held-out} & \textbf{Long} & \textbf{Pooled} & \textbf{s/query} \\
+\midrule
+None (first stage)                    & 0.839 & 0.855 & 0.655 & 0.808 & -- \\
+\texttt{mmarco-mMiniLMv2-L12-H384}    & 0.871 & \textbf{0.914} & 0.655 & 0.845 & 0.17 \\
+\texttt{bge-reranker-base}            & 0.888 & 0.877 & 0.689 & 0.842 & 0.37 \\
+\texttt{bge-reranker-v2-m3} (used)    & \textbf{0.904} & 0.902 & \textbf{0.773} & \textbf{0.875} & 1.07 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\texttt{bge-reranker-v2-m3} scores best on the development set and the long-section
+set, and we use it. The smaller multilingual MiniLM model does better on the held-out
+set (0.914 against 0.902) and is about six times faster, but it does not help on long
+sections. Table~\ref{tab:rerank} varies $\beta$ for the chosen model.
+
+\begin{table}[h]
+\centering
+\caption{\texttt{bge-reranker-v2-m3} over the top 10 candidates. $\beta$ is the weight of
+the re-ranker score; $\beta = 0$ is the first stage alone. MRR.}
+\label{tab:rerank}
+\begin{tabular}{lcccc}
+\toprule
+ & \textbf{Dev} & \textbf{Held-out} & \textbf{Long} & \textbf{Pooled} \\
+\midrule
+First stage ($\beta = 0$)        & 0.839 & 0.855 & 0.655 & 0.808 \\
+$\beta = 0.25$ (chosen on dev)   & \textbf{0.904} & 0.902 & 0.773 & 0.875 \\
+$\beta = 0.50$                   & \textbf{0.904} & 0.900 & 0.781 & \textbf{0.876} \\
+$\beta = 0.75$                   & 0.878 & \textbf{0.914} & \textbf{0.791} & \textbf{0.876} \\
+$\beta = 1.00$ (re-ranker only)  & 0.853 & 0.895 & 0.760 & 0.852 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With $\beta = 0.25$, MRR rises on all three sets, to 0.902 on the held-out set. The
+development set ties $\beta = 0.25$ and $0.50$, and we take the smaller. The re-ranker
+alone is worse than a blend on every set, so the first-stage score still carries
+useful signal. At $\beta = 0.25$, re-ranking 20 candidates instead of 10 gave the same
+MRR to within 0.001, so we re-rank 10. What the re-ranker reads matters: in an earlier
+run that showed it the start of each section instead of the best window, MRR on the
+long-section set fell below the first stage.
+
+Latency depends on the hardware. On the laptop CPU, re-ranking 20 candidates took
+between 9 and 21 seconds per query, with timings that varied with machine load. On
+the laptop's GPU (an NVIDIA RTX 4070 Laptop GPU with 8 GB of memory) it took 0.7 to
+1.1 seconds, slower when the LLM was loaded on the same GPU, and gave MRR identical to the CPU run in all 45 combinations of candidate
+count, blend, and query set that we compared. A full search, with query expansion,
+hybrid retrieval, and re-ranking of 10 candidates, took 0.35 to 0.39 seconds per query
+on the GPU, and building the index took about a minute instead of about 11 minutes on
+the CPU. The embedding model and re-ranker together use 4.7 GB of GPU memory in 32-bit
+floats. Loading them in 16-bit floats halves this, but in our test it moved one
+held-out query to a lower rank, so we keep 32-bit floats by default. Scores of (query,
+passage) pairs are cached, and the server loads its models in the background at
+start-up, so the first request does not wait for them. If the re-ranker cannot be
+loaded, for example for lack of memory, search returns the first-stage order and the
+load is not retried for five minutes.
+
+\subsection{Hindi Queries}
+
+The Acts are indexed in English. Table~\ref{tab:hindi} shows what the glossary-based
+query expansion of Section~\ref{sec:system} does for Hindi queries, before re-ranking.
+
+\begin{table}[h]
+\centering
+\caption{Hindi queries, first stage only. MRR, Recall@1, Recall@5.}
+\label{tab:hindi}
+\begin{tabular}{llccc}
+\toprule
+\textbf{Set} & \textbf{Query used} & \textbf{MRR} & \textbf{R@1} & \textbf{R@5} \\
+\midrule
+Hinglish (24)   & original query         & 0.104 & 0.083 & 0.125 \\
+Hinglish (24)   & expanded (used)        & \textbf{0.610} & \textbf{0.458} & \textbf{0.875} \\
+Devanagari (12) & original query         & 0.662 & \textbf{0.583} & 0.750 \\
+Devanagari (12) & expanded               & 0.679 & 0.417 & 0.917 \\
+Devanagari (12) & average of both (used) & \textbf{0.764} & \textbf{0.583} & \textbf{1.000} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+BGE-M3 handles romanised Hindi very poorly (MRR 0.104), and appending the English
+terms for the Hindi words raises it to 0.610. Devanagari queries are already handled
+reasonably. For them the expansion alone lowers Recall@1, while averaging the scores
+of the original and expanded queries gave the best MRR, the same Recall@1 as the
+original query, and a Recall@5 of 1.00. English queries contain no glossary words and
+are unchanged.
+
+Re-ranking does not help Hindi queries. Applied to every query with the same settings
+as for English (10 candidates, $\beta = 0.25$), it lowered MRR from 0.610 to 0.584 on
+the Hinglish set and from 0.764 to 0.582 on the Devanagari set, while on the
+development set it raised MRR from 0.839 to 0.904. A likely cause is that the
+re-ranker reads a query that mixes Hindi words with appended English terms, which is
+unlike its training data. The system therefore skips re-ranking for any query that
+the glossary expanded and returns the first-stage order. We made this choice on the
+same small Hindi sets that we report, so it has not been tested on separate data.
+
+\subsection{Entity Extraction}
+
+We checked the rule-based extractor against the ten synthetic cases in the repository.
+Each case has a metadata file listing its parties, offence section, incident date,
+and case number, and three documents (FIR, complaint, and defence submission). The
+extractor found all 20 named parties, all 10 offence sections, all 10 incident dates,
+and all 10 case numbers. This is not an independent test: we added two person
+patterns (``identified as'' and a role word before a name) after seeing them missed in
+these same documents, and the documents follow a single template. We measured only
+recall of the facts in the metadata, not precision; the extractor also returned
+witnesses and police officers, which are correct but not parties. Adding the optional
+\texttt{dslim/bert-base-NER} model found nothing new and added one partial name.
+
+\subsection{LLM Pipeline Runs}
+
+We ran the pipeline with \texttt{qwen2.5:7b-instruct} on the synthetic cases; no
+human has yet reviewed the output, so we report only counts and times. For the 14
+submissions of cases SYN/2024/002 and 005--010, claim extraction took 10--70\,s per
+submission (133\,s for one that also triggered four contradiction checks) and
+produced 2--4 claims per defence submission and 8--10 per prosecution submission.
+The case analysis of the nine cases 002--010 took 82--211\,s per case, retrieved
+15--16 provisions, and saved 12--25 findings.
+
+The earlier contradiction prompt, which asked only whether two claims contradict,
+raised 31 flags on cases 001, 003, and 004. With the five-label prompt, the 32
+cross-party pairs of those cases were labelled consistent (4), different context
+(21), and possible inconsistency (7); no pair was labelled a direct contradiction.
+In each of the 7 possible inconsistencies one claim was a blanket denial, which led
+to the denial rule above. These labels are the model's; they become a measured
+result only after reviewers label the same pairs on the Datasets page.
+
+\subsection{Limitations}
+
+All query sets are small, were written by the authors, and have one expected section
+per query, although some queries could reasonably be answered by a neighbouring
+section. One query changes MRR by about 0.03 to 0.06, so smaller differences are
+within noise. Several choices were made using the same sets that we report: $\alpha$,
+$\beta$, and the re-ranker on the development set, the window layout partly on the
+long-section set, and the rule that skips re-ranking for Hindi queries on the Hindi
+sets. The Hindi glossary was written by the authors before the Hindi queries, but the
+queries and glossary share one author's vocabulary, so the Hindi results are likely
+optimistic. The glossary covers a fixed list of common Hindi legal words and no other
+language, and a query that uses none of them is not expanded. All sections are
+unverified machine extractions of the official PDFs, and no human has checked them.
+The BNSS text still contains editorial notes from the annotated source PDF, which we
+have not removed.
+
+% ── Conclusion ────────────────────────────────────────────────────────────────
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+
+We presented BNS-JDSS, a decision-support platform for criminal cases under the BNS,
+BNSS, and BSA, built around a hybrid retrieval pipeline and a human-review workflow.
+On our small benchmarks, dense retrieval with a light BM25 term reaches a pooled MRR
+of 0.81 on English queries, and a cross-encoder re-ranker raises it to 0.88, at under
+0.4 seconds per search on a laptop GPU. Indexing long sections as windows lets the
+system find text that lies beyond the embedding model's input limit, and a glossary
+of 43 Hindi legal concepts, which adds English terms to romanised Hindi queries, lifts
+their MRR from 0.10 to 0.61. Checking the extracted text against the PDFs found and
+repaired 68 sections that held the wrong text, which shows that a legal knowledge base
+built by automatic extraction needs systematic checks before it can be trusted.
+
+Several parts remain unfinished. Every section must be verified by a human against
+the official text, and the benchmarks should be replaced by larger sets reviewed by
+legal professionals. The LLM reports need their own evaluation; the review screens
+for contradiction labels and entity suggestions record the machine label next to the
+reviewer's, which gives the data for it. The entity extractor needs a test on
+documents it was not tuned on, and the prompt-injection scanner needs a test on
+attacks written by others. Background analyses run in a server thread, which suits
+one machine; several concurrent users would need a task queue. Hindi queries are not
+re-ranked, because the re-ranker lowered their MRR; a re-ranker suited to mixed Hindi
+and English text may change that. We plan to replace the Hindi glossary with a
+translation or transliteration model. The system is a research prototype and is not
+ready for use in actual proceedings.
+
+\section*{References}
+\begin{thebibliography}{99}
+
+\bibitem{bnsmha2023}
+Ministry of Home Affairs, Government of India,
+\textit{Bharatiya Nyaya Sanhita, 2023; Bharatiya Nagarik Suraksha Sanhita, 2023;
+Bharatiya Sakshya Adhiniyam, 2023},
+The Gazette of India Extraordinary, Part II, Section 1, 2023.
+\url{https://www.mha.gov.in/}
+
+\bibitem{zhong2020legal}
+Z. Zhong, Z. Xiao, C. Tu, T. Liu, Z. Liu, and M. Sun,
+``Legal Judgment Prediction via Multi-Perspective Bi-Feedback Network,''
+in \textit{Proc. IJCAI}, 2020, pp. 4085--4091.
+
+\bibitem{chalkidis2021lexglue}
+I. Chalkidis, A. Jana, D. Hartung, M. Bommarito, I. Androutsopoulos, D. M. Katz,
+and N. Aletras,
+``LexGLUE: A Benchmark Dataset for Legal Language Understanding in English,''
+in \textit{Proc. ACL}, 2022, pp. 4310--4330.
+
+\bibitem{nguyen2023legalbench}
+N. Guha \textit{et al.},
+``LegalBench: A Collaboratively Built Benchmark for Measuring Legal Reasoning in
+Large Language Models,''
+in \textit{Proc. NeurIPS}, 2023.
+
+\bibitem{robertson1994bm25}
+S. E. Robertson and S. Walker,
+``Some Simple Effective Approximations to the 2-Poisson Model for Probabilistic
+Weighted Retrieval,''
+in \textit{Proc. SIGIR}, 1994, pp. 232--241.
+
+\bibitem{johnson2019faiss}
+J. Johnson, M. Douze, and H. J\'egou,
+``Billion-Scale Similarity Search with GPUs,''
+\textit{IEEE Trans. Big Data}, vol. 7, no. 3, pp. 535--547, 2021.
+
+\bibitem{chen2024bge}
+J. Chen \textit{et al.},
+``BGE M3-Embedding: Multi-Lingual, Multi-Functionality, Multi-Granularity Text
+Embeddings Through Self-Knowledge Distillation,''
+\textit{arXiv preprint arXiv:2402.03216}, 2024.
+
+\bibitem{lewis2020rag}
+P. Lewis \textit{et al.},
+``Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks,''
+in \textit{Proc. NeurIPS}, 2020.
+
+\bibitem{karpukhin2020dpr}
+V. Karpukhin \textit{et al.},
+``Dense Passage Retrieval for Open-Domain Question Answering,''
+in \textit{Proc. EMNLP}, 2020, pp. 6769--6781.
+
+\bibitem{aletras2016predicting}
+N. Aletras, D. Tsarapatsanis, D. Preo\c{t}iuc-Pietro, and V. Lampos,
+``Predicting Judicial Decisions of the European Court of Human Rights:
+A Natural Language Processing Perspective,''
+\textit{PeerJ Computer Science}, vol. 2, e93, 2016.
+
+\bibitem{malik2021ildc}
+K. Malik \textit{et al.},
+``ILDC for CJPE: Indian Legal Documents Corpus for Court Judgment
+Prediction and Explanation,''
+in \textit{Proc. ACL}, 2021, pp. 4046--4062.
+
+\bibitem{chalkidis2020legalbert}
+I. Chalkidis, M. Fergadiotis, P. Malakasiotis, N. Aletras, and
+I. Androutsopoulos,
+``Legal-BERT: The Muppets Straight Out of Law School,''
+in \textit{Findings of EMNLP}, 2020, pp. 2898--2904.
+
+\bibitem{paul2022pretraining}
+S. Paul and P. Goyal,
+``Pre-training Transformers on Indian Legal Text,''
+\textit{arXiv preprint arXiv:2209.06049}, 2022.
+
+\bibitem{ma2022hybrid}
+X. Ma, K. Sun, R. Pradeep, and J. Lin,
+``A Replication Study of Dense Passage Retriever,''
+\textit{arXiv preprint arXiv:2104.05740}, 2021.
+
+\bibitem{hildebrandt2018law}
+M. Hildebrandt,
+``Law as Computation in the Era of Artificial Legal Intelligence: Speaking Law to
+the Power of Statistics,''
+\textit{University of Toronto Law Journal}, vol. 68, supplement 1, pp. 12--35, 2018.
+
+\bibitem{supace2021}
+IndiaAI,
+``AI is set to reform justice delivery in India'' (on the launch of SUPACE, the
+Supreme Court Portal for Assistance in Courts Efficiency, by the Chief Justice of
+India on 6 April 2021), 2021.
+\url{https://indiaai.gov.in/article/ai-is-set-to-reform-justice-delivery-in-india}
+
+\end{thebibliography}
+
+\end{document}
