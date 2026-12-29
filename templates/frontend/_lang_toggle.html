@@ -1,0 +1,7 @@
+{% load i18n %}{% get_current_language as LANGUAGE_CODE %}
+<form action="{% url 'set_language' %}" method="post" class="lang-toggle" aria-label="{% trans 'Language' %}">{% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+  <button type="submit" name="language" value="en" class="lang-btn{% if LANGUAGE_CODE == 'en' %} active{% endif %}" lang="en"{% if LANGUAGE_CODE == 'en' %} aria-current="true"{% endif %}>EN</button>
+  <span class="lang-sep" aria-hidden="true">|</span>
+  <button type="submit" name="language" value="hi" class="lang-btn{% if LANGUAGE_CODE == 'hi' %} active{% endif %}" lang="hi"{% if LANGUAGE_CODE == 'hi' %} aria-current="true"{% endif %}>हिंदी</button>
+</form>

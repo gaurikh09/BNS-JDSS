@@ -1,0 +1,1498 @@
+# Hindi translation for BNS-JDSS (django).
+msgid ""
+msgstr ""
+"Project-Id-Version: BNS-JDSS\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+
+msgid "Configuration — BNS-JDSS"
+msgstr "विन्यास — BNS-JDSS"
+
+msgid "Administration &amp; Model Configuration"
+msgstr "प्रशासन और मॉडल विन्यास"
+
+msgid "LLM backend, embedding model, legal KB, and system status"
+msgstr "LLM बैकएंड, एम्बेडिंग मॉडल, विधिक ज्ञान-आधार और सिस्टम की स्थिति"
+
+msgid "Registered Users"
+msgstr "पंजीकृत उपयोगकर्ता"
+
+msgid "Username"
+msgstr "उपयोगकर्ता नाम"
+
+msgid "Role"
+msgstr "भूमिका"
+
+msgid "Email"
+msgstr "ईमेल"
+
+msgid "Joined"
+msgstr "सम्मिलित हुए"
+
+msgid "Loading…"
+msgstr "लोड हो रहा है…"
+
+msgid "LLM &amp; Embedding Configuration"
+msgstr "LLM और एम्बेडिंग विन्यास"
+
+msgid "Legal Knowledge Base Status"
+msgstr "विधिक ज्ञान-आधार की स्थिति"
+
+msgid "Retrieval Index Status"
+msgstr "पुनर्प्राप्ति सूचकांक की स्थिति"
+
+msgid "Configuration changes require editing the"
+msgstr "विन्यास बदलने के लिए संपादित करें"
+
+msgid "file and restarting the server. See"
+msgstr "फ़ाइल और सर्वर पुनः आरंभ करें। देखें"
+
+msgid "for all available settings."
+msgstr "सभी उपलब्ध सेटिंग के लिए।"
+
+msgid "Analysis — BNS-JDSS"
+msgstr "विश्लेषण — BNS-JDSS"
+
+msgid "AI Analysis"
+msgstr "AI विश्लेषण"
+
+msgid "— Select case —"
+msgstr "— मामला चुनें —"
+
+msgid "Run Analysis"
+msgstr "विश्लेषण चलाएँ"
+
+msgid "AI-GENERATED"
+msgstr "AI-निर्मित"
+
+msgid "— All analysis findings require review by a qualified legal professional. The AI does not determine guilt, innocence, or admissibility."
+msgstr "— विश्लेषण के सभी निष्कर्षों की समीक्षा किसी योग्य विधि व्यवसायी से कराना आवश्यक है। AI दोष, निर्दोषता या ग्राह्यता का निर्धारण नहीं करता।"
+
+msgid "Analysis Versions"
+msgstr "विश्लेषण के संस्करण"
+
+msgid "Select an analysis version."
+msgstr "विश्लेषण का संस्करण चुनें।"
+
+msgid "No analysis selected"
+msgstr "कोई विश्लेषण चयनित नहीं"
+
+msgid "Select a case above, then run an analysis to see issues, evidence mapping and statutory findings."
+msgstr "ऊपर से मामला चुनें, फिर विश्लेषण चलाएँ। इससे विवादित मुद्दे, साक्ष्य-मानचित्रण और विधिक निष्कर्ष दिखेंगे।"
+
+msgid "Audit Log — BNS-JDSS"
+msgstr "लेखा-परीक्षा लॉग — BNS-JDSS"
+
+msgid "Audit Log"
+msgstr "लेखा-परीक्षा लॉग"
+
+msgid "Immutable record of all model changes"
+msgstr "सभी परिवर्तनों का अपरिवर्तनीय अभिलेख"
+
+msgid "The audit log is append-only. No entries can be modified or deleted. This view shows a simplified activity log; the full audit trail is stored in the database."
+msgstr "लेखा-परीक्षा लॉग केवल जोड़ा जा सकता है। किसी प्रविष्टि को बदला या हटाया नहीं जा सकता। यह दृश्य संक्षिप्त गतिविधि लॉग दिखाता है; पूर्ण लेखा-परीक्षा अभिलेख डेटाबेस में रखा जाता है।"
+
+msgid "— All cases —"
+msgstr "— सभी मामले —"
+
+msgid "Last 20"
+msgstr "पिछले 20"
+
+msgid "Last 50"
+msgstr "पिछले 50"
+
+msgid "Last 100"
+msgstr "पिछले 100"
+
+msgid "Time"
+msgstr "समय"
+
+msgid "Action"
+msgstr "कार्रवाई"
+
+msgid "Resource"
+msgstr "संसाधन"
+
+msgid "User"
+msgstr "उपयोगकर्ता"
+
+msgid "Details"
+msgstr "विवरण"
+
+msgid "BNS-JDSS"
+msgstr "BNS-JDSS"
+
+msgid "Primary"
+msgstr "मुख्य"
+
+msgid "Close navigation"
+msgstr "नेविगेशन बंद करें"
+
+msgid "Toggle navigation"
+msgstr "नेविगेशन खोलें/बंद करें"
+
+msgid "Dismiss notice"
+msgstr "सूचना बंद करें"
+
+msgid "Close"
+msgstr "बंद करें"
+
+msgid "Skip to content"
+msgstr "सामग्री पर जाएँ"
+
+msgid "Decision Support"
+msgstr "निर्णय सहायता"
+
+msgid "Workspace"
+msgstr "कार्यक्षेत्र"
+
+msgid "Dashboard"
+msgstr "डैशबोर्ड"
+
+msgid "Cases"
+msgstr "मामले"
+
+msgid "Documents"
+msgstr "दस्तावेज़"
+
+msgid "Evidence"
+msgstr "साक्ष्य"
+
+msgid "Witnesses"
+msgstr "गवाह"
+
+msgid "Submissions"
+msgstr "प्रस्तुतियाँ"
+
+msgid "Analysis"
+msgstr "विश्लेषण"
+
+msgid "Legal Sources"
+msgstr "विधिक स्रोत"
+
+msgid "Reports"
+msgstr "रिपोर्ट"
+
+msgid "Review"
+msgstr "समीक्षा"
+
+msgid "Hindi review"
+msgstr "हिंदी समीक्षा"
+
+msgid "Data &amp; admin"
+msgstr "डेटा और प्रशासन"
+
+msgid "Datasets"
+msgstr "डेटासेट"
+
+msgid "Audit"
+msgstr "लेखा-परीक्षा"
+
+msgid "Config"
+msgstr "विन्यास"
+
+msgid "Educational research prototype"
+msgstr "शैक्षिक अनुसंधान प्रोटोटाइप"
+
+msgid "AI-generated decision support"
+msgstr "AI-निर्मित निर्णय सहायता"
+
+msgid "· not a judicial order"
+msgstr "· न्यायिक आदेश नहीं"
+
+msgid "AI-GENERATED DECISION SUPPORT — NOT A JUDICIAL ORDER — Educational Research Prototype"
+msgstr "AI-निर्मित निर्णय सहायता — न्यायिक आदेश नहीं — शैक्षिक अनुसंधान प्रोटोटाइप"
+
+msgid "Profile"
+msgstr "प्रोफ़ाइल"
+
+msgid "Logout"
+msgstr "लॉग आउट"
+
+msgid "Login"
+msgstr "लॉग इन"
+
+msgid "BNS-JDSS — Bharatiya Nyaya Sanhita Judicial Decision Support System &nbsp;|&nbsp; Educational Research Prototype"
+msgstr "BNS-JDSS — भारतीय न्याय संहिता न्यायिक निर्णय सहायता प्रणाली &nbsp;|&nbsp; शैक्षिक अनुसंधान प्रोटोटाइप"
+
+msgid "All AI outputs require review by a qualified legal professional. &nbsp;|&nbsp; Not for use in actual legal proceedings."
+msgstr "सभी AI परिणामों की समीक्षा किसी योग्य विधि व्यवसायी से कराना आवश्यक है। &nbsp;|&nbsp; वास्तविक विधिक कार्यवाही में उपयोग हेतु नहीं।"
+
+msgid "Case Detail — BNS-JDSS"
+msgstr "मामले का विवरण — BNS-JDSS"
+
+msgid "breadcrumb"
+msgstr "ब्रेडक्रम्ब"
+
+msgid "username, e.g. defence"
+msgstr "उपयोगकर्ता नाम, जैसे defence"
+
+msgid "e.g. FIR No. 123/2024"
+msgstr "जैसे FIR संख्या 123/2024"
+
+msgid "e.g. Bail Application, Charge Framed"
+msgstr "जैसे जमानत आवेदन, आरोप निर्धारित"
+
+msgid "Upload Doc"
+msgstr "दस्तावेज़ अपलोड करें"
+
+msgid "Generate Report"
+msgstr "रिपोर्ट बनाएँ"
+
+msgid "Overview"
+msgstr "सारांश"
+
+msgid "Timeline"
+msgstr "समय-रेखा"
+
+msgid "Parties"
+msgstr "पक्षकार"
+
+msgid "Disputed Issues"
+msgstr "विवादित मुद्दे"
+
+msgid "Case Information"
+msgstr "मामले की जानकारी"
+
+msgid "Incident Summary"
+msgstr "घटना का सारांश"
+
+msgid "Counsel on this case"
+msgstr "इस मामले के अधिवक्ता"
+
+msgid "Assigned prosecution / defence accounts can see this case and upload documents and submissions to it."
+msgstr "नियुक्त अभियोजन / बचाव पक्ष के खाते इस मामले को देख सकते हैं और इसमें दस्तावेज़ तथा प्रस्तुतियाँ अपलोड कर सकते हैं।"
+
+msgid "Assign"
+msgstr "नियुक्त करें"
+
+msgid "Procedural Events"
+msgstr "प्रक्रियात्मक घटनाएँ"
+
+msgid "Record Event"
+msgstr "घटना दर्ज करें"
+
+msgid "Uploaded Documents"
+msgstr "अपलोड किए गए दस्तावेज़"
+
+msgid "Upload Document"
+msgstr "दस्तावेज़ अपलोड करें"
+
+msgid "Type"
+msgstr "प्रकार"
+
+msgid "Filename"
+msgstr "फ़ाइल का नाम"
+
+msgid "Pages"
+msgstr "पृष्ठ"
+
+msgid "Extraction"
+msgstr "पाठ निष्कर्षण"
+
+msgid "Uploaded"
+msgstr "अपलोड किया गया"
+
+msgid "Quick Add:"
+msgstr "त्वरित जोड़ें:"
+
+msgid "Register Evidence"
+msgstr "साक्ष्य पंजीकृत करें"
+
+msgid "Register Witness"
+msgstr "गवाह पंजीकृत करें"
+
+msgid "File Submission"
+msgstr "प्रस्तुति दाखिल करें"
+
+msgid "Supported: PDF, DOCX, DOC, TXT &nbsp;|&nbsp; Max 50 MB"
+msgstr "समर्थित: PDF, DOCX, DOC, TXT &nbsp;|&nbsp; अधिकतम 50 MB"
+
+msgid "Document Type"
+msgstr "दस्तावेज़ का प्रकार"
+
+msgid "Other"
+msgstr "अन्य"
+
+msgid "FIR"
+msgstr "प्रथम सूचना रिपोर्ट (FIR)"
+
+msgid "Complaint"
+msgstr "शिकायत"
+
+msgid "Police Report / Charge Sheet"
+msgstr "पुलिस रिपोर्ट / आरोप-पत्र"
+
+msgid "Petition / Written Submission"
+msgstr "याचिका / लिखित प्रस्तुति"
+
+msgid "Witness Statement"
+msgstr "गवाह का बयान"
+
+msgid "Court Order / Judgment"
+msgstr "न्यायालय का आदेश / निर्णय"
+
+msgid "Documentary Evidence"
+msgstr "दस्तावेजी साक्ष्य"
+
+msgid "Forensic Report"
+msgstr "न्यायालयिक विज्ञान रिपोर्ट"
+
+msgid "Title"
+msgstr "शीर्षक"
+
+msgid "(optional)"
+msgstr "(वैकल्पिक)"
+
+msgid "File"
+msgstr "फ़ाइल"
+
+msgid "Uploading &amp; extracting text…"
+msgstr "अपलोड हो रहा है और पाठ निकाला जा रहा है…"
+
+msgid "Cancel"
+msgstr "रद्द करें"
+
+msgid "Upload &amp; Extract"
+msgstr "अपलोड करें और पाठ निकालें"
+
+msgid "Record Procedural Event"
+msgstr "प्रक्रियात्मक घटना दर्ज करें"
+
+msgid "Event Date"
+msgstr "घटना की तिथि"
+
+msgid "Event Type"
+msgstr "घटना का प्रकार"
+
+msgid "Description"
+msgstr "विवरण"
+
+msgid "Stage After This Event"
+msgstr "इस घटना के बाद का चरण"
+
+msgid "— No stage change —"
+msgstr "— चरण में कोई बदलाव नहीं —"
+
+msgid "Investigation"
+msgstr "अन्वेषण"
+
+msgid "Charge Sheet Filed"
+msgstr "आरोप-पत्र दाखिल"
+
+msgid "Bail Hearing"
+msgstr "जमानत सुनवाई"
+
+msgid "Charge Framing"
+msgstr "आरोप निर्धारण"
+
+msgid "Trial"
+msgstr "विचारण"
+
+msgid "Judgment"
+msgstr "निर्णय"
+
+msgid "Save Event"
+msgstr "घटना सहेजें"
+
+msgid "Register Case — BNS-JDSS"
+msgstr "मामला पंजीकृत करें — BNS-JDSS"
+
+msgid "e.g. FIR/2024/001"
+msgstr "जैसे FIR/2024/001"
+
+msgid "State vs. Accused"
+msgstr "राज्य बनाम अभियुक्त"
+
+msgid "e.g. Sessions Court, Delhi"
+msgstr "जैसे सत्र न्यायालय, दिल्ली"
+
+msgid "Street / locality"
+msgstr "सड़क / मोहल्ला"
+
+msgid "Brief factual summary of the alleged incident"
+msgstr "कथित घटना का संक्षिप्त तथ्यात्मक सारांश"
+
+msgid "Register New Case"
+msgstr "नया मामला पंजीकृत करें"
+
+msgid "Case Number"
+msgstr "मामला संख्या"
+
+msgid "Category"
+msgstr "श्रेणी"
+
+msgid "Cognizable"
+msgstr "संज्ञेय"
+
+msgid "Non-Bailable"
+msgstr "अजमानतीय"
+
+msgid "Sessions Trial"
+msgstr "सत्र विचारण"
+
+msgid "Magistrate Trial"
+msgstr "मजिस्ट्रेट विचारण"
+
+msgid "Stage"
+msgstr "चरण"
+
+msgid "FIR Registered"
+msgstr "FIR दर्ज"
+
+msgid "Incident Date"
+msgstr "घटना की तिथि"
+
+msgid "Court Name"
+msgstr "न्यायालय का नाम"
+
+msgid "District"
+msgstr "जिला"
+
+msgid "State"
+msgstr "राज्य"
+
+msgid "Incident Location"
+msgstr "घटना स्थल"
+
+msgid "Applicable Acts"
+msgstr "लागू अधिनियम"
+
+msgid "BNS 2023"
+msgstr "BNS 2023"
+
+msgid "BNSS 2023"
+msgstr "BNSS 2023"
+
+msgid "BSA 2023"
+msgstr "BSA 2023"
+
+msgid "Mark as synthetic / demo case (development &amp; testing only)"
+msgstr "कृत्रिम / डेमो मामले के रूप में चिह्नित करें (केवल विकास और परीक्षण हेतु)"
+
+msgid "Add Party"
+msgstr "पक्षकार जोड़ें"
+
+msgid "Register Case"
+msgstr "मामला पंजीकृत करें"
+
+msgid "Cases — BNS-JDSS"
+msgstr "मामले — BNS-JDSS"
+
+msgid "Search case number or title…"
+msgstr "मामला संख्या या शीर्षक खोजें…"
+
+msgid "All stages"
+msgstr "सभी चरण"
+
+msgid "Demo only"
+msgstr "केवल डेमो"
+
+msgid "Case No."
+msgstr "मामला सं."
+
+msgid "Court"
+msgstr "न्यायालय"
+
+msgid "Incident"
+msgstr "घटना"
+
+msgid "Updated"
+msgstr "अद्यतन"
+
+msgid "Dashboard — BNS-JDSS"
+msgstr "डैशबोर्ड — BNS-JDSS"
+
+msgid "Welcome back"
+msgstr "पुनः स्वागत है"
+
+msgid "Legal Sections"
+msgstr "विधिक धाराएँ"
+
+msgid "Analyses Run"
+msgstr "चलाए गए विश्लेषण"
+
+msgid "Recent Cases"
+msgstr "हाल के मामले"
+
+msgid "View all"
+msgstr "सभी देखें"
+
+msgid "Quick Actions"
+msgstr "त्वरित कार्य"
+
+msgid "Search Legal Sources"
+msgstr "विधिक स्रोत खोजें"
+
+msgid "Legal KB Status"
+msgstr "विधिक ज्ञान-आधार की स्थिति"
+
+msgid "Datasets — BNS-JDSS"
+msgstr "डेटासेट — BNS-JDSS"
+
+msgid "Dataset Management"
+msgstr "डेटासेट प्रबंधन"
+
+msgid "Legal sources, annotations, evaluation benchmarks, and manifests"
+msgstr "विधिक स्रोत, टिप्पणियाँ (एनोटेशन), मूल्यांकन बेंचमार्क और मैनिफ़ेस्ट"
+
+msgid "NER Annotations"
+msgstr "NER एनोटेशन"
+
+msgid "Contradiction Examples"
+msgstr "विरोधाभास के उदाहरण"
+
+msgid "Retrieval Benchmark"
+msgstr "पुनर्प्राप्ति बेंचमार्क"
+
+msgid "Legal NER"
+msgstr "विधिक NER"
+
+msgid "Evidence-Claims"
+msgstr "साक्ष्य-दावे"
+
+msgid "Contradictions"
+msgstr "विरोधाभास"
+
+msgid "Dataset Summary"
+msgstr "डेटासेट सारांश"
+
+msgid "Export & Ingestion"
+msgstr "निर्यात और अंतर्ग्रहण"
+
+msgid "Use the following scripts from the command line:"
+msgstr "कमांड लाइन से निम्न स्क्रिप्ट का उपयोग करें:"
+
+msgid "Annotate a document"
+msgstr "दस्तावेज़ पर टिप्पणी करें"
+
+msgid "— Select document —"
+msgstr "— दस्तावेज़ चुनें —"
+
+msgid "Suggest entities"
+msgstr "इकाइयाँ सुझाएँ"
+
+msgid "Suggestions come from the rule-based legal tagger. For each one choose the right label and press"
+msgstr "सुझाव नियम-आधारित विधिक टैगर से आते हैं। प्रत्येक के लिए सही लेबल चुनें और दबाएँ"
+
+msgid "Accept"
+msgstr "स्वीकार करें"
+
+msgid ", or"
+msgstr ", या"
+
+msgid "Reject"
+msgstr "अस्वीकार करें"
+
+msgid "it if it is not an entity. To add a span the tagger missed, select the text below with the mouse, pick a label and press"
+msgstr "यदि वह इकाई नहीं है। जो अंश टैगर से छूट गया हो उसे जोड़ने के लिए नीचे का पाठ माउस से चुनें, लेबल चुनें और दबाएँ"
+
+msgid "Add selection"
+msgstr "चयन जोड़ें"
+
+msgid "Spans"
+msgstr "अंश"
+
+msgid "To review"
+msgstr "समीक्षा हेतु"
+
+msgid "All"
+msgstr "सभी"
+
+msgid "Accepted"
+msgstr "स्वीकृत"
+
+msgid "Rejected"
+msgstr "अस्वीकृत"
+
+msgid "Legal NER Annotations"
+msgstr "विधिक NER एनोटेशन"
+
+msgid "All labels"
+msgstr "सभी लेबल"
+
+msgid "Person"
+msgstr "व्यक्ति"
+
+msgid "Organization"
+msgstr "संगठन"
+
+msgid "Date"
+msgstr "तिथि"
+
+msgid "Location"
+msgstr "स्थान"
+
+msgid "Legal Provision"
+msgstr "विधिक प्रावधान"
+
+msgid "Allegation"
+msgstr "आरोप"
+
+msgid "Evidence Reference"
+msgstr "साक्ष्य संदर्भ"
+
+msgid "Witness Reference"
+msgstr "गवाह संदर्भ"
+
+msgid "Procedural Event"
+msgstr "प्रक्रियात्मक घटना"
+
+msgid "Label"
+msgstr "लेबल"
+
+msgid "Text Span"
+msgstr "पाठ अंश"
+
+msgid "Document"
+msgstr "दस्तावेज़"
+
+msgid "Status"
+msgstr "स्थिति"
+
+msgid "Split"
+msgstr "विभाजन"
+
+msgid "Evidence-Claim Relationships"
+msgstr "साक्ष्य-दावा संबंध"
+
+msgid "Relationship"
+msgstr "संबंध"
+
+msgid "Claim"
+msgstr "दावा"
+
+msgid "Rationale"
+msgstr "तर्क"
+
+msgid "Reviewed"
+msgstr "समीक्षित"
+
+msgid "Each row is a pair of claims from the two parties that the AI compared. Check the"
+msgstr "प्रत्येक पंक्ति दोनों पक्षों के दावों का वह जोड़ा है जिसकी AI ने तुलना की। जाँचें"
+
+msgid "label"
+msgstr "लेबल"
+
+msgid ": change it if the AI is wrong, then press"
+msgstr ": AI गलत हो तो बदलें, फिर दबाएँ"
+
+msgid "Save"
+msgstr "सहेजें"
+
+msgid ". Press"
+msgstr "। दबाएँ"
+
+msgid "if the pair is unusable (e.g. one text is not a real claim). The AI's own label is kept, so its accuracy can be measured."
+msgstr "यदि जोड़ा अनुपयोगी है (जैसे एक पाठ वास्तविक दावा नहीं है)। AI का अपना लेबल सुरक्षित रहता है, ताकि उसकी सटीकता मापी जा सके।"
+
+msgid "Direct contradiction"
+msgstr "प्रत्यक्ष विरोधाभास"
+
+msgid ": both cannot be true ·"
+msgstr ": दोनों सत्य नहीं हो सकते ·"
+
+msgid "Possible inconsistency"
+msgstr "संभावित असंगति"
+
+msgid ": differ on a detail that may matter ·"
+msgstr ": किसी महत्त्वपूर्ण विवरण पर भिन्न ·"
+
+msgid "Consistent"
+msgstr "संगत"
+
+msgid ": agree ·"
+msgstr ": सहमत ·"
+
+msgid "Different context"
+msgstr "भिन्न संदर्भ"
+
+msgid ": about different points (a general denial vs a specific fact) ·"
+msgstr ": भिन्न बिंदुओं के बारे में (सामान्य इनकार बनाम विशिष्ट तथ्य) ·"
+
+msgid "Insufficient information"
+msgstr "अपर्याप्त जानकारी"
+
+msgid ": too vague"
+msgstr ": बहुत अस्पष्ट"
+
+msgid "Claim A"
+msgstr "दावा क"
+
+msgid "Claim B"
+msgstr "दावा ख"
+
+msgid "AI label and reason"
+msgstr "AI का लेबल और कारण"
+
+msgid "Retrieval Benchmark Items"
+msgstr "पुनर्प्राप्ति बेंचमार्क मद"
+
+msgid "Query ID"
+msgstr "प्रश्न ID"
+
+msgid "Query"
+msgstr "प्रश्न"
+
+msgid "Relevant IDs"
+msgstr "संबंधित ID"
+
+msgid "Documents — BNS-JDSS"
+msgstr "दस्तावेज़ — BNS-JDSS"
+
+msgid "— Select a case to filter —"
+msgstr "— छानने के लिए मामला चुनें —"
+
+msgid "Case"
+msgstr "मामला"
+
+msgid "No documents to show yet"
+msgstr "अभी दिखाने के लिए कोई दस्तावेज़ नहीं"
+
+msgid "Choose a case above, or upload a document to begin extraction."
+msgstr "ऊपर से मामला चुनें, या पाठ निष्कर्षण शुरू करने के लिए दस्तावेज़ अपलोड करें।"
+
+msgid "Title (optional)"
+msgstr "शीर्षक (वैकल्पिक)"
+
+msgid "Extracting text…"
+msgstr "पाठ निकाला जा रहा है…"
+
+msgid "Evidence Register — BNS-JDSS"
+msgstr "साक्ष्य पंजी — BNS-JDSS"
+
+msgid "Ex. P-1"
+msgstr "प्रदर्श P-1"
+
+msgid "Evidence Register"
+msgstr "साक्ष्य पंजी"
+
+msgid "All categories"
+msgstr "सभी श्रेणियाँ"
+
+msgid "Physical"
+msgstr "भौतिक"
+
+msgid "Documentary"
+msgstr "दस्तावेजी"
+
+msgid "Electronic"
+msgstr "इलेक्ट्रॉनिक"
+
+msgid "Forensic"
+msgstr "न्यायालयिक विज्ञान"
+
+msgid "Testimony"
+msgstr "साक्ष्य कथन"
+
+msgid "Expert"
+msgstr "विशेषज्ञ"
+
+msgid "Notice:"
+msgstr "सूचना:"
+
+msgid "The AI does not determine authenticity, admissibility, or conclusiveness of any evidence. All such determinations require a human court finding."
+msgstr "AI किसी साक्ष्य की प्रामाणिकता, ग्राह्यता या निर्णायकता का निर्धारण नहीं करता। ऐसे सभी निर्धारण के लिए न्यायालय का मानवीय निष्कर्ष आवश्यक है।"
+
+msgid "Ref"
+msgstr "संदर्भ"
+
+msgid "Party"
+msgstr "पक्षकार"
+
+msgid "Procedural Status"
+msgstr "प्रक्रियात्मक स्थिति"
+
+msgid "Select a case to view evidence."
+msgstr "साक्ष्य देखने के लिए मामला चुनें।"
+
+msgid "Register Evidence Item"
+msgstr "साक्ष्य मद पंजीकृत करें"
+
+msgid "Evidence Ref"
+msgstr "साक्ष्य संदर्भ"
+
+msgid "Party Relying"
+msgstr "अवलंब लेने वाला पक्ष"
+
+msgid "Not Determined"
+msgstr "निर्धारित नहीं"
+
+msgid "Prosecution"
+msgstr "अभियोजन"
+
+msgid "Defence"
+msgstr "बचाव पक्ष"
+
+msgid "Both"
+msgstr "दोनों"
+
+msgid "Collected By"
+msgstr "संग्रहकर्ता"
+
+msgid "Collection Date"
+msgstr "संग्रह की तिथि"
+
+msgid "Source / Provenance"
+msgstr "स्रोत / उद्गम"
+
+msgid "Register"
+msgstr "पंजीकृत करें"
+
+msgid "BNS-JDSS — Decision Support for Criminal Cases"
+msgstr "BNS-JDSS — आपराधिक मामलों के लिए निर्णय सहायता"
+
+msgid "BNS-JDSS home"
+msgstr "BNS-JDSS मुखपृष्ठ"
+
+msgid "Page sections"
+msgstr "पृष्ठ के खंड"
+
+msgid "Footer links"
+msgstr "पादलेख के लिंक"
+
+msgid "How it works"
+msgstr "यह कैसे काम करता है"
+
+msgid "Features"
+msgstr "विशेषताएँ"
+
+msgid "Results"
+msgstr "परिणाम"
+
+msgid "Team"
+msgstr "टीम"
+
+msgid "Sign in"
+msgstr "साइन इन"
+
+msgid "GLA University · Department of CSE"
+msgstr "GLA विश्वविद्यालय · कंप्यूटर विज्ञान एवं अभियांत्रिकी विभाग"
+
+msgid "Decision support for criminal cases under the"
+msgstr "आपराधिक मामलों के लिए निर्णय सहायता, अंतर्गत"
+
+msgid "new Sanhitas"
+msgstr "नई संहिताएँ"
+
+msgid "BNS-JDSS organises case material, retrieves statutory text from BNS, BNSS and BSA 2023, and drafts source-cited analysis for human review."
+msgstr "BNS-JDSS मामले की सामग्री को व्यवस्थित करता है, BNS, BNSS और BSA 2023 से विधिक पाठ प्राप्त करता है, और मानवीय समीक्षा के लिए स्रोत-उद्धृत विश्लेषण का मसौदा तैयार करता है।"
+
+msgid "Educational research prototype · AI output is decision support, not a judicial order."
+msgstr "शैक्षिक अनुसंधान प्रोटोटाइप · AI का परिणाम निर्णय सहायता है, न्यायिक आदेश नहीं।"
+
+msgid "Finding · illustrative layout"
+msgstr "निष्कर्ष · उदाहरणात्मक प्रारूप"
+
+msgid "Legal ingredients, each tied to a source"
+msgstr "विधिक तत्त्व, प्रत्येक एक स्रोत से जुड़ा"
+
+msgid "Every ingredient in a finding must cite a retrieved provision. Unverified citations are flagged for the reviewer."
+msgstr "निष्कर्ष के प्रत्येक तत्त्व को प्राप्त प्रावधान का उल्लेख करना आवश्यक है। असत्यापित उद्धरण समीक्षक के लिए चिह्नित किए जाते हैं।"
+
+msgid "Dishonest intention"
+msgstr "बेईमानी का आशय"
+
+msgid "BNS s.303"
+msgstr "BNS धारा 303"
+
+msgid "Movable property taken"
+msgstr "जंगम संपत्ति ली गई"
+
+msgid "Missing information"
+msgstr "अनुपलब्ध जानकारी"
+
+msgid "Unverified"
+msgstr "असत्यापित"
+
+msgid "Pending review"
+msgstr "समीक्षा लंबित"
+
+msgid "Accept · Reject · Edit · Flag"
+msgstr "स्वीकार · अस्वीकार · संपादित · चिह्नित"
+
+msgid "HUMAN REVIEW REQUIRED"
+msgstr "मानवीय समीक्षा आवश्यक"
+
+msgid "Statutes in the knowledge base"
+msgstr "ज्ञान-आधार में अधिनियम"
+
+msgid "BNS"
+msgstr "BNS"
+
+msgid "Bharatiya Nyaya Sanhita, 2023"
+msgstr "भारतीय न्याय संहिता, 2023"
+
+msgid "sections"
+msgstr "धाराएँ"
+
+msgid "BNSS"
+msgstr "BNSS"
+
+msgid "Bharatiya Nagarik Suraksha Sanhita, 2023"
+msgstr "भारतीय नागरिक सुरक्षा संहिता, 2023"
+
+msgid "BSA"
+msgstr "BSA"
+
+msgid "Bharatiya Sakshya Adhiniyam, 2023"
+msgstr "भारतीय साक्ष्य अधिनियम, 2023"
+
+msgid "1,059 sections in total."
+msgstr "कुल 1,059 धाराएँ।"
+
+msgid "All machine-extracted from the official PDFs. Status: extracted, not yet human-verified."
+msgstr "सभी धाराएँ आधिकारिक PDF से मशीन द्वारा निकाली गई हैं। स्थिति: निकाली गई, मानव द्वारा सत्यापित नहीं।"
+
+msgid "How a case moves"
+msgstr "मामला कैसे आगे बढ़ता है"
+
+msgid "From registration to a reviewed report"
+msgstr "पंजीकरण से समीक्षित रिपोर्ट तक"
+
+msgid "Each step is recorded. AI content and the judicial decision are stored separately, and every change goes into an append-only audit log."
+msgstr "प्रत्येक चरण दर्ज होता है। AI सामग्री और न्यायिक निर्णय अलग-अलग रखे जाते हैं, और हर परिवर्तन केवल-जोड़ने योग्य लेखा-परीक्षा लॉग में जाता है।"
+
+msgid "Register the case"
+msgstr "मामला पंजीकृत करें"
+
+msgid "Create the case and assign counsel."
+msgstr "मामला बनाएँ और अधिवक्ता नियुक्त करें।"
+
+msgid "Upload documents"
+msgstr "दस्तावेज़ अपलोड करें"
+
+msgid "PDF or DOCX, with OCR for scans and a prompt-injection scan on every file."
+msgstr "PDF या DOCX; स्कैन के लिए OCR और प्रत्येक फ़ाइल पर प्रॉम्प्ट-इंजेक्शन जाँच।"
+
+msgid "Add evidence and witnesses"
+msgstr "साक्ष्य और गवाह जोड़ें"
+
+msgid "Record the material each side relies on."
+msgstr "प्रत्येक पक्ष जिस सामग्री पर निर्भर है, उसे दर्ज करें।"
+
+msgid "File submissions"
+msgstr "प्रस्तुतियाँ दाखिल करें"
+
+msgid "An LLM extracts claims, citations are checked against the knowledge base, and contradictions are labelled."
+msgstr "LLM दावे निकालता है, उद्धरणों की ज्ञान-आधार से जाँच होती है, और विरोधाभासों पर लेबल लगाए जाते हैं।"
+
+msgid "Run the analysis"
+msgstr "विश्लेषण चलाएँ"
+
+msgid "Hybrid retrieval plus a local LLM, run as a background job."
+msgstr "हाइब्रिड पुनर्प्राप्ति और स्थानीय LLM, पृष्ठभूमि कार्य के रूप में।"
+
+msgid "Read the 18-section report"
+msgstr "18-खंड की रिपोर्ट पढ़ें"
+
+msgid "Available as HTML and PDF, with source citations."
+msgstr "स्रोत-उद्धरणों सहित HTML और PDF में उपलब्ध।"
+
+msgid "Human review"
+msgstr "मानवीय समीक्षा"
+
+msgid "Accept, reject, edit, or flag a hallucination."
+msgstr "स्वीकार करें, अस्वीकार करें, संपादित करें, या भ्रम (हैलुसिनेशन) चिह्नित करें।"
+
+msgid "Record the decision"
+msgstr "निर्णय दर्ज करें"
+
+msgid "The judicial decision is stored apart from AI content, with a full audit trail."
+msgstr "न्यायिक निर्णय AI सामग्री से अलग रखा जाता है, पूर्ण लेखा-परीक्षा अभिलेख के साथ।"
+
+msgid "Built so every claim can be checked"
+msgstr "इस प्रकार बनाया गया कि हर दावे की जाँच हो सके"
+
+msgid "Hybrid retrieval"
+msgstr "हाइब्रिड पुनर्प्राप्ति"
+
+msgid "BM25 and BGE-M3 dense search, followed by a cross-encoder re-ranker."
+msgstr "BM25 और BGE-M3 सघन खोज, उसके बाद क्रॉस-एनकोडर पुनःक्रमण।"
+
+msgid "Hindi and Hinglish queries"
+msgstr "हिंदी और हिंग्लिश प्रश्न"
+
+msgid "A glossary of 43 legal concepts expands romanised Hindi queries."
+msgstr "43 विधिक अवधारणाओं की शब्दावली रोमन लिपि के हिंदी प्रश्नों का विस्तार करती है।"
+
+msgid "Source-cited findings"
+msgstr "स्रोत-उद्धृत निष्कर्ष"
+
+msgid "Each legal ingredient must cite a retrieved provision."
+msgstr "प्रत्येक विधिक तत्त्व को प्राप्त प्रावधान का उल्लेख करना आवश्यक है।"
+
+msgid "Contradiction labelling"
+msgstr "विरोधाभास का वर्गीकरण"
+
+msgid "Five labels, of which only two raise a flag."
+msgstr "पाँच लेबल, जिनमें से केवल दो चेतावनी उठाते हैं।"
+
+msgid "Prompt-injection safeguards"
+msgstr "प्रॉम्प्ट-इंजेक्शन से सुरक्षा"
+
+msgid "Uploaded documents are scanned before their text reaches the model."
+msgstr "अपलोड किए दस्तावेज़ों का पाठ मॉडल तक पहुँचने से पहले जाँचा जाता है।"
+
+msgid "Role-based access"
+msgstr "भूमिका-आधारित पहुँच"
+
+msgid "Prosecution, Defence, Reviewer, Admin and Research roles, with counsel assignment."
+msgstr "अभियोजन, बचाव पक्ष, समीक्षक, प्रशासक और अनुसंधान भूमिकाएँ, अधिवक्ता नियुक्ति सहित।"
+
+msgid "Versioned analyses and reports"
+msgstr "संस्करणित विश्लेषण और रिपोर्ट"
+
+msgid "Keep every run and compare versions side by side."
+msgstr "हर रन सुरक्षित रखें और संस्करणों की साथ-साथ तुलना करें।"
+
+msgid "Reviewer labels sit beside machine labels for NER and contradictions."
+msgstr "NER और विरोधाभास के लिए समीक्षक के लेबल मशीन के लेबल के साथ रखे जाते हैं।"
+
+msgid "Measured results"
+msgstr "मापे गए परिणाम"
+
+msgid "What we measured"
+msgstr "हमने क्या मापा"
+
+msgid "Figures come from small, author-written benchmarks."
+msgstr "आँकड़े लेखकों द्वारा बनाए छोटे बेंचमार्क से आते हैं।"
+
+msgid "Indicative only, not a formal evaluation."
+msgstr "केवल संकेतात्मक, औपचारिक मूल्यांकन नहीं।"
+
+msgid "MRR"
+msgstr "MRR"
+
+msgid "34 held-out English queries. Recall@5 is 1.00. BM25 alone scores 0.62."
+msgstr "34 अलग रखे अंग्रेज़ी प्रश्न। Recall@5 1.00 है। अकेला BM25 0.62 देता है।"
+
+msgid "With cross-encoder re-ranker"
+msgstr "क्रॉस-एनकोडर पुनःक्रमक के साथ"
+
+msgid "Held-out queries."
+msgstr "अलग रखे गए प्रश्न।"
+
+msgid "&lt; 0.4"
+msgstr "&lt; 0.4"
+
+msgid "s"
+msgstr "से."
+
+msgid "Search with re-ranking"
+msgstr "पुनःक्रमण सहित खोज"
+
+msgid "Measured on a laptop GPU."
+msgstr "लैपटॉप GPU पर मापा गया।"
+
+msgid "Romanised Hindi queries"
+msgstr "रोमन लिपि में हिंदी प्रश्न"
+
+msgid "Before and after glossary expansion."
+msgstr "शब्दावली विस्तार से पहले और बाद में।"
+
+msgid "Analysis per case"
+msgstr "प्रति मामला विश्लेषण"
+
+msgid "Local qwen2.5 7B on an 8 GB laptop GPU."
+msgstr "8 GB लैपटॉप GPU पर स्थानीय qwen2.5 7B।"
+
+msgid "Automated tests"
+msgstr "स्वचालित परीक्षण"
+
+msgid "Run with pytest."
+msgstr "pytest से चलाए गए।"
+
+msgid "Safety principles"
+msgstr "सुरक्षा सिद्धांत"
+
+msgid "Support, never a verdict"
+msgstr "सहायता, कभी निर्णय नहीं"
+
+msgid "The system is designed to inform a human reader. It is not designed to decide."
+msgstr "प्रणाली मानव पाठक को सूचित करने के लिए बनी है, निर्णय देने के लिए नहीं।"
+
+msgid "Never decides guilt or innocence."
+msgstr "दोष या निर्दोषता का निर्णय कभी नहीं करती।"
+
+msgid "Allegations stay allegations."
+msgstr "आरोप आरोप ही रहते हैं।"
+
+msgid "Both sides get the same depth of analysis."
+msgstr "दोनों पक्षों को समान गहराई का विश्लेषण मिलता है।"
+
+msgid "Unverified citations are flagged."
+msgstr "असत्यापित उद्धरण चिह्नित किए जाते हैं।"
+
+msgid "Human review is required."
+msgstr "मानवीय समीक्षा आवश्यक है।"
+
+msgid "Not for use in actual proceedings."
+msgstr "वास्तविक कार्यवाही में उपयोग हेतु नहीं।"
+
+msgid "Built at GLA University"
+msgstr "GLA विश्वविद्यालय में निर्मित"
+
+msgid "Aryan Gupta"
+msgstr "आर्यन गुप्ता"
+
+msgid "Gauri Khandelwal"
+msgstr "गौरी खंडेलवाल"
+
+msgid "Ayush Agrawal"
+msgstr "आयुष अग्रवाल"
+
+msgid "Devang Mittal"
+msgstr "देवांग मित्तल"
+
+msgid "Under the guidance of"
+msgstr "मार्गदर्शन में"
+
+msgid "Dr. Rahul Moriwal"
+msgstr "डॉ. राहुल मोरीवाल"
+
+msgid ", Department of Computer Science and Engineering, GLA University."
+msgstr ", कंप्यूटर विज्ञान एवं अभियांत्रिकी विभाग, GLA विश्वविद्यालय।"
+
+msgid "Educational research prototype. AI-generated output is decision-support material for review by a qualified legal professional. Not a judicial order and not for use in actual legal proceedings."
+msgstr "शैक्षिक अनुसंधान प्रोटोटाइप। AI-निर्मित परिणाम योग्य विधि व्यवसायी द्वारा समीक्षा हेतु निर्णय-सहायता सामग्री है। यह न्यायिक आदेश नहीं है और वास्तविक विधिक कार्यवाही में उपयोग हेतु नहीं है।"
+
+msgid "API docs"
+msgstr "API दस्तावेज़"
+
+msgid "© 2026 BNS-JDSS"
+msgstr "© 2026 BNS-JDSS"
+
+msgid "Legal Source Search — BNS-JDSS"
+msgstr "विधिक स्रोत खोज — BNS-JDSS"
+
+msgid "e.g. theft punishment, confession police officer, bail non-bailable"
+msgstr "जैसे चोरी की सजा, पुलिस अधिकारी के समक्ष संस्वीकृति, जमानत अजमानतीय"
+
+msgid "Legal Source Search"
+msgstr "विधिक स्रोत खोज"
+
+msgid "Search BNS, BNSS, and BSA provisions"
+msgstr "BNS, BNSS और BSA के प्रावधान खोजें"
+
+msgid "Search Query"
+msgstr "खोज प्रश्न"
+
+msgid "Act"
+msgstr "अधिनियम"
+
+msgid "All acts"
+msgstr "सभी अधिनियम"
+
+msgid "Search"
+msgstr "खोजें"
+
+msgid "Section"
+msgstr "धारा"
+
+msgid "Login — BNS-JDSS"
+msgstr "लॉग इन — BNS-JDSS"
+
+msgid "About BNS-JDSS"
+msgstr "BNS-JDSS के बारे में"
+
+msgid "Enter username"
+msgstr "उपयोगकर्ता नाम दर्ज करें"
+
+msgid "Enter password"
+msgstr "पासवर्ड दर्ज करें"
+
+msgid "First name"
+msgstr "पहला नाम"
+
+msgid "Last name"
+msgstr "उपनाम"
+
+msgid "Email address"
+msgstr "ईमेल पता"
+
+msgid "Password (min 8 chars)"
+msgstr "पासवर्ड (कम से कम 8 अक्षर)"
+
+msgid "Confirm password"
+msgstr "पासवर्ड की पुष्टि करें"
+
+msgid "Structured, source-grounded decision support for criminal cases."
+msgstr "आपराधिक मामलों के लिए संरचित, स्रोत-आधारित निर्णय सहायता।"
+
+msgid "Organise case material, retrieve verified statutory text, and review AI-assisted analysis. Every output is labelled, cited and open to human review."
+msgstr "मामले की सामग्री व्यवस्थित करें, सत्यापित विधिक पाठ प्राप्त करें और AI-सहायता प्राप्त विश्लेषण की समीक्षा करें। हर परिणाम पर लेबल लगा है, स्रोत दिया गया है और मानवीय समीक्षा के लिए खुला है।"
+
+msgid "Educational research prototype. Outputs are AI-generated decision support, not a judicial order, and must be reviewed by a qualified legal professional."
+msgstr "शैक्षिक अनुसंधान प्रोटोटाइप। परिणाम AI-निर्मित निर्णय सहायता हैं, न्यायिक आदेश नहीं, और योग्य विधि व्यवसायी द्वारा उनकी समीक्षा आवश्यक है।"
+
+msgid "AI-GENERATED DECISION SUPPORT — NOT A JUDICIAL ORDER"
+msgstr "AI-निर्मित निर्णय सहायता — न्यायिक आदेश नहीं"
+
+msgid "Access your case workspace."
+msgstr "अपने मामलों के कार्यक्षेत्र में प्रवेश करें।"
+
+msgid "Password"
+msgstr "पासवर्ड"
+
+msgid "Sign In"
+msgstr "साइन इन करें"
+
+msgid "No account?"
+msgstr "खाता नहीं है?"
+
+msgid "Register for demo access"
+msgstr "डेमो पहुँच के लिए पंजीकरण करें"
+
+msgid "Create Demo Account"
+msgstr "डेमो खाता बनाएँ"
+
+msgid "This is a demo registration for the educational prototype only."
+msgstr "यह केवल शैक्षिक प्रोटोटाइप के लिए डेमो पंजीकरण है।"
+
+msgid "Research / Demo (read-only)"
+msgstr "अनुसंधान / डेमो (केवल पढ़ने हेतु)"
+
+msgid "Prosecution Representative"
+msgstr "अभियोजन प्रतिनिधि"
+
+msgid "Defence Representative"
+msgstr "बचाव पक्ष प्रतिनिधि"
+
+msgid "Authorised Reviewer"
+msgstr "प्राधिकृत समीक्षक"
+
+msgid "Create Account"
+msgstr "खाता बनाएँ"
+
+msgid "Back to login"
+msgstr "लॉग इन पर वापस"
+
+msgid "Educational research prototype — not for use in actual legal proceedings."
+msgstr "शैक्षिक अनुसंधान प्रोटोटाइप — वास्तविक विधिक कार्यवाही में उपयोग हेतु नहीं।"
+
+msgid "Profile — BNS-JDSS"
+msgstr "प्रोफ़ाइल — BNS-JDSS"
+
+msgid "My Profile"
+msgstr "मेरी प्रोफ़ाइल"
+
+msgid "Reports — BNS-JDSS"
+msgstr "रिपोर्ट — BNS-JDSS"
+
+msgid "Decision-Support Reports"
+msgstr "निर्णय-सहायता रिपोर्ट"
+
+msgid "AI-generated decision support, not a judicial order."
+msgstr "AI-निर्मित निर्णय सहायता, न्यायिक आदेश नहीं।"
+
+msgid "This report requires review by a qualified legal professional."
+msgstr "इस रिपोर्ट की समीक्षा योग्य विधि व्यवसायी से कराना आवश्यक है।"
+
+msgid "Report Versions"
+msgstr "रिपोर्ट के संस्करण"
+
+msgid "Select a case."
+msgstr "मामला चुनें।"
+
+msgid "Select a report version."
+msgstr "रिपोर्ट का संस्करण चुनें।"
+
+msgid "Human Review — BNS-JDSS"
+msgstr "मानवीय समीक्षा — BNS-JDSS"
+
+msgid "Human Review"
+msgstr "मानवीय समीक्षा"
+
+msgid "Accept, reject, edit or flag AI findings and report sections"
+msgstr "AI के निष्कर्षों और रिपोर्ट के खंडों को स्वीकार, अस्वीकार, संपादित या चिह्नित करें"
+
+msgid "Analysis Findings"
+msgstr "विश्लेषण के निष्कर्ष"
+
+msgid "Report Sections"
+msgstr "रिपोर्ट के खंड"
+
+msgid "Reviewer:"
+msgstr "समीक्षक:"
+
+msgid "You may accept, reject, edit, or flag each AI finding. Original AI content is always preserved separately. Accepted findings do not constitute legal determinations."
+msgstr "आप प्रत्येक AI निष्कर्ष को स्वीकार, अस्वीकार, संपादित या चिह्नित कर सकते हैं। मूल AI सामग्री सदैव अलग सुरक्षित रहती है। स्वीकृत निष्कर्ष विधिक निर्धारण नहीं हैं।"
+
+msgid "Select a case and review type."
+msgstr "मामला और समीक्षा का प्रकार चुनें।"
+
+msgid "Submissions — BNS-JDSS"
+msgstr "प्रस्तुतियाँ — BNS-JDSS"
+
+msgid "Enter full submission text. The AI will extract claims automatically."
+msgstr "प्रस्तुति का पूरा पाठ दर्ज करें। AI दावे स्वतः निकालेगा।"
+
+msgid "Compare P vs D"
+msgstr "अभियोजन और बचाव की तुलना"
+
+msgid "Select a case to view submissions."
+msgstr "प्रस्तुतियाँ देखने के लिए मामला चुनें।"
+
+msgid "Prosecution vs Defence Comparison"
+msgstr "अभियोजन बनाम बचाव पक्ष की तुलना"
+
+msgid "Hide"
+msgstr "छिपाएँ"
+
+msgid "Amicus"
+msgstr "न्यायमित्र"
+
+msgid "Written Submission"
+msgstr "लिखित प्रस्तुति"
+
+msgid "Petition"
+msgstr "याचिका"
+
+msgid "Argument"
+msgstr "तर्क"
+
+msgid "Reply"
+msgstr "उत्तर"
+
+msgid "Bail Application"
+msgstr "जमानत आवेदन"
+
+msgid "Charge Sheet"
+msgstr "आरोप-पत्र"
+
+msgid "Filed Date"
+msgstr "दाखिल करने की तिथि"
+
+msgid "Summary / Full Text"
+msgstr "सारांश / पूरा पाठ"
+
+msgid "File &amp; Analyse"
+msgstr "दाखिल करें और विश्लेषण करें"
+
+msgid "Witnesses — BNS-JDSS"
+msgstr "गवाह — BNS-JDSS"
+
+msgid "e.g. Witness A"
+msgstr "जैसे गवाह क"
+
+msgid "Witness Management"
+msgstr "गवाह प्रबंधन"
+
+msgid "The system does not assess witness credibility. Credibility and reliability determinations belong exclusively to the appropriate human decision-maker."
+msgstr "प्रणाली गवाह की विश्वसनीयता का आकलन नहीं करती। विश्वसनीयता और भरोसेमंदी का निर्धारण केवल उपयुक्त मानवीय निर्णयकर्ता का कार्य है।"
+
+msgid "Select a case to view witnesses."
+msgstr "गवाह देखने के लिए मामला चुनें।"
+
+msgid "Witness"
+msgstr "गवाह"
+
+msgid "Detect Inconsistencies (AI)"
+msgstr "असंगतियाँ पहचानें (AI)"
+
+msgid "Full Name"
+msgstr "पूरा नाम"
+
+msgid "Age"
+msgstr "आयु"
+
+msgid "Eyewitness"
+msgstr "प्रत्यक्षदर्शी गवाह"
+
+msgid "IO"
+msgstr "अन्वेषण अधिकारी"
+
+msgid "Medical"
+msgstr "चिकित्सीय"
+
+msgid "Character"
+msgstr "चरित्र"
+
+msgid "Party Alignment"
+msgstr "पक्ष-झुकाव"
+
+msgid "Undetermined"
+msgstr "अनिर्धारित"
+
+msgid "Alias (if protected)"
+msgstr "छद्म नाम (यदि संरक्षित)"
+
+msgid "Relationship to Case"
+msgstr "मामले से संबंध"
+
+msgid "Protected witness (identity restricted)"
+msgstr "संरक्षित गवाह (पहचान प्रतिबंधित)"
+
+msgid "Similar cases"
+msgstr "समान मामले"
+
+msgid "Cases with similar facts, ranked by embedding similarity (the same bge-m3 model as section search). Only cases you are allowed to view are listed."
+msgstr "समान तथ्यों वाले मामले, एम्बेडिंग समानता के क्रम में (धारा खोज वाला ही bge-m3 मॉडल)। केवल वही मामले दिखाए जाते हैं जिन्हें देखने की आपको अनुमति है।"
+
+msgid "Evidence timeline and contradiction graph"
+msgstr "साक्ष्य समय-रेखा और विरोधाभास ग्राफ़"
+
+msgid "Evidence Timeline — BNS-JDSS"
+msgstr "साक्ष्य समय-रेखा — BNS-JDSS"
+
+msgid "Back to case"
+msgstr "मामले पर वापस जाएँ"
+
+msgid "Contradiction links are AI-flagged and need human review. They are not findings of fact."
+msgstr "विरोधाभास की कड़ियाँ AI द्वारा चिह्नित हैं और इनकी मानवीय समीक्षा आवश्यक है। ये तथ्य के निष्कर्ष नहीं हैं।"
+
+msgid "No contradictions have been flagged between the claims in this case."
+msgstr "इस मामले के दावों के बीच कोई विरोधाभास चिह्नित नहीं किया गया है।"
+
+msgid "Court / neutral"
+msgstr "न्यायालय / तटस्थ"
+
+msgid "Evidence relied on"
+msgstr "आधार बनाया गया साक्ष्य"
+
+msgid "Contradiction graph"
+msgstr "विरोधाभास ग्राफ़"
+
+msgid "No dated items to show."
+msgstr "दिखाने के लिए कोई दिनांकित प्रविष्टि नहीं है।"
+
+msgid "Claims have no date of their own, so each is placed at the date of the submission it came from. Click an item or a link for details."
+msgstr "दावों की अपनी कोई तिथि नहीं होती, इसलिए प्रत्येक दावा उस प्रस्तुति की तिथि पर रखा गया है जिससे वह आया है। विवरण के लिए किसी प्रविष्टि या कड़ी पर क्लिक करें।"
+
+msgid "Show claims without links"
+msgstr "बिना कड़ी वाले दावे भी दिखाएँ"
+
+msgid "Fit to screen"
+msgstr "स्क्रीन में समाएँ"
+
+msgid "Each node is a claim, coloured by party. Red lines join claims flagged as contradicting, dashed lines are possible inconsistencies, and green lines connect a claim to evidence it relies on."
+msgstr "प्रत्येक बिंदु एक दावा है, जो पक्ष के अनुसार रंगा गया है। लाल रेखाएँ विरोधाभासी चिह्नित दावों को जोड़ती हैं, टूटी रेखाएँ संभावित असंगतियाँ हैं, और हरी रेखाएँ किसी दावे को उस साक्ष्य से जोड़ती हैं जिस पर वह आधारित है।"
+
+msgid "Click an item, a node or a link to see its details."
+msgstr "विवरण देखने के लिए किसी प्रविष्टि, बिंदु या कड़ी पर क्लिक करें।"
+
+msgid "English"
+msgstr "English"
+
+msgid "Hindi"
+msgstr "हिंदी"
+
+msgid "Hindi input detected. Claims were extracted from the Hindi text and are not verified; check each one against the original passage."
+msgstr "हिंदी इनपुट पहचाना गया। दावे हिंदी पाठ से निकाले गए हैं और असत्यापित हैं; प्रत्येक को मूल अंश से मिलाकर जाँचें।"
+
+msgid "Possible prompt injection found in the submission text."
+msgstr "प्रस्तुति के पाठ में संभावित प्रॉम्प्ट इंजेक्शन मिला।"
+
+msgid "AI-GENERATED finding — requires human review. This is NOT a court finding or judicial determination."
+msgstr "AI-निर्मित निष्कर्ष — मानवीय समीक्षा आवश्यक। यह न्यायालय का निष्कर्ष या न्यायिक निर्धारण नहीं है।"
+
+msgid "Hindi text not available (flagged for review)"
+msgstr "हिंदी पाठ उपलब्ध नहीं (समीक्षा हेतु चिह्नित)"
+
+msgid "Language"
+msgstr "भाषा"
