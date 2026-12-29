@@ -1,0 +1,90 @@
+# ---- Secrets and local configuration ----
+.env
+.env.*
+!.env.example
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# ---- Virtual environments ----
+.venv/
+venv/
+env/
+
+# ---- Django runtime data ----
+db.sqlite3
+*.sqlite3
+*.sqlite3-journal
+media/
+staticfiles/
+
+# ---- Heavy or generated data (rebuild with the commands in README.md) ----
+data/backups/
+data/hindi_extract/
+data/tessdata/
+data/faiss_index*/
+data/indexes/**/*.index
+data/indexes/**/*.faiss
+data/indexes/**/*.pkl
+data/*.log
+data/_*
+data/validation/*.png
+data/validation/hindi_spot_check/
+/bns_jdss_ieee.tex
+*.faiss
+*.index
+*.npy
+*.pkl
+*.gguf
+*.safetensors
+# Ollama: keep the tiny Modelfiles only
+data/ollama/*
+!data/ollama/*.Modelfile
+
+# ---- Source PDFs ----
+# Keep the three English Acts (public Gazette texts) and the Hindi source list only.
+pdfs/*
+!pdfs/bns.pdf
+!pdfs/bnss.pdf
+!pdfs/bsa.pdf
+!pdfs/hindi/
+pdfs/hindi/*.pdf
+
+# ---- Generated artefacts and local tooling ----
+artifacts/
+output/
+docs/presentation_render/
+.agents/
+.kiro/
+node_modules/
+_x.py
+_y.py
+_sh*.py
+_split.py
+
+# ---- Editors and OS ----
+.idea/
+.vscode/
+*.swp
+*.tmp
+~$*
+.DS_Store
+Thumbs.db
+
+# ---- LaTeX build outputs (the final paper and PDFs are kept) ----
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
