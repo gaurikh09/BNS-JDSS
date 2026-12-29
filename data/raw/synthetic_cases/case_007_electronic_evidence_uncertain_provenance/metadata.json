@@ -1,0 +1,37 @@
+{
+  "_comment": "SYNTHETIC DATA — FOR DEVELOPMENT TESTING ONLY. NOT A REAL LEGAL RECORD.",
+  "case_number": "SYN/2024/007",
+  "title": "State vs. Karan Mehta — Electronic Evidence with Uncertain Provenance",
+  "category": "NON_BAILABLE",
+  "stage": "INVESTIGATION",
+  "court_name": "Additional Sessions Court (Synthetic)",
+  "jurisdiction_state": "Delhi",
+  "incident_date": "2024-05-26",
+  "incident_location": "Dwarka Sector 12 (Synthetic)",
+  "applicable_acts": [
+    "BNS",
+    "BNSS",
+    "BSA"
+  ],
+  "is_synthetic": true,
+  "scenario_name": "electronic_evidence_uncertain_provenance",
+  "scenario_description": "CCTV footage allegedly shows the accused but the footage was obtained from a private camera without proper seizure documentation. Hash integrity is unverified.",
+  "offence_section": "351",
+  "offence_name": "Criminal intimidation",
+  "parties": [
+    {
+      "role": "STATE",
+      "name": "State (Synthetic)"
+    },
+    {
+      "role": "ACCUSED",
+      "name": "Karan Mehta (Synthetic)",
+      "age": 38
+    },
+    {
+      "role": "COMPLAINANT",
+      "name": "Lakshmi Pillai (Synthetic)",
+      "age": 37
+    }
+  ]
+}

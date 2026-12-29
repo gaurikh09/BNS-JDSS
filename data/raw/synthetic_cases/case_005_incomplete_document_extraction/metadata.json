@@ -1,0 +1,37 @@
+{
+  "_comment": "SYNTHETIC DATA — FOR DEVELOPMENT TESTING ONLY. NOT A REAL LEGAL RECORD.",
+  "case_number": "SYN/2024/005",
+  "title": "State vs. Amit Verma — Scanned FIR (Incomplete Text)",
+  "category": "NON_BAILABLE",
+  "stage": "INVESTIGATION",
+  "court_name": "Additional Sessions Court (Synthetic)",
+  "jurisdiction_state": "Delhi",
+  "incident_date": "2024-04-21",
+  "incident_location": "Dwarka Sector 12 (Synthetic)",
+  "applicable_acts": [
+    "BNS",
+    "BNSS",
+    "BSA"
+  ],
+  "is_synthetic": true,
+  "scenario_name": "incomplete_document_extraction",
+  "scenario_description": "The FIR document is a scanned copy with no text layer. OCR has not been run. The complaint document is digital and extractable.",
+  "offence_section": "351",
+  "offence_name": "Criminal intimidation",
+  "parties": [
+    {
+      "role": "STATE",
+      "name": "State (Synthetic)"
+    },
+    {
+      "role": "ACCUSED",
+      "name": "Amit Verma (Synthetic)",
+      "age": 38
+    },
+    {
+      "role": "COMPLAINANT",
+      "name": "Kavita Joshi (Synthetic)",
+      "age": 34
+    }
+  ]
+}

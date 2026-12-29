@@ -1,0 +1,37 @@
+{
+  "_comment": "SYNTHETIC DATA — FOR DEVELOPMENT TESTING ONLY. NOT A REAL LEGAL RECORD.",
+  "case_number": "SYN/2024/006",
+  "title": "State vs. Manoj Kumar — FIR Date vs Complaint Date Discrepancy",
+  "category": "NON_BAILABLE",
+  "stage": "INVESTIGATION",
+  "court_name": "Additional Sessions Court (Synthetic)",
+  "jurisdiction_state": "Delhi",
+  "incident_date": "2024-10-11",
+  "incident_location": "Dwarka Sector 12 (Synthetic)",
+  "applicable_acts": [
+    "BNS",
+    "BNSS",
+    "BSA"
+  ],
+  "is_synthetic": true,
+  "scenario_name": "conflicting_dates",
+  "scenario_description": "The FIR records the incident date as 14 March but the written complaint mentions 15 March. The time of incident also differs by 2 hours.",
+  "offence_section": "318",
+  "offence_name": "Cheating",
+  "parties": [
+    {
+      "role": "STATE",
+      "name": "State (Synthetic)"
+    },
+    {
+      "role": "ACCUSED",
+      "name": "Manoj Kumar (Synthetic)",
+      "age": 30
+    },
+    {
+      "role": "COMPLAINANT",
+      "name": "Priya Iyer (Synthetic)",
+      "age": 57
+    }
+  ]
+}

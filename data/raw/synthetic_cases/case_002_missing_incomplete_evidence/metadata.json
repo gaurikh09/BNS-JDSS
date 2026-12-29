@@ -1,0 +1,37 @@
+{
+  "_comment": "SYNTHETIC DATA — FOR DEVELOPMENT TESTING ONLY. NOT A REAL LEGAL RECORD.",
+  "case_number": "SYN/2024/002",
+  "title": "State vs. Rajesh Sharma — Missing Evidence Chain",
+  "category": "NON_BAILABLE",
+  "stage": "INVESTIGATION",
+  "court_name": "Additional Sessions Court (Synthetic)",
+  "jurisdiction_state": "Delhi",
+  "incident_date": "2024-02-15",
+  "incident_location": "Saket (Synthetic)",
+  "applicable_acts": [
+    "BNS",
+    "BNSS",
+    "BSA"
+  ],
+  "is_synthetic": true,
+  "scenario_name": "missing_incomplete_evidence",
+  "scenario_description": "Theft case where the chain of custody has a gap. The seized property was not immediately sealed under panchnama. One evidence item was lost.",
+  "offence_section": "309",
+  "offence_name": "Robbery",
+  "parties": [
+    {
+      "role": "STATE",
+      "name": "State (Synthetic)"
+    },
+    {
+      "role": "ACCUSED",
+      "name": "Rajesh Sharma (Synthetic)",
+      "age": 41
+    },
+    {
+      "role": "COMPLAINANT",
+      "name": "Geeta Nair (Synthetic)",
+      "age": 56
+    }
+  ]
+}

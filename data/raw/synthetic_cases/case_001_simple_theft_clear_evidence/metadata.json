@@ -1,0 +1,37 @@
+{
+  "_comment": "SYNTHETIC DATA — FOR DEVELOPMENT TESTING ONLY. NOT A REAL LEGAL RECORD.",
+  "case_number": "SYN/2024/001",
+  "title": "State vs. Amit Verma — Simple Theft with Recovered Property",
+  "category": "NON_BAILABLE",
+  "stage": "INVESTIGATION",
+  "court_name": "Additional Sessions Court (Synthetic)",
+  "jurisdiction_state": "Delhi",
+  "incident_date": "2024-03-24",
+  "incident_location": "Connaught Place (Synthetic)",
+  "applicable_acts": [
+    "BNS",
+    "BNSS",
+    "BSA"
+  ],
+  "is_synthetic": true,
+  "scenario_name": "simple_theft_clear_evidence",
+  "scenario_description": "Straightforward theft case. Accused apprehended at scene with stolen property. Eyewitness identification, medical evidence for injury, clear chain of custody.",
+  "offence_section": "115(2)",
+  "offence_name": "Voluntarily causing grievous hurt",
+  "parties": [
+    {
+      "role": "STATE",
+      "name": "State (Synthetic)"
+    },
+    {
+      "role": "ACCUSED",
+      "name": "Amit Verma (Synthetic)",
+      "age": 25
+    },
+    {
+      "role": "COMPLAINANT",
+      "name": "Meena Verma (Synthetic)",
+      "age": 59
+    }
+  ]
+}

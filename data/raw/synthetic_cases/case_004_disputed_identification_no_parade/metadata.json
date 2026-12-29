@@ -1,0 +1,37 @@
+{
+  "_comment": "SYNTHETIC DATA — FOR DEVELOPMENT TESTING ONLY. NOT A REAL LEGAL RECORD.",
+  "case_number": "SYN/2024/004",
+  "title": "State vs. Deepak Singh — Disputed Identification (No TI Parade)",
+  "category": "NON_BAILABLE",
+  "stage": "INVESTIGATION",
+  "court_name": "Additional Sessions Court (Synthetic)",
+  "jurisdiction_state": "Delhi",
+  "incident_date": "2024-05-11",
+  "incident_location": "Lajpat Nagar (Synthetic)",
+  "applicable_acts": [
+    "BNS",
+    "BNSS",
+    "BSA"
+  ],
+  "is_synthetic": true,
+  "scenario_name": "disputed_identification_no_parade",
+  "scenario_description": "Complainant identifies accused in court but no test identification parade was conducted. Defence argues identification is unreliable.",
+  "offence_section": "303",
+  "offence_name": "Theft",
+  "parties": [
+    {
+      "role": "STATE",
+      "name": "State (Synthetic)"
+    },
+    {
+      "role": "ACCUSED",
+      "name": "Deepak Singh (Synthetic)",
+      "age": 22
+    },
+    {
+      "role": "COMPLAINANT",
+      "name": "Kavita Joshi (Synthetic)",
+      "age": 29
+    }
+  ]
+}

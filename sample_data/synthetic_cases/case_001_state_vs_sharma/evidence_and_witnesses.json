@@ -1,0 +1,142 @@
+{
+  "_comment": "SYNTHETIC DATA — FOR DEVELOPMENT TESTING ONLY. Not a real legal record.",
+  "case_number": "FIR/2024/DL/001-SYN",
+
+  "evidence_items": [
+    {
+      "evidence_ref": "Ex. P-1",
+      "category": "PHYSICAL",
+      "description": "Black leather handbag (Hidesign brand) allegedly snatched from the complainant.",
+      "source_description": "Recovered from the accused at the scene of arrest, 14 March 2024.",
+      "collected_by": "Constable Ramesh Singh (Synthetic)",
+      "collection_date": "2024-03-14",
+      "collection_location": "Junction of Arya Samaj Road and Bank Street, Karol Bagh (Synthetic)",
+      "procedural_status": "PRODUCED",
+      "party_relying": "PROSECUTION",
+      "supporting_arguments": "The complainant identified this bag as her property and it was found in the accused's possession at the time of arrest.",
+      "opposing_arguments": "Defence may argue the bag was not positively identified at the scene and that the complainant's identification is unreliable.",
+      "custody_events": [
+        {
+          "event_type": "COLLECTED",
+          "event_date": "2024-03-14T21:45:00",
+          "actor": "Constable Ramesh Singh (Synthetic)",
+          "to_custodian": "SI Prakash Kumar (Synthetic)",
+          "location": "Scene of arrest, Karol Bagh (Synthetic)",
+          "description": "Bag seized from the accused immediately upon apprehension.",
+          "reference_document": "Panchnama No. PKB-2024-001-SYN"
+        },
+        {
+          "event_type": "PRODUCED",
+          "event_date": "2024-03-15T10:00:00",
+          "actor": "SI Prakash Kumar (Synthetic)",
+          "from_custodian": "SI Prakash Kumar (Synthetic)",
+          "to_custodian": "Malkhana, Karol Bagh Police Station (Synthetic)",
+          "location": "Karol Bagh Police Station (Synthetic)",
+          "description": "Property deposited in malkhana pending court production.",
+          "reference_document": "Property Register Entry No. 42/2024 (Synthetic)"
+        }
+      ]
+    },
+    {
+      "evidence_ref": "Ex. P-2",
+      "category": "PHYSICAL",
+      "description": "Cash amounting to Rs. 7,300/- (seven thousand three hundred rupees) recovered from the accused at the time of arrest. Rs. 1,200/- of the total Rs. 8,500/- reported stolen was not recovered.",
+      "source_description": "Recovered from the accused's person at the scene of arrest, 14 March 2024.",
+      "collected_by": "Constable Deepak Yadav (Synthetic)",
+      "collection_date": "2024-03-14",
+      "collection_location": "Junction of Arya Samaj Road and Bank Street, Karol Bagh (Synthetic)",
+      "procedural_status": "PRODUCED",
+      "party_relying": "PROSECUTION",
+      "supporting_arguments": "Cash recovered was consistent with an amount close to that reported stolen by the complainant.",
+      "opposing_arguments": "Defence may note that Rs. 1,200/- was not recovered and that cash is fungible property not uniquely identifiable as the complainant's."
+    },
+    {
+      "evidence_ref": "Ex. P-3",
+      "category": "ELECTRONIC",
+      "description": "Samsung Galaxy A54 mobile phone (screen cracked) recovered from the accused. Complainant's alleged property.",
+      "source_description": "Recovered from the accused at the scene of arrest. IMEI verification pending.",
+      "collected_by": "Constable Ramesh Singh (Synthetic)",
+      "collection_date": "2024-03-14",
+      "collection_location": "Scene of arrest (Synthetic)",
+      "procedural_status": "PRODUCED",
+      "party_relying": "PROSECUTION",
+      "supporting_arguments": "The complainant identified this phone as her property. IMEI can be verified against service records.",
+      "opposing_arguments": "The screen is cracked and the phone was not definitively identified by IMEI at the time of arrest."
+    },
+    {
+      "evidence_ref": "Ex. P-4",
+      "category": "DOCUMENTARY",
+      "description": "Medical Certificate from Synthetic Government Hospital confirming right wrist sprain and left knee abrasion of complainant Meena Verma (Synthetic), dated 14 March 2024.",
+      "source_description": "Issued by Medical Officer, Synthetic Government Hospital, New Delhi.",
+      "collected_by": "SI Prakash Kumar (Synthetic)",
+      "collection_date": "2024-03-15",
+      "procedural_status": "PRODUCED",
+      "party_relying": "PROSECUTION",
+      "supporting_arguments": "Corroborates the complainant's account that she sustained injuries when pushed by the accused.",
+      "opposing_arguments": "Medical certificate does not establish cause — injuries may have been caused by a fall rather than by the accused's act."
+    }
+  ],
+
+  "witnesses": [
+    {
+      "name": "Meena Verma (Synthetic)",
+      "age": 42,
+      "role": "EYEWITNESS",
+      "party_alignment": "PROSECUTION",
+      "relationship_to_case": "Complainant. Alleged victim of the theft and grievous hurt.",
+      "is_protected": false,
+      "statements": [
+        {
+          "examination_type": "SECTION_161",
+          "statement_date": "2024-03-14",
+          "recorded_by": "SI Prakash Kumar (Synthetic)",
+          "statement_text": "On 14 March 2024 at about 9:30 PM I was walking home from the market near Bank Street. A man came from behind and grabbed my bag. I held on to the strap. The man pushed me hard. I fell and hurt my wrist and knee. I shouted for help. A bystander came and called the police. The man ran but was caught by constables nearby. I identified him at the scene. The man's name I later came to know is Rajesh Sharma. He had my bag when the police caught him."
+        },
+        {
+          "examination_type": "EXAMINATION_IN_CHIEF",
+          "statement_date": "2024-06-10",
+          "recorded_by": "Adv. Sunita Rao (Synthetic)",
+          "statement_text": "On the night of 14 March 2024 at approximately 9:15 PM I was returning home along Arya Samaj Road. Near the junction with Bank Street a person came from behind and snatched my handbag. I resisted and he pushed me violently causing me to fall. I suffered injury to my right wrist and my left knee was also hurt. I cried out loudly. Mr. Ashok Tiwari who was nearby helped me and informed the police. The accused was apprehended within minutes. I saw him clearly under the street light and I identified him. My bag, phone, and documents were in the bag."
+        }
+      ]
+    },
+    {
+      "name": "Ashok Tiwari (Synthetic)",
+      "age": 55,
+      "role": "EYEWITNESS",
+      "party_alignment": "PROSECUTION",
+      "relationship_to_case": "Bystander who witnessed part of the incident and assisted the complainant.",
+      "is_protected": false,
+      "statements": [
+        {
+          "examination_type": "SECTION_161",
+          "statement_date": "2024-03-14",
+          "recorded_by": "SI Prakash Kumar (Synthetic)",
+          "statement_text": "I was standing near the pan shop at the corner of Arya Samaj Road and Bank Street at around 9:30 PM on 14 March 2024. I heard a woman shouting. I turned and saw a man running away and a woman on the ground. I went to help the woman. She told me a man had snatched her bag and pushed her. I called the police. I did not see the accused clearly."
+        },
+        {
+          "examination_type": "EXAMINATION_IN_CHIEF",
+          "statement_date": "2024-06-10",
+          "recorded_by": "Adv. Sunita Rao (Synthetic)",
+          "statement_text": "I was at my friend's shop near Bank Street junction on the evening of 14 March 2024 at about 9:00 PM. I heard a lady scream. I looked and saw a man running and a lady sitting on the road. I ran to her. She said someone took her bag and pushed her down. I called out for police and two constables arrived quickly. I did not personally see the snatching happen."
+        }
+      ]
+    },
+    {
+      "name": "SI Prakash Kumar (Synthetic)",
+      "age": 38,
+      "role": "INVESTIGATING_OFFICER",
+      "party_alignment": "PROSECUTION",
+      "relationship_to_case": "Station House Officer who registered the FIR and investigated the case.",
+      "is_protected": false,
+      "statements": [
+        {
+          "examination_type": "EXAMINATION_IN_CHIEF",
+          "statement_date": "2024-06-10",
+          "recorded_by": "Adv. Sunita Rao (Synthetic)",
+          "statement_text": "I am posted at Karol Bagh Police Station as officiating SHO. On 14 March 2024 at 9:45 PM I received information about a snatching near Bank Street junction. I proceeded to the spot. Constables Ramesh Singh and Deepak Yadav had already apprehended the accused Rajesh Sharma. The complainant Meena Verma identified the accused at the spot. The handbag was recovered from the accused. Cash of Rs. 7,300/- and one mobile phone were also recovered. The complainant's Aadhaar and PAN card were in the bag. I registered the FIR at 10:15 PM. The accused was medically examined. Property was sealed under Panchnama No. PKB-2024-001-SYN."
+        }
+      ]
+    }
+  ]
+}

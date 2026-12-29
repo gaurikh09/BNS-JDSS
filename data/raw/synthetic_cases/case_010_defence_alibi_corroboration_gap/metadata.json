@@ -1,0 +1,37 @@
+{
+  "_comment": "SYNTHETIC DATA — FOR DEVELOPMENT TESTING ONLY. NOT A REAL LEGAL RECORD.",
+  "case_number": "SYN/2024/010",
+  "title": "State vs. Vikram Patel — Defence Alibi with Corroboration Gap",
+  "category": "NON_BAILABLE",
+  "stage": "INVESTIGATION",
+  "court_name": "Additional Sessions Court (Synthetic)",
+  "jurisdiction_state": "Delhi",
+  "incident_date": "2024-05-28",
+  "incident_location": "Connaught Place (Synthetic)",
+  "applicable_acts": [
+    "BNS",
+    "BNSS",
+    "BSA"
+  ],
+  "is_synthetic": true,
+  "scenario_name": "defence_alibi_corroboration_gap",
+  "scenario_description": "Defence claims the accused was at a different location. One alibi witness supports this but was not examined during investigation. Receipt evidence is available but not disclosed in time.",
+  "offence_section": "351",
+  "offence_name": "Criminal intimidation",
+  "parties": [
+    {
+      "role": "STATE",
+      "name": "State (Synthetic)"
+    },
+    {
+      "role": "ACCUSED",
+      "name": "Vikram Patel (Synthetic)",
+      "age": 34
+    },
+    {
+      "role": "COMPLAINANT",
+      "name": "Anita Desai (Synthetic)",
+      "age": 60
+    }
+  ]
+}

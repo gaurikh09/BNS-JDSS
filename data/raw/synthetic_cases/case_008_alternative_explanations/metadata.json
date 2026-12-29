@@ -1,0 +1,37 @@
+{
+  "_comment": "SYNTHETIC DATA — FOR DEVELOPMENT TESTING ONLY. NOT A REAL LEGAL RECORD.",
+  "case_number": "SYN/2024/008",
+  "title": "State vs. Amit Verma — Alternative Explanation of Events",
+  "category": "NON_BAILABLE",
+  "stage": "INVESTIGATION",
+  "court_name": "Additional Sessions Court (Synthetic)",
+  "jurisdiction_state": "Delhi",
+  "incident_date": "2024-09-17",
+  "incident_location": "Karol Bagh (Synthetic)",
+  "applicable_acts": [
+    "BNS",
+    "BNSS",
+    "BSA"
+  ],
+  "is_synthetic": true,
+  "scenario_name": "alternative_explanations",
+  "scenario_description": "Defence offers an alternative explanation: the accused was retrieving his own property mistakenly believed stolen. Both sides have plausible but unverified accounts.",
+  "offence_section": "309",
+  "offence_name": "Robbery",
+  "parties": [
+    {
+      "role": "STATE",
+      "name": "State (Synthetic)"
+    },
+    {
+      "role": "ACCUSED",
+      "name": "Amit Verma (Synthetic)",
+      "age": 23
+    },
+    {
+      "role": "COMPLAINANT",
+      "name": "Lakshmi Pillai (Synthetic)",
+      "age": 27
+    }
+  ]
+}
