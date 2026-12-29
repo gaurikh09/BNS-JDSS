@@ -1,0 +1,185 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f1b33">
+  <title>{% block title %}{% trans "BNS-JDSS" %}{% endblock %}</title>
+  <!-- Bootstrap 5 — local vendor copy (no CDN dependency) -->
+  <link rel="stylesheet" href="/static/vendor/bootstrap.min.css">
+  <!-- Bootstrap Icons — local vendor copy -->
+  <link rel="stylesheet" href="/static/vendor/bootstrap-icons.min.css">
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="/static/css/bns-jdss.css?v={{ asset_version }}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="app-body {% block body_class %}{% endblock %}">
+
+  <a class="skip-link" href="#main-content">{% trans "Skip to content" %}</a>
+
+  {% block sidebar %}
+  <!-- ── Sidebar ─────────────────────────────────────────────────── -->
+  <aside class="app-sidebar" id="app-sidebar" aria-label="{% trans 'Primary' %}">
+    <a class="sidebar-brand" href="/app/">
+      <span class="brand-mark"><i class="bi bi-bank2"></i></span>
+      <span class="brand-text">
+        <span class="brand-name">{% trans "BNS-JDSS" %}</span>
+        <span class="brand-sub">{% trans "Decision Support" %}</span>
+      </span>
+    </a>
+
+    <button type="button" class="sidebar-close" id="sidebar-close" aria-label="{% trans 'Close navigation' %}"><i class="bi bi-x-lg"></i></button>
+
+    <nav class="sidebar-nav" id="nav-links">
+      <div class="nav-group">
+        <div class="nav-group-label">{% trans "Workspace" %}</div>
+        <ul class="nav flex-column">
+          <li class="nav-item">
+            <a class="nav-link" href="/app/"><i class="bi bi-grid-1x2"></i><span>{% trans "Dashboard" %}</span></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/app/cases/"><i class="bi bi-folder2-open"></i><span>{% trans "Cases" %}</span></a>
+          </li>
+          <li class="nav-item nav-item-upload" style="display:none">
+            <a class="nav-link" href="/app/documents/"><i class="bi bi-file-earmark-text"></i><span>{% trans "Documents" %}</span></a>
+          </li>
+          <li class="nav-item nav-item-upload" style="display:none">
+            <a class="nav-link" href="/app/evidence/"><i class="bi bi-shield-check"></i><span>{% trans "Evidence" %}</span></a>
+          </li>
+          <li class="nav-item nav-item-upload" style="display:none">
+            <a class="nav-link" href="/app/witnesses/"><i class="bi bi-person-lines-fill"></i><span>{% trans "Witnesses" %}</span></a>
+          </li>
+          <li class="nav-item nav-item-upload" style="display:none">
+            <a class="nav-link" href="/app/submissions/"><i class="bi bi-chat-square-text"></i><span>{% trans "Submissions" %}</span></a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-label">{% trans "Analysis" %}</div>
+        <ul class="nav flex-column">
+          <li class="nav-item">
+            <a class="nav-link" href="/app/legal-search/"><i class="bi bi-search"></i><span>{% trans "Legal Sources" %}</span></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/app/analysis/"><i class="bi bi-cpu"></i><span>{% trans "Analysis" %}</span></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/app/reports/"><i class="bi bi-file-richtext"></i><span>{% trans "Reports" %}</span></a>
+          </li>
+          <li class="nav-item nav-item-reviewer" style="display:none">
+            <a class="nav-link" href="/app/review/"><i class="bi bi-check2-square"></i><span>{% trans "Review" %}</span></a>
+          </li>
+          <li class="nav-item nav-item-reviewer" style="display:none">
+            <a class="nav-link" href="/hindi-review/"><i class="bi bi-translate"></i><span>{% trans "Hindi review" %}</span></a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-label">{% trans "Data &amp; admin" %}</div>
+        <ul class="nav flex-column">
+          <li class="nav-item">
+            <a class="nav-link" href="/app/datasets/"><i class="bi bi-database"></i><span>{% trans "Datasets" %}</span></a>
+          </li>
+          <li class="nav-item nav-item-admin" style="display:none">
+            <a class="nav-link" href="/app/audit/"><i class="bi bi-clock-history"></i><span>{% trans "Audit" %}</span></a>
+          </li>
+          <li class="nav-item nav-item-admin" style="display:none">
+            <a class="nav-link" href="/app/admin-config/"><i class="bi bi-gear"></i><span>{% trans "Config" %}</span></a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-foot">
+      <i class="bi bi-mortarboard me-1"></i>{% trans "Educational research prototype" %}
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  {% endblock %}
+
+  <div class="app-main">
+
+    {% block topbar %}
+    <!-- ── Top bar ─────────────────────────────────────────────────── -->
+    <header class="app-topbar">
+      <button type="button" class="sidebar-toggle" id="sidebar-toggle"
+              aria-label="{% trans 'Toggle navigation' %}" aria-controls="app-sidebar" aria-expanded="false">
+        <i class="bi bi-list"></i>
+      </button>
+
+      <div id="disclaimer-banner" class="ai-notice" role="note">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        <span class="ai-notice-text"><strong>{% trans "AI-generated decision support" %}</strong><span class="d-none d-xl-inline"> {% trans "· not a judicial order" %}</span></span>
+        <span class="ai-notice-full">{% trans "AI-GENERATED DECISION SUPPORT — NOT A JUDICIAL ORDER — Educational Research Prototype" %}</span>
+        <button type="button" class="ai-notice-close"
+                onclick="document.getElementById('disclaimer-banner').style.display='none'"
+                aria-label="{% trans 'Dismiss notice' %}"><i class="bi bi-x-lg"></i></button>
+      </div>
+
+      <div class="topbar-spacer"></div>
+      {% include "frontend/_lang_toggle.html" %}
+
+      <ul class="topbar-user list-unstyled mb-0">
+        <li class="dropdown d-none" id="nav-user-menu">
+          <a class="user-chip dropdown-toggle" href="#" id="userDropdown"
+             data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="user-avatar"><i class="bi bi-person-fill"></i></span>
+            <span class="user-meta">
+              <span id="nav-username" class="user-name">{% trans "User" %}</span>
+              <span id="nav-role-badge" class="user-role"></span>
+            </span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+            <li><a class="dropdown-item" href="/app/profile/"><i class="bi bi-person me-2"></i>{% trans "Profile" %}</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="#" id="btn-logout">
+              <i class="bi bi-box-arrow-right me-2"></i>{% trans "Logout" %}</a></li>
+          </ul>
+        </li>
+        <li class="d-none" id="nav-login-link">
+          <a class="btn btn-outline-primary btn-sm" href="/app/login/"><i class="bi bi-box-arrow-in-right me-1"></i>{% trans "Login" %}</a>
+        </li>
+      </ul>
+    </header>
+    {% endblock %}
+
+    <!-- ── Main content ────────────────────────────────────────────── -->
+    <main class="app-content" id="main-content">
+      {% block page_wrap_open %}<div class="content-inner">{% endblock %}
+
+        <!-- Page-level alert area -->
+        <div id="page-alert" class="d-none alert alert-dismissible fade show" role="alert">
+          <span id="page-alert-msg"></span>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{% trans 'Close' %}"></button>
+        </div>
+
+        {% block content %}{% endblock %}
+
+      {% block page_wrap_close %}</div>{% endblock %}
+    </main>
+
+    <!-- ── Footer ──────────────────────────────────────────────────── -->
+    <footer class="app-footer">
+      <span>
+        {% trans "BNS-JDSS — Bharatiya Nyaya Sanhita Judicial Decision Support System &nbsp;|&nbsp; Educational Research Prototype" %}
+      </span>
+      <span>
+        {% trans "All AI outputs require review by a qualified legal professional. &nbsp;|&nbsp; Not for use in actual legal proceedings." %}
+      </span>
+    </footer>
+  </div>
+
+  <!-- Bootstrap 5 JS bundle — local vendor copy (no CDN dependency) -->
+  <script src="/static/vendor/bootstrap.bundle.min.js"></script>
+  <!-- Core API client -->
+  <script src="{% url 'javascript-catalog' %}"></script>
+  <script src="/static/js/api.js?v={{ asset_version }}"></script>
+  <!-- Navigation initialisation -->
+  <script src="/static/js/nav.js?v={{ asset_version }}"></script>
+  <script src="/static/js/i18n.js?v={{ asset_version }}"></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

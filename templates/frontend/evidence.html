@@ -1,0 +1,254 @@
+{% extends "frontend/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Evidence Register — BNS-JDSS" %}{% endblock %}
+{% block content %}
+<div class="page-header d-flex justify-content-between align-items-center">
+  <h4 class="mb-0"><i class="bi bi-shield-check me-2"></i>{% trans "Evidence Register" %}</h4>
+  <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal-add-ev">
+    <i class="bi bi-plus-circle me-1"></i>{% trans "Register Evidence" %}
+  </button>
+</div>
+
+<div class="row g-2 mb-3">
+  <div class="col-sm-5 col-md-4">
+    <select class="form-select form-select-sm" id="ev-case-sel">
+      <option value="">{% trans "— Select case —" %}</option>
+    </select>
+  </div>
+  <div class="col-sm-3 col-md-2">
+    <select class="form-select form-select-sm" id="ev-cat-sel">
+      <option value="">{% trans "All categories" %}</option>
+      <option value="PHYSICAL">{% trans "Physical" %}</option>
+      <option value="DOCUMENTARY">{% trans "Documentary" %}</option>
+      <option value="ELECTRONIC">{% trans "Electronic" %}</option>
+      <option value="FORENSIC">{% trans "Forensic" %}</option>
+      <option value="TESTIMONY">{% trans "Testimony" %}</option>
+      <option value="EXPERT">{% trans "Expert" %}</option>
+    </select>
+  </div>
+</div>
+
+<div class="alert alert-warning small py-2">
+  <i class="bi bi-exclamation-triangle me-1"></i>
+  <strong>{% trans "Notice:" %}</strong> {% trans "The AI does not determine authenticity, admissibility, or conclusiveness of any evidence. All such determinations require a human court finding." %}
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle small mb-0">
+        <thead class="table-light">
+          <tr><th>{% trans "Ref" %}</th><th>{% trans "Category" %}</th><th>{% trans "Description" %}</th>
+              <th>{% trans "Party" %}</th><th>{% trans "Procedural Status" %}</th><th>{% trans "Review" %}</th><th></th></tr>
+        </thead>
+        <tbody id="ev-tbody">
+          <tr><td colspan="7" class="text-center py-4 text-muted">{% trans "Select a case to view evidence." %}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Add Evidence Modal -->
+<div class="modal fade" id="modal-add-ev" tabindex="-1">
+  <div class="modal-dialog modal-lg"><div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title">{% trans "Register Evidence Item" %}</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+    </div>
+    <div class="modal-body">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label small">{% trans "Case" %} <span class="text-danger">*</span></label>
+          <select class="form-select form-select-sm" id="ev-form-case"></select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small">{% trans "Evidence Ref" %} <span class="text-danger">*</span></label>
+          <input type="text" class="form-control form-control-sm" id="ev-ref" placeholder="{% trans 'Ex. P-1' %}">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small">{% trans "Category" %}</label>
+          <select class="form-select form-select-sm" id="ev-cat">
+            <option value="PHYSICAL">{% trans "Physical" %}</option>
+            <option value="DOCUMENTARY">{% trans "Documentary" %}</option>
+            <option value="ELECTRONIC">{% trans "Electronic" %}</option>
+            <option value="FORENSIC">{% trans "Forensic" %}</option>
+            <option value="TESTIMONY">{% trans "Testimony" %}</option>
+            <option value="EXPERT">{% trans "Expert" %}</option>
+          </select>
+        </div>
+        <div class="col-12">
+          <label class="form-label small">{% trans "Description" %} <span class="text-danger">*</span></label>
+          <textarea class="form-control form-control-sm" id="ev-desc" rows="2"></textarea>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label small">{% trans "Party Relying" %}</label>
+          <select class="form-select form-select-sm" id="ev-party">
+            <option value="UNDETERMINED">{% trans "Not Determined" %}</option>
+            <option value="PROSECUTION">{% trans "Prosecution" %}</option>
+            <option value="DEFENCE">{% trans "Defence" %}</option>
+            <option value="BOTH">{% trans "Both" %}</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small">{% trans "Collected By" %}</label>
+          <input type="text" class="form-control form-control-sm" id="ev-collected-by">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small">{% trans "Collection Date" %}</label>
+          <input type="date" class="form-control form-control-sm" id="ev-date">
+        </div>
+        <div class="col-12">
+          <label class="form-label small">{% trans "Source / Provenance" %}</label>
+          <input type="text" class="form-control form-control-sm" id="ev-source">
+        </div>
+      </div>
+      <div id="ev-error" class="alert alert-danger d-none mt-2 py-2 small"></div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+      <button type="button" class="btn btn-primary btn-sm" id="btn-save-ev">{% trans "Register" %}</button>
+    </div>
+  </div></div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+'use strict';
+if (!Auth.isLoggedIn()) window.location.href = '/app/login/';
+
+async function loadCases() {
+  try {
+    const data  = await API.get('/api/cases/');
+    const cases = data.results ?? data;
+    if (!cases.length) {
+      showAlert('No cases found. Register a case first.', 'warning');
+      return;
+    }
+    const opts  = cases.map(c =>
+      `<option value="${c.id}">${escHtml(c.case_number)} — ${escHtml(c.title.slice(0,40))}</option>`
+    ).join('');
+    document.getElementById('ev-case-sel').innerHTML = '<option value="">— Select case —</option>' + opts;
+    document.getElementById('ev-form-case').innerHTML = '<option value="">— Select case —</option>' + opts;
+
+    // Pre-select from query string in BOTH the filter and the form
+    const qs  = new URLSearchParams(window.location.search);
+    const cid = qs.get('case');
+    if (cid) {
+      document.getElementById('ev-case-sel').value  = cid;
+      document.getElementById('ev-form-case').value = cid;
+      loadEvidence(cid);
+    }
+  } catch(err) {
+    showAlert('Could not load cases: ' + err.message);
+  }
+}
+
+async function loadEvidence(caseId) {
+  if (!caseId) return;
+  const cat = document.getElementById('ev-cat-sel').value;
+  const url = `/api/evidence/?case=${caseId}${cat ? '&category='+cat : ''}`;
+  try {
+    const data = await API.get(url);
+    const items = data.results ?? data;
+    const PROC = { UPLOADED:'secondary', DISCLOSED:'info', PRODUCED:'primary',
+                   CHALLENGED:'warning', ADMITTED:'success', REJECTED:'danger', MARKED:'dark' };
+    const tbody = document.getElementById('ev-tbody');
+    if (!items.length) {
+      tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-3">No evidence items registered.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = items.map(e => `
+      <tr>
+        <td class="fw-semibold">${escHtml(e.evidence_ref)}</td>
+        <td><span class="badge bg-light text-dark border small">${escHtml(e.category_display||e.category)}</span></td>
+        <td class="text-truncate" style="max-width:200px">${escHtml(e.description)}</td>
+        <td><span class="badge bg-secondary small">${escHtml(e.party_relying_display||e.party_relying)}</span></td>
+        <td><span class="badge bg-${PROC[e.procedural_status]||'secondary'} small">
+          ${escHtml(e.procedural_status_display||e.procedural_status)}</span></td>
+        <td>${statusBadge(e.review_status, {
+          PENDING:{label:'Pending',cls:'secondary'},
+          REVIEWED:{label:'Reviewed',cls:'success'},
+          FLAGGED:{label:'Flagged',cls:'warning'}})}</td>
+        <td><a href="/app/evidence/${e.id}/" class="btn btn-xs btn-outline-secondary btn-sm py-0">
+          <i class="bi bi-eye"></i></a></td>
+      </tr>`).join('');
+  } catch(err) { showAlert(err.message); }
+}
+
+document.getElementById('ev-case-sel').addEventListener('change', function() { loadEvidence(this.value); });
+document.getElementById('ev-cat-sel').addEventListener('change', function() {
+  loadEvidence(document.getElementById('ev-case-sel').value); });
+
+document.getElementById('btn-save-ev').addEventListener('click', async () => {
+  const errEl = document.getElementById('ev-error');
+  errEl.classList.add('d-none');
+
+  // Sync: if filter selector has a case but form selector is empty, use it
+  const filterCase = document.getElementById('ev-case-sel').value;
+  if (!document.getElementById('ev-form-case').value && filterCase) {
+    document.getElementById('ev-form-case').value = filterCase;
+  }
+
+  const payload = {
+    case:              document.getElementById('ev-form-case').value,
+    evidence_ref:      document.getElementById('ev-ref').value.trim(),
+    category:          document.getElementById('ev-cat').value,
+    description:       document.getElementById('ev-desc').value.trim(),
+    party_relying:     document.getElementById('ev-party').value,
+    collected_by:      document.getElementById('ev-collected-by').value.trim(),
+    collection_date:   document.getElementById('ev-date').value || null,
+    source_description:document.getElementById('ev-source').value.trim(),
+  };
+  if (!payload.case) {
+    errEl.textContent = 'Please select a case.';
+    errEl.classList.remove('d-none');
+    return;
+  }
+  if (!payload.evidence_ref) {
+    errEl.textContent = 'Evidence reference is required (e.g. P-1).';
+    errEl.classList.remove('d-none');
+    return;
+  }
+  if (!payload.description) {
+    errEl.textContent = 'Description is required.';
+    errEl.classList.remove('d-none');
+    return;
+  }
+  const btn = document.getElementById('btn-save-ev');
+  btn.disabled = true;
+  btn.textContent = 'Saving…';
+  try {
+    await API.post('/api/evidence/', payload);
+    bootstrap.Modal.getInstance(document.getElementById('modal-add-ev')).hide();
+    // Clear form fields
+    ['ev-ref','ev-desc','ev-collected-by','ev-source'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    document.getElementById('ev-date').value   = '';
+    document.getElementById('ev-party').value  = 'UNDETERMINED';
+    document.getElementById('ev-cat').value    = 'PHYSICAL';
+    showAlert('Evidence registered successfully.', 'success');
+    // Sync list selector with form selector and reload
+    document.getElementById('ev-case-sel').value = payload.case;
+    loadEvidence(payload.case);
+  } catch(err) {
+    errEl.textContent = err.message;
+    errEl.classList.remove('d-none');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Register';
+  }
+});
+
+loadCases();
+
+// When modal opens, sync case selector from filter dropdown
+document.getElementById('modal-add-ev').addEventListener('show.bs.modal', () => {
+  const filterCase = document.getElementById('ev-case-sel').value;
+  if (filterCase) document.getElementById('ev-form-case').value = filterCase;
+  document.getElementById('ev-error').classList.add('d-none');
+});
+</script>
+{% endblock %}

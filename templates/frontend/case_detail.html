@@ -1,0 +1,564 @@
+{% extends "frontend/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Case Detail — BNS-JDSS" %}{% endblock %}
+{% block content %}
+<div id="case-header" class="page-header">
+  <nav aria-label="{% trans 'breadcrumb' %}"><ol class="breadcrumb small mb-1">
+    <li class="breadcrumb-item"><a href="/app/cases/">{% trans "Cases" %}</a></li>
+    <li class="breadcrumb-item active" id="bc-case-num">…</li>
+  </ol></nav>
+  <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <div>
+      <h4 class="mb-0" id="case-title-h">{% trans "Loading…" %}</h4>
+      <span id="case-stage-badge"></span>
+      <span id="case-cat-badge" class="ms-1"></span>
+      <span id="case-synth-badge" class="ms-1"></span>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+      <button type="button" id="btn-upload-doc" class="btn btn-sm btn-outline-secondary d-none"
+              data-bs-toggle="modal" data-bs-target="#modal-upload-doc">
+        <i class="bi bi-upload me-1"></i>{% trans "Upload Doc" %}
+      </button>
+      <button type="button" id="btn-run-analysis" class="btn btn-sm btn-outline-primary">
+        <i class="bi bi-cpu me-1"></i>{% trans "Run Analysis" %}
+      </button>
+      <button type="button" id="btn-gen-report" class="btn btn-sm btn-primary">
+        <i class="bi bi-file-richtext me-1"></i>{% trans "Generate Report" %}
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Tabs -->
+<ul class="nav nav-tabs mb-4" id="case-tabs" role="tablist">
+  <li class="nav-item" role="presentation">
+    <button class="nav-link active" id="tab-overview-btn" data-bs-toggle="tab"
+            data-bs-target="#tab-overview" type="button" role="tab"
+            aria-controls="tab-overview" aria-selected="true">{% trans "Overview" %}</button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" id="tab-timeline-btn" data-bs-toggle="tab"
+            data-bs-target="#tab-timeline" type="button" role="tab"
+            aria-controls="tab-timeline" aria-selected="false">{% trans "Timeline" %}</button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" id="tab-documents-btn" data-bs-toggle="tab"
+            data-bs-target="#tab-documents" type="button" role="tab"
+            aria-controls="tab-documents" aria-selected="false">{% trans "Documents" %}</button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" id="tab-parties-btn" data-bs-toggle="tab"
+            data-bs-target="#tab-parties" type="button" role="tab"
+            aria-controls="tab-parties" aria-selected="false">{% trans "Parties" %}</button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" id="tab-issues-btn" data-bs-toggle="tab"
+            data-bs-target="#tab-issues" type="button" role="tab"
+            aria-controls="tab-issues" aria-selected="false">{% trans "Disputed Issues" %}</button>
+  </li>
+</ul>
+
+<div class="tab-content">
+
+  <!-- Overview -->
+  <div class="tab-pane fade show active" id="tab-overview">
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+          <div class="card-header bg-white fw-semibold small">{% trans "Case Information" %}</div>
+          <div class="card-body small" id="case-info-block">{% trans "Loading…" %}</div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+          <div class="card-header bg-white fw-semibold small">{% trans "Incident Summary" %}</div>
+          <div class="card-body small" id="case-incident-block">{% trans "Loading…" %}</div>
+        </div>
+      </div>
+      <div class="col-12">
+        <div class="card shadow-sm">
+          <div class="card-header bg-white fw-semibold small">{% trans "Counsel on this case" %}</div>
+          <div class="card-body small">
+            <p class="text-muted mb-2">{% trans "Assigned prosecution / defence accounts can see this case and upload documents and submissions to it." %}</p>
+            <div id="counsel-list" class="mb-2">{% trans "Loading…" %}</div>
+            <div class="d-flex gap-2 d-none" id="counsel-add">
+              <input class="form-control form-control-sm w-auto" id="counsel-username" placeholder="{% trans 'username, e.g. defence' %}">
+              <button type="button" class="btn btn-sm btn-outline-primary" id="btn-counsel-add">
+                <i class="bi bi-person-plus me-1"></i>{% trans "Assign" %}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12">
+        <style>.sec-chip{font-size:.82rem;padding:.15rem .5rem;margin:.15rem 0;border-left:3px solid #dee2e6;text-transform:none;letter-spacing:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sec-chip.sec-shared{background:#fff3cd;border-left-color:#ffc107}</style>
+        <div class="card shadow-sm" id="similar-cases-card">
+          <div class="card-header bg-white fw-semibold small d-flex justify-content-between align-items-center">
+            <span><i class="bi bi-diagram-3 me-1"></i>{% trans "Similar cases" %}</span>
+            <span class="text-muted fw-normal" id="similar-meta"></span>
+          </div>
+          <div class="card-body small">
+            <p class="text-muted mb-2">{% trans "Cases with similar facts, ranked by embedding similarity (the same bge-m3 model as section search). Only cases you are allowed to view are listed." %}</p>
+            <div id="similar-list">{% trans "Loading…" %}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Timeline -->
+  <div class="tab-pane fade" id="tab-timeline">
+    <div class="d-flex justify-content-between flex-wrap gap-2 mb-3">
+      <span class="fw-semibold small">{% trans "Procedural Events" %}</span>
+      <div class="d-flex gap-2 flex-wrap">
+        <a class="btn btn-sm btn-outline-primary" id="btn-evidence-timeline" href="#">
+          <i class="bi bi-clock-history me-1"></i>{% trans "Evidence timeline and contradiction graph" %}
+        </a>
+        <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal"
+                data-bs-target="#modal-add-event">
+          <i class="bi bi-plus me-1"></i>{% trans "Record Event" %}
+        </button>
+      </div>
+    </div>
+    <div class="timeline" id="timeline-block">
+      <p class="text-muted small">{% trans "Loading…" %}</p>
+    </div>
+  </div>
+
+  <!-- Documents -->
+  <div class="tab-pane fade" id="tab-documents">
+    <div class="d-flex justify-content-between mb-3">
+      <span class="fw-semibold small">{% trans "Uploaded Documents" %}</span>
+      <button type="button" id="tab-upload-link"
+              class="btn btn-sm btn-outline-primary d-none"
+              data-bs-toggle="modal" data-bs-target="#modal-upload-doc">
+        <i class="bi bi-upload me-1"></i>{% trans "Upload Document" %}
+      </button>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle small mb-0">
+        <thead class="table-light">
+          <tr><th>{% trans "Type" %}</th><th>{% trans "Filename" %}</th><th>{% trans "Pages" %}</th>
+              <th>{% trans "Extraction" %}</th><th>{% trans "Uploaded" %}</th><th></th></tr>
+        </thead>
+        <tbody id="docs-tbody">
+          <tr><td colspan="6" class="text-center text-muted py-3">{% trans "Loading…" %}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Parties -->
+  <div class="tab-pane fade" id="tab-parties">
+    <div class="row g-3" id="parties-block">
+      <p class="text-muted small">{% trans "Loading…" %}</p>
+    </div>
+  </div>
+
+  <!-- Disputed Issues -->
+  <div class="tab-pane fade" id="tab-issues">
+    <div id="issues-block">
+      <p class="text-muted small">{% trans "Loading…" %}</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- Quick-action floating bar (shown after case loads) -->
+<div id="case-quick-actions" class="d-none mt-4">
+  <div class="card shadow-sm border-0 bg-light">
+    <div class="card-body py-2 px-3 d-flex gap-2 flex-wrap align-items-center">
+      <span class="small fw-semibold text-muted me-2">{% trans "Quick Add:" %}</span>
+      <button class="btn btn-sm btn-outline-secondary"
+              data-bs-toggle="modal" data-bs-target="#modal-upload-doc">
+        <i class="bi bi-upload me-1"></i>{% trans "Upload Document" %}
+      </button>
+      <a id="qa-evidence-link" href="/app/evidence/" class="btn btn-sm btn-outline-secondary">
+        <i class="bi bi-shield-check me-1"></i>{% trans "Register Evidence" %}
+      </a>
+      <a id="qa-witness-link" href="/app/witnesses/" class="btn btn-sm btn-outline-secondary">
+        <i class="bi bi-person-lines-fill me-1"></i>{% trans "Register Witness" %}
+      </a>
+      <a id="qa-submission-link" href="/app/submissions/" class="btn btn-sm btn-outline-secondary">
+        <i class="bi bi-chat-square-text me-1"></i>{% trans "File Submission" %}
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Inline Upload Document Modal -->
+<div class="modal fade" id="modal-upload-doc" tabindex="-1">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title"><i class="bi bi-upload me-2"></i>{% trans "Upload Document" %}</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+    </div>
+    <div class="modal-body">
+      <div class="alert alert-info small py-2 mb-3">
+        {% trans "Supported: PDF, DOCX, DOC, TXT &nbsp;|&nbsp; Max 50 MB" %}
+      </div>
+      <div class="mb-3">
+        <label class="form-label small fw-semibold">{% trans "Document Type" %}</label>
+        <select class="form-select form-select-sm" id="cd-upload-type">
+          <option value="OTHER">{% trans "Other" %}</option>
+          <option value="FIR">{% trans "FIR" %}</option>
+          <option value="COMPLAINT">{% trans "Complaint" %}</option>
+          <option value="POLICE_REPORT">{% trans "Police Report / Charge Sheet" %}</option>
+          <option value="PETITION">{% trans "Petition / Written Submission" %}</option>
+          <option value="WITNESS_STATEMENT">{% trans "Witness Statement" %}</option>
+          <option value="COURT_ORDER">{% trans "Court Order / Judgment" %}</option>
+          <option value="DOCUMENTARY_EVIDENCE">{% trans "Documentary Evidence" %}</option>
+          <option value="FORENSIC_REPORT">{% trans "Forensic Report" %}</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label small fw-semibold">{% trans "Title" %} <span class="text-muted fw-normal">{% trans "(optional)" %}</span></label>
+        <input type="text" class="form-control form-control-sm" id="cd-upload-title"
+               placeholder="{% trans 'e.g. FIR No. 123/2024' %}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label small fw-semibold">{% trans "File" %} <span class="text-danger">*</span></label>
+        <input type="file" class="form-control form-control-sm" id="cd-upload-file"
+               accept=".pdf,.docx,.doc,.txt" required>
+      </div>
+      <div class="progress d-none mb-2" id="cd-upload-progress">
+        <div class="progress-bar progress-bar-striped progress-bar-animated"
+             style="width:100%">{% trans "Uploading &amp; extracting text…" %}</div>
+      </div>
+      <div id="cd-upload-error" class="alert alert-danger d-none py-2 small"></div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+      <button type="button" class="btn btn-primary btn-sm" id="btn-cd-do-upload">
+        <i class="bi bi-upload me-1"></i>{% trans "Upload &amp; Extract" %}
+      </button>
+    </div>
+  </div></div>
+</div>
+
+<!-- Add Event Modal -->
+<div class="modal fade" id="modal-add-event" tabindex="-1">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title">{% trans "Record Procedural Event" %}</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+    </div>
+    <div class="modal-body">
+      <div class="mb-3">
+        <label class="form-label small fw-semibold">{% trans "Event Date" %} <span class="text-danger">*</span></label>
+        <input type="date" class="form-control form-control-sm" id="evt-date">
+      </div>
+      <div class="mb-3">
+        <label class="form-label small fw-semibold">{% trans "Event Type" %}</label>
+        <input type="text" class="form-control form-control-sm" id="evt-type"
+               placeholder="{% trans 'e.g. Bail Application, Charge Framed' %}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label small fw-semibold">{% trans "Description" %}</label>
+        <textarea class="form-control form-control-sm" id="evt-desc" rows="3"></textarea>
+      </div>
+      <div class="mb-3">
+        <label class="form-label small fw-semibold">{% trans "Stage After This Event" %}</label>
+        <select class="form-select form-select-sm" id="evt-stage-after">
+          <option value="">{% trans "— No stage change —" %}</option>
+          <option value="INVESTIGATION">{% trans "Investigation" %}</option>
+          <option value="CHARGE_SHEET_FILED">{% trans "Charge Sheet Filed" %}</option>
+          <option value="BAIL_HEARING">{% trans "Bail Hearing" %}</option>
+          <option value="CHARGE_FRAMING">{% trans "Charge Framing" %}</option>
+          <option value="TRIAL">{% trans "Trial" %}</option>
+          <option value="JUDGMENT">{% trans "Judgment" %}</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+      <button type="button" class="btn btn-primary btn-sm" id="btn-save-event">{% trans "Save Event" %}</button>
+    </div>
+  </div></div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+'use strict';
+if (!Auth.isLoggedIn()) window.location.href = '/app/login/';
+
+// Explicitly initialise Bootstrap tabs
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('#case-tabs button[data-bs-toggle="tab"]').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      var tab = new bootstrap.Tab(btn);
+      tab.show();
+    });
+  });
+});
+
+const caseId = window.location.pathname.split('/').filter(Boolean)[2];
+let caseData = null;
+
+async function loadCase() {
+  try {
+    caseData = await API.get(`/api/cases/${caseId}/`);
+    renderHeader();
+    renderOverview();
+    renderTimeline(caseData.events || []);
+    renderParties(caseData.parties || []);
+    renderIssues(caseData.disputed_issues || []);
+    await loadDocuments();
+  } catch(err) { showAlert(err.message); }
+}
+
+function renderHeader() {
+  document.getElementById('bc-case-num').textContent = caseData.case_number;
+  document.getElementById('case-title-h').textContent = caseData.title;
+  document.getElementById('case-stage-badge').innerHTML = statusBadge(caseData.stage, STAGE_MAP);
+  document.getElementById('case-cat-badge').innerHTML =
+    `<span class="badge bg-secondary">${escHtml(caseData.category_display||caseData.category)}</span>`;
+  if (caseData.is_synthetic)
+    document.getElementById('case-synth-badge').innerHTML =
+      '<span class="badge badge-synthetic">Demo</span>';
+
+  const user = Auth.getUser();
+  if (user && ['ADMIN','PROSECUTION','DEFENCE'].includes(user.role)) {
+    document.getElementById('btn-upload-doc').classList.remove('d-none');
+    document.getElementById('tab-upload-link').classList.remove('d-none');
+  }
+  // Show quick-actions bar with case-prefilled links
+  document.getElementById('case-quick-actions').classList.remove('d-none');
+  document.getElementById('qa-evidence-link').href   = `/app/evidence/?case=${caseId}`;
+  document.getElementById('qa-witness-link').href    = `/app/witnesses/?case=${caseId}`;
+  document.getElementById('qa-submission-link').href = `/app/submissions/?case=${caseId}`;
+
+  document.getElementById('btn-run-analysis').onclick = () => {
+    window.location.href = `/app/analysis/?case=${caseId}`;
+  };
+  document.getElementById('btn-gen-report').onclick = () => {
+    window.location.href = `/app/reports/?case=${caseId}`;
+  };
+  document.title = `${caseData.case_number} — BNS-JDSS`;
+}
+
+function renderOverview() {
+  document.getElementById('case-info-block').innerHTML = `
+    <table class="table table-borderless table-sm mb-0">
+      <tr><td class="text-muted w-40">Case No.</td><td>${escHtml(caseData.case_number)}</td></tr>
+      <tr><td class="text-muted">Court</td><td>${escHtml(caseData.court_name||'—')}</td></tr>
+      <tr><td class="text-muted">District</td><td>${escHtml(caseData.jurisdiction_district||'—')}</td></tr>
+      <tr><td class="text-muted">State</td><td>${escHtml(caseData.jurisdiction_state||'—')}</td></tr>
+      <tr><td class="text-muted">Incident date</td><td>${fmtDate(caseData.incident_date)}</td></tr>
+      <tr><td class="text-muted">Acts</td><td>${(caseData.applicable_acts||[]).map(a=>`<span class="badge bg-light text-dark border">${a}</span>`).join(' ')}</td></tr>
+      <tr><td class="text-muted">Created</td><td>${fmtDate(caseData.created_at)}</td></tr>
+    </table>`;
+  document.getElementById('case-incident-block').innerHTML =
+    `<p>${escHtml(caseData.incident_location||'')}</p>
+     <p>${escHtml(caseData.incident_summary||'No summary recorded.')}</p>
+     ${caseData.legal_version_note ? `<p class="text-muted small">${escHtml(caseData.legal_version_note)}</p>` : ''}`;
+}
+
+function renderTimeline(events) {
+  const el = document.getElementById('timeline-block');
+  if (!events.length) { el.innerHTML = '<p class="text-muted small">No events recorded.</p>'; return; }
+  el.innerHTML = events.map(ev => `
+    <div class="timeline-item small">
+      <strong>${fmtDate(ev.event_date)}</strong> —
+      <span class="fw-semibold">${escHtml(ev.event_type)}</span>
+      ${ev.stage_after ? statusBadge(ev.stage_after, STAGE_MAP) : ''}
+      <p class="text-muted mb-0 mt-1">${escHtml(ev.description)}</p>
+    </div>`).join('');
+}
+
+function renderParties(parties) {
+  const el = document.getElementById('parties-block');
+  if (!parties.length) { el.innerHTML = '<p class="col text-muted small">No parties recorded.</p>'; return; }
+  const ROLE_ICON = { ACCUSED:'person-x', COMPLAINANT:'person-exclamation',
+    VICTIM:'heart-pulse', STATE:'bank', OTHER:'person' };
+  el.innerHTML = parties.map(p => `
+    <div class="col-md-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body small">
+          <h6 class="card-title">
+            <i class="bi bi-${ROLE_ICON[p.role]||'person'} me-2 text-primary"></i>${escHtml(p.name)}
+          </h6>
+          <span class="badge bg-secondary mb-2">${escHtml(p.role_display||p.role)}</span>
+          ${p.alias ? `<p class="text-muted mb-1">Also known as: ${escHtml(p.alias)}</p>`:''}
+          ${p.representative_name ? `<p class="mb-0 text-muted">Counsel: ${escHtml(p.representative_name)}</p>`:''}
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function renderIssues(issues) {
+  const el = document.getElementById('issues-block');
+  if (!issues.length) { el.innerHTML = '<p class="text-muted small">No disputed issues recorded.</p>'; return; }
+  const STATUS_CLS = { OPEN:'danger', RESOLVED:'success', ADMITTED:'info', WITHDRAWN:'secondary' };
+  el.innerHTML = `<div class="table-responsive"><table class="table table-sm small align-middle">
+    <thead class="table-light"><tr><th>Type</th><th>Description</th><th>Status</th>
+    <th class="d-none d-md-table-cell">AI</th></tr></thead>
+    <tbody>${issues.map(i=>`
+    <tr>
+      <td><span class="badge bg-light text-dark border">${escHtml(i.issue_type_display||i.issue_type)}</span></td>
+      <td>${escHtml(i.description)}</td>
+      <td><span class="badge bg-${STATUS_CLS[i.status]||'secondary'}">${escHtml(i.status_display||i.status)}</span></td>
+      <td class="d-none d-md-table-cell">${i.ai_identified?'<i class="bi bi-robot text-purple"></i>':''}</td>
+    </tr>`).join('')}
+    </tbody></table></div>`;
+}
+
+async function loadDocuments() {
+  try {
+    const data = await API.get(`/api/documents/?case=${caseId}`);
+    const docs = data.results ?? data;
+    const tbody = document.getElementById('docs-tbody');
+    if (!docs.length) {
+      tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-3">No documents uploaded.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = docs.map(d => `
+      <tr>
+        <td><span class="badge bg-light text-dark border small">${escHtml(d.document_type_display||d.document_type)}</span></td>
+        <td><a href="/app/documents/${d.id}/" class="text-decoration-none">${escHtml(d.original_filename)}</a></td>
+        <td>${d.page_count}</td>
+        <td>${statusBadge(d.extraction_status, EXTRACTION_MAP)}</td>
+        <td>${fmtDate(d.uploaded_at)}</td>
+        <td><a href="/app/documents/${d.id}/" class="btn btn-xs btn-outline-secondary btn-sm py-0">View</a></td>
+      </tr>`).join('');
+  } catch {}
+}
+
+// Record event
+document.getElementById('btn-save-event').addEventListener('click', async () => {
+  const payload = {
+    event_date:   document.getElementById('evt-date').value,
+    event_type:   document.getElementById('evt-type').value.trim(),
+    description:  document.getElementById('evt-desc').value.trim(),
+    stage_after:  document.getElementById('evt-stage-after').value || undefined,
+  };
+  if (!payload.event_date || !payload.event_type) {
+    showAlert('Event date and type are required.', 'warning'); return;
+  }
+  try {
+    await API.post(`/api/cases/${caseId}/events/`, payload);
+    bootstrap.Modal.getInstance(document.getElementById('modal-add-event')).hide();
+    showAlert('Event recorded.', 'success');
+    loadCase();
+  } catch(err) { showAlert(err.message); }
+});
+
+// Inline document upload handler
+document.getElementById('btn-cd-do-upload').addEventListener('click', async () => {
+  const errEl    = document.getElementById('cd-upload-error');
+  const progress = document.getElementById('cd-upload-progress');
+  const btn      = document.getElementById('btn-cd-do-upload');
+  const fileInput= document.getElementById('cd-upload-file');
+  errEl.classList.add('d-none');
+
+  if (!fileInput.files[0]) {
+    errEl.textContent = 'Please select a file.';
+    errEl.classList.remove('d-none');
+    return;
+  }
+
+  const fd = new FormData();
+  fd.append('case',          caseId);
+  fd.append('document_type', document.getElementById('cd-upload-type').value);
+  fd.append('title',         document.getElementById('cd-upload-title').value.trim());
+  fd.append('file',          fileInput.files[0]);
+
+  progress.classList.remove('d-none');
+  btn.disabled = true;
+  try {
+    await API.upload('/api/documents/upload/', fd);
+    bootstrap.Modal.getInstance(document.getElementById('modal-upload-doc')).hide();
+    document.getElementById('cd-upload-file').value  = '';
+    document.getElementById('cd-upload-title').value = '';
+    showAlert('Document uploaded and text extraction started.', 'success');
+    await loadDocuments();
+    // Switch to Documents tab so user sees the result immediately
+    const docsTab = document.getElementById('tab-documents-btn');
+    if (docsTab) new bootstrap.Tab(docsTab).show();
+  } catch(err) {
+    errEl.textContent = err.message || 'Upload failed. Please try again.';
+    errEl.classList.remove('d-none');
+  } finally {
+    progress.classList.add('d-none');
+    btn.disabled = false;
+  }
+});
+
+// ── Counsel ───────────────────────────────────────────────────────────
+async function loadCounsel() {
+  const box = document.getElementById('counsel-list');
+  try {
+    const d = await API.get(`/api/cases/${caseId}/counsel/`);
+    const me = Auth.getUser() || {};
+    const canEdit = me.role === 'ADMIN' || (caseData && caseData.created_by_username === me.username);
+    document.getElementById('counsel-add').classList.toggle('d-none', !canEdit);
+    box.innerHTML = d.counsel.length ? d.counsel.map(c => `
+      <span class="badge bg-light text-dark border me-1 mb-1">${escHtml(c.username)} (${escHtml(c.role)})
+        ${canEdit ? `<a href="#" class="text-danger ms-1" onclick="removeCounsel('${escHtml(c.username)}');return false;">×</a>` : ''}
+      </span>`).join('') : '<span class="text-muted">No counsel assigned.</span>';
+  } catch (err) { box.textContent = err.message; }
+}
+
+async function removeCounsel(username) {
+  try { await API._request('DELETE', `/api/cases/${caseId}/counsel/`, { username }); loadCounsel(); }
+  catch (err) { showAlert(err.message); }
+}
+
+document.getElementById('btn-counsel-add').addEventListener('click', async () => {
+  const input = document.getElementById('counsel-username');
+  const username = input.value.trim();
+  if (!username) return;
+  try {
+    await API.post(`/api/cases/${caseId}/counsel/`, { username });
+    input.value = '';
+    showAlert(`${username} assigned. They can now see this case and upload documents to it.`, 'success');
+    loadCounsel();
+  } catch (err) { showAlert(err.message); }
+});
+
+// ── Similar cases ───────────────────────────────────────────────────
+function similarSectionBadge(sec) {
+  const hi = sec.title_hi ? ` <span lang="hi" class="text-muted">/ ${escHtml(sec.title_hi)}</span>` : '';
+  const en = sec.heading ? ` <span class="text-muted">${escHtml(sec.heading)}</span>` : '';
+  const cls = sec.shared ? 'sec-chip sec-shared' : 'sec-chip';
+  const tip = sec.shared ? ' title="' + escHtml(gettext('Also cited in this case')) + '"' : '';
+  return `<div class="${cls}"${tip}><strong>${escHtml(sec.ref)}</strong>${en}${hi}</div>`;
+}
+async function loadSimilar() {
+  const box = document.getElementById('similar-list');
+  try {
+    const d = await API.get(`/api/cases/${caseId}/similar/`);
+    document.getElementById('similar-meta').textContent =
+      interpolate(gettext('Minimum similarity %s'), [d.threshold.toFixed(2)]);
+    if (!d.results.length) {
+      box.innerHTML = `<span class="text-muted">${escHtml(gettext('No sufficiently similar case'))}</span>`;
+      return;
+    }
+    box.innerHTML = d.results.map(r => {
+      const secs = r.sections.slice(0, 6).map(similarSectionBadge).join('');
+      const line = r.sections.length
+        ? interpolate(gettext('Similar facts were analysed in case %s with sections %s'),
+                      [r.case_number, r.sections.slice(0, 4).map(s => s.ref).join(', ')])
+        : interpolate(gettext('Similar facts appear in case %s; no sections are cited there yet.'), [r.case_number]);
+      const pct = Math.round(r.score * 100);
+      return `<div class="border rounded p-2 mb-2">
+        <div class="d-flex justify-content-between align-items-start gap-2 flex-wrap">
+          <div><a href="/app/cases/${r.case_id}/" class="fw-semibold text-decoration-none">${escHtml(r.case_number)}</a>
+            <span class="text-muted"> — ${escHtml(r.title)}</span></div>
+          <span class="badge bg-primary" title="${escHtml(gettext('Cosine similarity of the case embeddings'))}">
+            ${escHtml(gettext('Similarity'))} ${r.score.toFixed(2)}</span>
+        </div>
+        <div class="progress my-1" style="height:4px"><div class="progress-bar" style="width:${pct}%"></div></div>
+        <div class="mb-1">${escHtml(line)}</div>
+        <div>${secs}</div>
+      </div>`;
+    }).join('') + `<div class="text-muted">${escHtml(gettext('Highlighted sections are also cited in this case.'))}</div>`;
+  } catch (err) {
+    box.textContent = gettext('Could not load similar cases.');
+  }
+}
+document.getElementById('btn-evidence-timeline').href = `/app/cases/${caseId}/timeline/`;
+loadCase().then(loadCounsel).then(loadSimilar);
+</script>
+{% endblock %}

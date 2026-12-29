@@ -1,0 +1,270 @@
+{% extends "frontend/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Documents — BNS-JDSS" %}{% endblock %}
+{% block content %}
+<div class="page-header d-flex justify-content-between align-items-center">
+  <h4 class="mb-0"><i class="bi bi-file-earmark-text me-2"></i>{% trans "Documents" %}</h4>
+  <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal-upload"
+          id="btn-open-upload">
+    <i class="bi bi-upload me-1"></i>{% trans "Upload Document" %}
+  </button>
+</div>
+
+<!-- Case selector -->
+<div class="row g-2 mb-3">
+  <div class="col-sm-5 col-md-4">
+    <select class="form-select form-select-sm" id="sel-case">
+      <option value="">{% trans "— Select a case to filter —" %}</option>
+    </select>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0 small">
+        <thead class="table-light">
+          <tr><th>{% trans "Type" %}</th><th>{% trans "Filename" %}</th><th>{% trans "Case" %}</th>
+              <th>{% trans "Pages" %}</th><th>{% trans "Extraction" %}</th><th>{% trans "Uploaded" %}</th><th></th></tr>
+        </thead>
+        <tbody id="docs-tbody">
+          <tr><td colspan="7" class="p-0"><div class="empty-state"><i class="bi bi-file-earmark-arrow-up"></i><strong>{% trans "No documents to show yet" %}</strong><span>{% trans "Choose a case above, or upload a document to begin extraction." %}</span></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Upload modal -->
+<div class="modal fade" id="modal-upload" tabindex="-1">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title"><i class="bi bi-upload me-2"></i>{% trans "Upload Document" %}</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+    </div>
+    <div class="modal-body">
+      <div class="alert alert-info small py-2">
+        {% trans "Supported: PDF, DOCX, DOC, TXT &nbsp;|&nbsp; Max 50 MB" %}
+      </div>
+      <form id="form-upload" novalidate>
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">{% trans "Case" %} <span class="text-danger">*</span></label>
+          <select class="form-select form-select-sm" id="upload-case" required></select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">{% trans "Document Type" %}</label>
+          <select class="form-select form-select-sm" id="upload-type">
+            <option value="OTHER">{% trans "Other" %}</option>
+            <option value="FIR">{% trans "FIR" %}</option>
+            <option value="COMPLAINT">{% trans "Complaint" %}</option>
+            <option value="POLICE_REPORT">{% trans "Police Report / Charge Sheet" %}</option>
+            <option value="PETITION">{% trans "Petition / Written Submission" %}</option>
+            <option value="WITNESS_STATEMENT">{% trans "Witness Statement" %}</option>
+            <option value="COURT_ORDER">{% trans "Court Order / Judgment" %}</option>
+            <option value="DOCUMENTARY_EVIDENCE">{% trans "Documentary Evidence" %}</option>
+            <option value="FORENSIC_REPORT">{% trans "Forensic Report" %}</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">{% trans "Title (optional)" %}</label>
+          <input type="text" class="form-control form-control-sm" id="upload-title"
+                 placeholder="{% trans 'e.g. FIR No. 123/2024' %}">
+        </div>
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">{% trans "File" %} <span class="text-danger">*</span></label>
+          <input type="file" class="form-control form-control-sm" id="upload-file"
+                 accept=".pdf,.docx,.doc,.txt" required>
+        </div>
+        <div class="progress d-none mb-2" id="upload-progress">
+          <div class="progress-bar progress-bar-striped progress-bar-animated"
+               style="width:100%">{% trans "Extracting text…" %}</div>
+        </div>
+        <div id="upload-error" class="alert alert-danger d-none py-2 small"></div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+      <button type="button" class="btn btn-primary btn-sm" id="btn-do-upload">
+        <i class="bi bi-upload me-1"></i>{% trans "Upload &amp; Extract" %}
+      </button>
+    </div>
+  </div></div>
+</div>
+
+<!-- Document viewer modal -->
+<div class="modal fade modal-xl" id="modal-doc-viewer" tabindex="-1">
+  <div class="modal-dialog modal-xl"><div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title" id="viewer-title">{% trans "Document" %}</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+    </div>
+    <div class="modal-body" style="max-height:70vh;overflow-y:auto">
+      <div id="viewer-meta" class="mb-3"></div>
+      <div id="viewer-pages"></div>
+    </div>
+  </div></div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+'use strict';
+if (!Auth.isLoggedIn()) window.location.href = '/app/login/';
+
+const user = Auth.getUser();
+const CAN_UPLOAD = !!user && ['ADMIN','PROSECUTION','DEFENCE'].includes(user.role);
+if (!CAN_UPLOAD) {
+  document.getElementById('btn-open-upload').classList.add('d-none');
+  document.querySelector('.page-header').insertAdjacentHTML('afterend',
+    `<div class="alert alert-secondary small py-2">Your role (${escHtml(user?.role || '?')}) can view documents
+     but not upload them. Log in as prosecution, defence or admin to upload PDFs.</div>`);
+}
+
+// Load cases into selectors
+async function loadCaseSelectors() {
+  const data = await API.get('/api/cases/');
+  const cases = data.results ?? data;
+  const opts = cases.map(c =>
+    `<option value="${c.id}">${escHtml(c.case_number)} — ${escHtml(c.title)}</option>`
+  ).join('');
+  document.getElementById('sel-case').innerHTML =
+    '<option value="">— All cases —</option>' + opts;
+  document.getElementById('upload-case').innerHTML = opts;
+  if (CAN_UPLOAD && !cases.length) {
+    // Without a case there is nothing to upload into
+    document.querySelector('.page-header').insertAdjacentHTML('afterend',
+      `<div class="alert alert-warning small py-2">You have no cases yet, so there is nothing to upload into.
+       <a href="/app/cases/new/">Register a case</a>, or ask the case creator or an admin to add you as
+       counsel on the case page (Overview → Counsel on this case).</div>`);
+    document.getElementById('btn-open-upload').disabled = true;
+  }
+
+  // Pre-select from query string
+  const qs = new URLSearchParams(window.location.search);
+  const caseId = qs.get('case');
+  if (caseId) {
+    document.getElementById('sel-case').value = caseId;
+    loadDocuments(caseId);
+  }
+}
+
+async function loadDocuments(caseId = '') {
+  const url = caseId ? `/api/documents/?case=${caseId}` : '/api/documents/';
+  try {
+    const data = await API.get(url);
+    const docs  = data.results ?? data;
+    const tbody = document.getElementById('docs-tbody');
+    if (!docs.length) {
+      tbody.innerHTML = '<tr><td colspan="7" class="p-0"><div class="empty-state"><i class="bi bi-file-earmark-x"></i><strong>No documents found</strong><span>This case has no uploaded documents yet.</span></div></td></tr>';
+      return;
+    }
+    tbody.innerHTML = docs.map(d => `
+      <tr>
+        <td><span class="badge bg-light text-dark border small">${escHtml(d.document_type_display||d.document_type)}</span></td>
+        <td>${escHtml(d.original_filename)}</td>
+        <td class="text-muted small">${escHtml(d.case)}</td>
+        <td>${d.page_count}</td>
+        <td>${statusBadge(d.extraction_status, EXTRACTION_MAP)}${d.injection_check?.suspected
+            ? ' <span class="badge bg-danger" title="Possible prompt injection">⚠ injection</span>' : ''}</td>
+        <td>${fmtDate(d.uploaded_at)}</td>
+        <td>
+          <button class="btn btn-sm btn-outline-secondary py-0" onclick="viewDoc('${d.id}')">
+            <i class="bi bi-eye"></i>
+          </button>
+        </td>
+      </tr>`).join('');
+  } catch(err) { showAlert(err.message); }
+}
+
+document.getElementById('sel-case').addEventListener('change', function() {
+  loadDocuments(this.value);
+});
+
+// Upload
+document.getElementById('btn-do-upload').addEventListener('click', async () => {
+  const errEl = document.getElementById('upload-error');
+  errEl.classList.add('d-none');
+  const fileInput = document.getElementById('upload-file');
+  const caseVal   = document.getElementById('upload-case').value;
+  if (!caseVal || !fileInput.files[0]) {
+    errEl.textContent = 'Case and file are required.';
+    errEl.classList.remove('d-none');
+    return;
+  }
+  const fd = new FormData();
+  fd.append('case',          caseVal);
+  fd.append('document_type', document.getElementById('upload-type').value);
+  fd.append('title',         document.getElementById('upload-title').value);
+  fd.append('file',          fileInput.files[0]);
+
+  document.getElementById('upload-progress').classList.remove('d-none');
+  document.getElementById('btn-do-upload').disabled = true;
+  try {
+    await API.upload('/api/documents/upload/', fd);
+    bootstrap.Modal.getInstance(document.getElementById('modal-upload')).hide();
+    showAlert('Document uploaded and text extracted.', 'success');
+    loadDocuments(document.getElementById('sel-case').value);
+  } catch(err) {
+    errEl.textContent = err.message;
+    errEl.classList.remove('d-none');
+  } finally {
+    document.getElementById('upload-progress').classList.add('d-none');
+    document.getElementById('btn-do-upload').disabled = false;
+  }
+});
+
+async function runOcr(docId) {
+  const btn = document.getElementById('btn-ocr');
+  if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Reading…'; }
+  try {
+    const d = await API.post(`/api/documents/${docId}/ocr/`);
+    showAlert(`OCR finished: ${d.page_count} page(s), status ${d.extraction_status}. Check the text against the scan.`, 'success');
+    viewDoc(docId);
+  } catch (err) { showAlert(err.message); if (btn) btn.disabled = false; }
+}
+
+// View document
+async function viewDoc(docId) {
+  try {
+    const doc   = await API.get(`/api/documents/${docId}/`);
+    document.getElementById('viewer-title').textContent = doc.original_filename;
+    document.getElementById('viewer-meta').innerHTML = `
+      <div class="d-flex gap-3 flex-wrap small text-muted">
+        <span>Type: <strong>${escHtml(doc.document_type_display||doc.document_type)}</strong></span>
+        <span>Pages: <strong>${doc.page_count}</strong></span>
+        <span>Status: ${statusBadge(doc.extraction_status, EXTRACTION_MAP)}</span>
+        <span>SHA-256: <code class="small">${doc.sha256_hash.slice(0,16)}…</code></span>
+        <span>Uploaded: <strong>${fmtDateTime(doc.uploaded_at)}</strong></span>
+      </div>
+      ${doc.extraction_error ? `<div class="alert alert-warning small py-1 mt-2">${escHtml(doc.extraction_error)}</div>` : ''}
+      ${(doc.extraction_status === 'NEEDS_OCR' || doc.extraction_status === 'PARTIAL') && /\.pdf$/i.test(doc.original_filename) ? `
+        <div class="alert alert-info small py-2 mt-2 d-flex align-items-center gap-2">
+          <span>This PDF has no text layer (scanned). Run OCR to read it; the first run loads the OCR model and takes about 30 s.</span>
+          <button class="btn btn-sm btn-primary" id="btn-ocr" onclick="runOcr('${doc.id}')">
+            <i class="bi bi-eye me-1"></i>Run OCR</button>
+        </div>` : ''}
+      ${doc.injection_check?.suspected ? `
+        <div class="alert alert-danger small py-2 mt-2">
+          <strong><i class="bi bi-shield-exclamation me-1"></i>Possible prompt injection</strong>
+          (${doc.injection_check.hit_count}). ${escHtml(doc.injection_check.note||'')}
+          <ul class="mb-0 mt-1">${(doc.injection_check.hits||[]).map(h =>
+            `<li>p.${h.page} [${escHtml(h.category)}] “${escHtml(h.match)}”</li>`).join('')}</ul>
+        </div>` : ''}`;
+    const pages = doc.pages || [];
+    document.getElementById('viewer-pages').innerHTML = pages.length
+      ? pages.map(p => `
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="small text-muted fw-semibold">Page ${p.page_number}</span>
+              ${p.has_text ? '' : '<span class="badge bg-warning text-dark">No text layer</span>'}
+            </div>
+            <div class="source-preview"><pre>${escHtml(p.raw_text||'(empty)')}</pre></div>
+          </div>`).join('')
+      : '<p class="text-muted small">No pages extracted.</p>';
+    new bootstrap.Modal(document.getElementById('modal-doc-viewer')).show();
+  } catch(err) { showAlert(err.message); }
+}
+
+loadCaseSelectors();
+</script>
+{% endblock %}

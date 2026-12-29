@@ -1,0 +1,231 @@
+{% extends "frontend/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Login — BNS-JDSS" %}{% endblock %}
+
+{% block body_class %}page-login{% endblock %}
+{% block sidebar %}{% endblock %}
+{% block topbar %}{% endblock %}
+
+{% block content %}
+<div class="login-split">
+  <!-- Brand panel -->
+  <section class="login-aside" aria-label="{% trans 'About BNS-JDSS' %}">
+    <div class="lang-toggle-wrap">{% include "frontend/_lang_toggle.html" %}</div>
+    <div class="login-brand">
+      <span class="brand-mark"><i class="bi bi-bank2"></i></span>
+      <span class="brand-text">
+        <span class="brand-name">{% trans "BNS-JDSS" %}</span>
+        <span class="brand-sub">{% trans "Decision Support" %}</span>
+      </span>
+    </div>
+
+    <div class="login-hero">
+      <h1>{% trans "Structured, source-grounded decision support for criminal cases." %}</h1>
+      <p>{% trans "Organise case material, retrieve verified statutory text, and review AI-assisted analysis. Every output is labelled, cited and open to human review." %}</p>
+      <ul class="act-list">
+        <li><span class="act-code">{% trans "BNS" %}</span><span class="act-name">{% trans "Bharatiya Nyaya Sanhita, 2023" %}</span></li>
+        <li><span class="act-code">{% trans "BNSS" %}</span><span class="act-name">{% trans "Bharatiya Nagarik Suraksha Sanhita, 2023" %}</span></li>
+        <li><span class="act-code">{% trans "BSA" %}</span><span class="act-name">{% trans "Bharatiya Sakshya Adhiniyam, 2023" %}</span></li>
+      </ul>
+    </div>
+
+    <div class="login-disclaimer">
+      <i class="bi bi-shield-exclamation"></i>
+      <span>{% trans "Educational research prototype. Outputs are AI-generated decision support, not a judicial order, and must be reviewed by a qualified legal professional." %}</span>
+    </div>
+  </section>
+
+  <!-- Sign-in panel -->
+  <section class="login-main">
+    <div id="disclaimer-banner" class="ai-notice login-ai" role="note">
+      <i class="bi bi-exclamation-triangle-fill"></i>
+      <span class="ai-notice-text"><strong>{% trans "AI-GENERATED DECISION SUPPORT — NOT A JUDICIAL ORDER" %}</strong></span>
+      <button type="button" class="ai-notice-close"
+              onclick="document.getElementById('disclaimer-banner').style.display='none'"
+              aria-label="{% trans 'Dismiss notice' %}"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="login-main-inner">
+    <div class="login-mobile-brand">
+      <span class="brand-mark"><i class="bi bi-bank2"></i></span>
+      <span class="brand-text">
+        <span class="brand-name">{% trans "BNS-JDSS" %}</span>
+        <span class="brand-sub">{% trans "Decision Support" %}</span>
+      </span>
+    </div>
+
+    <!-- Login card -->
+    <div class="card shadow-sm" id="card-login">
+      <div class="card-body p-4">
+        <h2 class="login-title">{% trans "Sign in" %}</h2>
+        <p class="text-muted small mb-4">{% trans "Access your case workspace." %}</p>
+        <form id="form-login" novalidate>
+          <div class="mb-3">
+            <label for="login-username" class="form-label">{% trans "Username" %}</label>
+            <input type="text" class="form-control" id="login-username"
+                   placeholder="{% trans 'Enter username' %}" required autocomplete="username">
+          </div>
+          <div class="mb-3">
+            <label for="login-password" class="form-label">{% trans "Password" %}</label>
+            <input type="password" class="form-control" id="login-password"
+                   placeholder="{% trans 'Enter password' %}" required autocomplete="current-password">
+          </div>
+          <div id="login-error" class="alert alert-danger d-none py-2 small"></div>
+          <button type="submit" class="btn btn-primary w-100" id="btn-login">
+            <span id="btn-login-text">{% trans "Sign In" %}</span>
+            <span id="btn-login-spin" class="spinner-border spinner-border-sm ms-2 d-none"></span>
+          </button>
+        </form>
+        <hr class="my-4">
+        <p class="text-center mb-0 small">
+          {% trans "No account?" %}
+          <a href="#" id="link-to-register">{% trans "Register for demo access" %}</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- Register card (hidden by default) -->
+    <div class="card shadow-sm d-none" id="card-register">
+      <div class="card-body p-4">
+        <h5 class="mb-3">{% trans "Create Demo Account" %}</h5>
+        <div class="alert alert-info small py-2">
+          <i class="bi bi-info-circle me-1"></i>
+          {% trans "This is a demo registration for the educational prototype only." %}
+        </div>
+        <form id="form-register" novalidate>
+          <div class="row g-2 mb-2">
+            <div class="col">
+              <input type="text" class="form-control form-control-sm" id="reg-first-name"
+                     placeholder="{% trans 'First name' %}" required>
+            </div>
+            <div class="col">
+              <input type="text" class="form-control form-control-sm" id="reg-last-name"
+                     placeholder="{% trans 'Last name' %}" required>
+            </div>
+          </div>
+          <div class="mb-2">
+            <input type="text" class="form-control form-control-sm" id="reg-username"
+                   placeholder="{% trans 'Username' %}" required autocomplete="username">
+          </div>
+          <div class="mb-2">
+            <input type="email" class="form-control form-control-sm" id="reg-email"
+                   placeholder="{% trans 'Email address' %}" required>
+          </div>
+          <div class="mb-2">
+            <select class="form-select form-select-sm" id="reg-role">
+              <option value="RESEARCH">{% trans "Research / Demo (read-only)" %}</option>
+              <option value="PROSECUTION">{% trans "Prosecution Representative" %}</option>
+              <option value="DEFENCE">{% trans "Defence Representative" %}</option>
+              <option value="REVIEWER">{% trans "Authorised Reviewer" %}</option>
+            </select>
+          </div>
+          <div class="mb-2">
+            <input type="password" class="form-control form-control-sm" id="reg-password"
+                   placeholder="{% trans 'Password (min 8 chars)' %}" required autocomplete="new-password">
+          </div>
+          <div class="mb-3">
+            <input type="password" class="form-control form-control-sm" id="reg-password2"
+                   placeholder="{% trans 'Confirm password' %}" required>
+          </div>
+          <div id="reg-error" class="alert alert-danger d-none py-2 small"></div>
+          <button type="submit" class="btn btn-success w-100 btn-sm" id="btn-register">
+            <span id="btn-reg-text">{% trans "Create Account" %}</span>
+            <span id="btn-reg-spin" class="spinner-border spinner-border-sm ms-2 d-none"></span>
+          </button>
+        </form>
+        <p class="text-center mb-0 mt-2 small">
+          <a href="#" id="link-to-login">{% trans "Back to login" %}</a>
+        </p>
+      </div>
+    </div>
+
+    <p class="login-notice">
+      {% trans "Educational research prototype — not for use in actual legal proceedings." %}
+    </p>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+'use strict';
+// Redirect if already logged in
+if (Auth.isLoggedIn()) window.location.href = '/app/';
+
+// Toggle login/register
+document.getElementById('link-to-register').addEventListener('click', e => {
+  e.preventDefault();
+  document.getElementById('card-login').classList.add('d-none');
+  document.getElementById('card-register').classList.remove('d-none');
+});
+document.getElementById('link-to-login').addEventListener('click', e => {
+  e.preventDefault();
+  document.getElementById('card-register').classList.add('d-none');
+  document.getElementById('card-login').classList.remove('d-none');
+});
+
+// Login form
+document.getElementById('form-login').addEventListener('submit', async e => {
+  e.preventDefault();
+  const errEl = document.getElementById('login-error');
+  errEl.classList.add('d-none');
+  const btnTxt = document.getElementById('btn-login-text');
+  const spin   = document.getElementById('btn-login-spin');
+  btnTxt.textContent = 'Signing in…'; spin.classList.remove('d-none');
+
+  try {
+    const data = await API.post('/api/auth/login/', {
+      username: document.getElementById('login-username').value.trim(),
+      password: document.getElementById('login-password').value,
+    });
+    Auth.setTokens(data.access, data.refresh, data.user);
+    window.location.href = '/app/';
+  } catch(err) {
+    errEl.textContent = err.message || 'Login failed. Check username and password.';
+    errEl.classList.remove('d-none');
+  } finally {
+    btnTxt.textContent = 'Sign In'; spin.classList.add('d-none');
+  }
+});
+
+// Register form
+document.getElementById('form-register').addEventListener('submit', async e => {
+  e.preventDefault();
+  const errEl  = document.getElementById('reg-error');
+  errEl.classList.add('d-none');
+  const pass   = document.getElementById('reg-password').value;
+  const pass2  = document.getElementById('reg-password2').value;
+  if (pass !== pass2) {
+    errEl.textContent = 'Passwords do not match.';
+    errEl.classList.remove('d-none');
+    return;
+  }
+  const btnTxt = document.getElementById('btn-reg-text');
+  const spin   = document.getElementById('btn-reg-spin');
+  btnTxt.textContent = 'Creating…'; spin.classList.remove('d-none');
+  try {
+    await API.post('/api/auth/register/', {
+      username:   document.getElementById('reg-username').value.trim(),
+      email:      document.getElementById('reg-email').value.trim(),
+      first_name: document.getElementById('reg-first-name').value.trim(),
+      last_name:  document.getElementById('reg-last-name').value.trim(),
+      role:       document.getElementById('reg-role').value,
+      password:   pass,
+      password2:  pass2,
+    });
+    // Auto-login
+    const login = await API.post('/api/auth/login/', {
+      username: document.getElementById('reg-username').value.trim(),
+      password: pass,
+    });
+    Auth.setTokens(login.access, login.refresh, login.user);
+    window.location.href = '/app/';
+  } catch(err) {
+    errEl.textContent = err.message || 'Registration failed.';
+    errEl.classList.remove('d-none');
+  } finally {
+    btnTxt.textContent = 'Create Account'; spin.classList.add('d-none');
+  }
+});
+</script>
+{% endblock %}

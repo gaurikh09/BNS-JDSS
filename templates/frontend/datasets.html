@@ -1,0 +1,527 @@
+{% extends "frontend/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Datasets — BNS-JDSS" %}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h4 class="mb-0"><i class="bi bi-database me-2"></i>{% trans "Dataset Management" %}</h4>
+  <p class="text-muted small mb-0">{% trans "Legal sources, annotations, evaluation benchmarks, and manifests" %}</p>
+</div>
+
+<!-- Stats row -->
+<div class="row g-3 mb-4" id="ds-stats-row">
+  <div class="col-6 col-md-3"><div class="stat-card bg-primary shadow-sm">
+    <div class="stat-value" id="ds-sections">—</div><div class="stat-label"><i class="bi bi-book me-1"></i>{% trans "Legal Sections" %}</div>
+  </div></div>
+  <div class="col-6 col-md-3"><div class="stat-card bg-success shadow-sm">
+    <div class="stat-value" id="ds-ner">—</div><div class="stat-label"><i class="bi bi-tag me-1"></i>{% trans "NER Annotations" %}</div>
+  </div></div>
+  <div class="col-6 col-md-3"><div class="stat-card bg-warning shadow-sm" style="color:#212529">
+    <div class="stat-value" id="ds-contradictions">—</div><div class="stat-label"><i class="bi bi-arrow-left-right me-1"></i>{% trans "Contradiction Examples" %}</div>
+  </div></div>
+  <div class="col-6 col-md-3"><div class="stat-card bg-info shadow-sm" style="color:#212529">
+    <div class="stat-value" id="ds-benchmark">—</div><div class="stat-label"><i class="bi bi-search me-1"></i>{% trans "Retrieval Benchmark" %}</div>
+  </div></div>
+</div>
+
+<!-- Tabs -->
+<ul class="nav nav-tabs mb-4" id="ds-tabs" role="tablist">
+  <li class="nav-item" role="presentation">
+    <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-overview"
+            type="button" role="tab" aria-selected="true">{% trans "Overview" %}</button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-ner"
+            type="button" role="tab" aria-selected="false">{% trans "Legal NER" %}</button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-evidence"
+            type="button" role="tab" aria-selected="false">{% trans "Evidence-Claims" %}</button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-contradictions"
+            type="button" role="tab" aria-selected="false">{% trans "Contradictions" %}</button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-benchmark"
+            type="button" role="tab" aria-selected="false">{% trans "Retrieval Benchmark" %}</button>
+  </li>
+</ul>
+
+<div class="tab-content">
+  <!-- Overview -->
+  <div class="tab-pane fade show active" id="tab-overview">
+    <div class="row g-3">
+      <div class="col-lg-6">
+        <div class="card shadow-sm h-100">
+          <div class="card-header bg-white fw-semibold small"><i class="bi bi-info-circle me-2"></i>{% trans "Dataset Summary" %}</div>
+          <div class="card-body small" id="ds-summary-block">{% trans "Loading…" %}</div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="card shadow-sm h-100">
+          <div class="card-header bg-white fw-semibold small"><i class="bi bi-box-seam me-2"></i>{% trans "Export & Ingestion" %}</div>
+          <div class="card-body small">
+            <p class="text-muted">{% trans "Use the following scripts from the command line:" %}</p>
+            <pre class="bg-light p-2 rounded" style="font-size:.75rem">{% trans "# Ingest legal PDF python scripts/ingest_legal_pdf.py --file act.pdf --act-code BNS ... # Export dataset python scripts/export_legal_dataset.py --format json # Validate python scripts/validate_legal_dataset.py # Generate manifest python scripts/export_manifest.py --version 1.0 # Generate synthetic cases python scripts/generate_synthetic_cases.py --count 10 # Evaluate retrieval python scripts/run_retrieval_eval.py" %}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NER -->
+  <div class="tab-pane fade" id="tab-ner">
+    <div class="card shadow-sm mb-3">
+      <div class="card-header bg-white fw-semibold small">{% trans "Annotate a document" %}</div>
+      <div class="card-body small">
+        <div class="row g-2 align-items-center mb-2">
+          <div class="col-md-6">
+            <select class="form-select form-select-sm" id="ner-doc-sel"><option value="">{% trans "— Select document —" %}</option></select>
+          </div>
+          <div class="col-auto">
+            <button class="btn btn-sm btn-primary" id="btn-ner-suggest" disabled>
+              <i class="bi bi-magic me-1"></i>{% trans "Suggest entities" %}
+            </button>
+          </div>
+          <div class="col-auto text-muted" id="ner-agree"></div>
+        </div>
+        <p class="text-muted mb-2">
+          {% trans "Suggestions come from the rule-based legal tagger. For each one choose the right label and press" %}
+          <strong>{% trans "Accept" %}</strong>{% trans ", or" %} <strong>{% trans "Reject" %}</strong> {% trans "it if it is not an entity. To add a span the tagger missed, select the text below with the mouse, pick a label and press" %} <strong>{% trans "Add selection" %}</strong>.
+        </p>
+        <div id="ner-workspace" class="d-none">
+          <div class="row g-3">
+            <div class="col-lg-7">
+              <div class="border rounded p-2 bg-light" id="ner-text"
+                   style="white-space:pre-wrap;max-height:460px;overflow:auto;font-family:Georgia,serif;font-size:.85rem"></div>
+              <div class="d-flex gap-2 mt-2 align-items-center">
+                <select class="form-select form-select-sm w-auto" id="ner-add-label"></select>
+                <button class="btn btn-sm btn-outline-primary" id="btn-ner-add"><i class="bi bi-plus-lg me-1"></i>{% trans "Add selection" %}</button>
+                <span class="text-muted" id="ner-sel-info"></span>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="d-flex justify-content-between mb-1">
+                <span class="fw-semibold">{% trans "Spans" %}</span>
+                <select class="form-select form-select-sm w-auto" id="ner-show">
+                  <option value="UNREVIEWED">{% trans "To review" %}</option><option value="">{% trans "All" %}</option>
+                  <option value="REVIEWED">{% trans "Accepted" %}</option><option value="REJECTED">{% trans "Rejected" %}</option>
+                </select>
+              </div>
+              <div id="ner-spans" style="max-height:460px;overflow:auto"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold small d-flex justify-content-between">
+        <span>{% trans "Legal NER Annotations" %}</span>
+        <select class="form-select form-select-sm w-auto" id="ner-filter-label">
+          <option value="">{% trans "All labels" %}</option>
+          <option value="PERSON">{% trans "Person" %}</option><option value="ORGANIZATION">{% trans "Organization" %}</option>
+          <option value="DATE">{% trans "Date" %}</option><option value="LOCATION">{% trans "Location" %}</option>
+          <option value="CASE_NUMBER">{% trans "Case Number" %}</option><option value="LEGAL_PROVISION">{% trans "Legal Provision" %}</option>
+          <option value="ALLEGATION">{% trans "Allegation" %}</option><option value="EVIDENCE_REFERENCE">{% trans "Evidence Reference" %}</option>
+          <option value="WITNESS_REFERENCE">{% trans "Witness Reference" %}</option><option value="PROCEDURAL_EVENT">{% trans "Procedural Event" %}</option>
+        </select>
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-sm small mb-0">
+            <thead class="table-light"><tr><th>{% trans "Label" %}</th><th>{% trans "Text Span" %}</th><th>{% trans "Document" %}</th><th>{% trans "Status" %}</th><th>{% trans "Split" %}</th></tr></thead>
+            <tbody id="ner-tbody"><tr><td colspan="5" class="text-center text-muted py-3">{% trans "Loading…" %}</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Evidence-Claims -->
+  <div class="tab-pane fade" id="tab-evidence">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold small">{% trans "Evidence-Claim Relationships" %}</div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-sm small mb-0">
+            <thead class="table-light"><tr><th>{% trans "Relationship" %}</th><th>{% trans "Claim" %}</th><th>{% trans "Evidence" %}</th><th>{% trans "Rationale" %}</th><th>{% trans "Status" %}</th></tr></thead>
+            <tbody id="evclaim-tbody"><tr><td colspan="5" class="text-center text-muted py-3">{% trans "Loading…" %}</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contradictions -->
+  <div class="tab-pane fade" id="tab-contradictions">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <span class="fw-semibold small">{% trans "Contradiction Examples" %}</span>
+        <div class="d-flex align-items-center gap-2">
+          <span class="small text-muted" id="contra-summary"></span>
+          <select class="form-select form-select-sm w-auto" id="contra-filter">
+            <option value="">{% trans "All" %}</option>
+            <option value="UNREVIEWED" selected>{% trans "To review" %}</option>
+            <option value="REVIEWED">{% trans "Reviewed" %}</option>
+            <option value="REJECTED">{% trans "Rejected" %}</option>
+          </select>
+        </div>
+      </div>
+      <div class="card-body small text-muted border-bottom py-2">
+        {% trans "Each row is a pair of claims from the two parties that the AI compared. Check the" %}
+        <strong>{% trans "label" %}</strong>{% trans ": change it if the AI is wrong, then press" %} <strong>{% trans "Save" %}</strong>{% trans ". Press" %} <strong>{% trans "Reject" %}</strong> {% trans "if the pair is unusable (e.g. one text is not a real claim). The AI's own label is kept, so its accuracy can be measured." %}
+        <span class="d-block mt-1">
+          <strong>{% trans "Direct contradiction" %}</strong>{% trans ": both cannot be true ·" %}
+          <strong>{% trans "Possible inconsistency" %}</strong>{% trans ": differ on a detail that may matter ·" %}
+          <strong>{% trans "Consistent" %}</strong>{% trans ": agree ·" %}
+          <strong>{% trans "Different context" %}</strong>{% trans ": about different points (a general denial vs a specific fact) ·" %}
+          <strong>{% trans "Insufficient information" %}</strong>{% trans ": too vague" %}
+        </span>
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-sm small mb-0 align-middle">
+            <thead class="table-light"><tr><th style="width:24%">{% trans "Claim A" %}</th><th style="width:24%">{% trans "Claim B" %}</th><th>{% trans "AI label and reason" %}</th><th style="width:190px">{% trans "Label" %}</th><th>{% trans "Status" %}</th><th></th></tr></thead>
+            <tbody id="contradiction-tbody"><tr><td colspan="6" class="text-center text-muted py-3">{% trans "Loading…" %}</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Retrieval Benchmark -->
+  <div class="tab-pane fade" id="tab-benchmark">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold small">{% trans "Retrieval Benchmark Items" %}</div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-sm small mb-0">
+            <thead class="table-light"><tr><th>{% trans "Query ID" %}</th><th>{% trans "Query" %}</th><th>{% trans "Type" %}</th><th>{% trans "Relevant IDs" %}</th><th>{% trans "Status" %}</th></tr></thead>
+            <tbody id="benchmark-tbody"><tr><td colspan="5" class="text-center text-muted py-3">{% trans "Loading…" %}</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+'use strict';
+if (!Auth.isLoggedIn()) window.location.href = '/app/login/';
+
+// Explicitly initialise all Bootstrap tabs on this page
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('#ds-tabs button[data-bs-toggle="tab"]').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      var tab = new bootstrap.Tab(btn);
+      tab.show();
+    });
+  });
+});
+
+const STATUS_CLS = {REVIEWED:'success', UNREVIEWED:'secondary', REJECTED:'danger', NEEDS_REVISION:'warning'};
+
+async function loadStats() {
+  try {
+    // Legal KB stats
+    const kb = await API.get('/api/legal-sources/stats/');
+    document.getElementById('ds-sections').textContent = kb.sections?.total ?? '—';
+
+    // Dataset stats
+    const ds = await API.get('/api/datasets/stats/');
+    document.getElementById('ds-ner').textContent = ds.legal_ner?.total ?? '—';
+    document.getElementById('ds-contradictions').textContent = ds.contradictions?.total ?? '—';
+    document.getElementById('ds-benchmark').textContent = ds.retrieval_benchmark?.total ?? '—';
+
+    // Summary block
+    document.getElementById('ds-summary-block').innerHTML = `
+      <table class="table table-borderless table-sm mb-0">
+        <tr><td class="text-muted">Legal sections</td><td><strong>${kb.sections?.total ?? 0}</strong></td></tr>
+        <tr><td class="text-muted">Human-reviewed</td><td><strong>${kb.sections?.human_reviewed ?? 0}</strong></td></tr>
+        <tr><td class="text-muted">NER annotations</td><td><strong>${ds.legal_ner?.total ?? 0}</strong> (${ds.legal_ner?.reviewed ?? 0} reviewed)</td></tr>
+        <tr><td class="text-muted">Evidence-claim relations</td><td><strong>${ds.evidence_claims?.total ?? 0}</strong> (${ds.evidence_claims?.reviewed ?? 0} reviewed)</td></tr>
+        <tr><td class="text-muted">Contradiction examples</td><td><strong>${ds.contradictions?.total ?? 0}</strong> (${ds.contradictions?.reviewed ?? 0} reviewed)</td></tr>
+        <tr><td class="text-muted">Retrieval benchmark</td><td><strong>${ds.retrieval_benchmark?.total ?? 0}</strong> (${ds.retrieval_benchmark?.reviewed ?? 0} reviewed)</td></tr>
+      </table>`;
+  } catch(err) { showAlert(err.message); }
+}
+
+async function loadNER(label) {
+  try {
+    const url = `/api/datasets/ner/${label ? '?label=' + label : ''}`;
+    const data = await API.get(url);
+    const items = data.results ?? data;
+    const tbody = document.getElementById('ner-tbody');
+    if (!items.length) { tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-3">No annotations.</td></tr>'; return; }
+    tbody.innerHTML = items.slice(0,50).map(a => `
+      <tr><td><span class="badge bg-primary small">${escHtml(a.label_display||a.label)}</span></td>
+      <td class="text-truncate" style="max-width:200px">${escHtml(a.text_span)}</td>
+      <td class="text-muted">${escHtml(String(a.document_id).slice(0,8))}…</td>
+      <td><span class="badge bg-${STATUS_CLS[a.reviewer_status]||'secondary'} small">${a.reviewer_status_display||a.reviewer_status}</span></td>
+      <td>${escHtml(a.split_display||a.split||'—')}</td></tr>`).join('');
+  } catch {}
+}
+
+// ── NER annotation workspace ──────────────────────────────────────────
+const NER_LABELS = ['PERSON','ORGANIZATION','DATE','LOCATION','CASE_NUMBER','LEGAL_PROVISION',
+  'ALLEGATION','EVIDENCE_REFERENCE','WITNESS_REFERENCE','PROCEDURAL_EVENT'];
+const NER_COLORS = { PERSON:'#cfe2ff', ORGANIZATION:'#e2d9f3', DATE:'#d1e7dd', LOCATION:'#fff3cd',
+  CASE_NUMBER:'#f8d7da', LEGAL_PROVISION:'#ffe5d0', ALLEGATION:'#f5c2c7', EVIDENCE_REFERENCE:'#cff4fc',
+  WITNESS_REFERENCE:'#d3d3f5', PROCEDURAL_EVENT:'#e9ecef' };
+let nerDoc = null;   // payload from /api/datasets/ner/document/<id>/
+let nerSel = null;   // {start, end} of the current mouse selection
+
+async function loadNerDocs() {
+  try {
+    const data = await API.get('/api/documents/');
+    const docs = data.results ?? data;
+    document.getElementById('ner-doc-sel').innerHTML = '<option value="">— Select document —</option>' +
+      docs.filter(d => d.page_count > 0).map(d =>
+        `<option value="${d.id}">${escHtml(d.title || d.original_filename)} (${d.page_count} p.)</option>`).join('');
+  } catch (err) { /* documents list is optional here */ }
+  document.getElementById('ner-add-label').innerHTML =
+    NER_LABELS.map(l => `<option value="${l}">${l.replace(/_/g,' ')}</option>`).join('');
+}
+
+async function openNerDoc(docId, suggest = false) {
+  const btn = document.getElementById('btn-ner-suggest');
+  btn.disabled = !docId || !canAnnotate();
+  if (!docId) { document.getElementById('ner-workspace').classList.add('d-none'); return; }
+  try {
+    if (suggest) btn.disabled = true;
+    nerDoc = suggest ? await API.post(`/api/datasets/ner/document/${docId}/`)
+                     : await API.get(`/api/datasets/ner/document/${docId}/`);
+    if (suggest) {
+      const c = nerDoc.suggestion_counts;
+      showAlert(`Tagger found ${c.found} entities: ${c.created} new suggestions, ${c.skipped_existing} already annotated.`, 'success');
+      loadStats(); loadNER(document.getElementById('ner-filter-label').value);
+    }
+    document.getElementById('ner-workspace').classList.remove('d-none');
+    renderNer();
+  } catch (err) { showAlert(err.message); }
+  finally { btn.disabled = !canAnnotate(); }
+}
+
+function renderNer() {
+  const text = nerDoc.text || '';
+  const anns = (nerDoc.annotations || []).filter(a => a.reviewer_status !== 'REJECTED')
+    .sort((a, b) => a.start_char - b.start_char || b.end_char - a.end_char);
+  // Highlight non-overlapping spans; data-start/data-end let a selection map back to offsets.
+  let html = '', pos = 0;
+  for (const a of anns) {
+    if (a.start_char < pos) continue;
+    html += `<span data-start="${pos}">${escHtml(text.slice(pos, a.start_char))}</span>`;
+    const pending = a.reviewer_status === 'UNREVIEWED';
+    html += `<mark data-start="${a.start_char}" title="${escHtml(a.label)}${pending ? ' (to review)' : ''}"
+      style="background:${NER_COLORS[a.label]||'#eee'};padding:0 2px;${pending ? 'outline:1px dashed #888;' : ''}"
+      >${escHtml(text.slice(a.start_char, a.end_char))}<sup class="text-muted" style="font-size:.6rem"> ${escHtml(a.label)}</sup></mark>`;
+    pos = a.end_char;
+  }
+  html += `<span data-start="${pos}">${escHtml(text.slice(pos))}</span>`;
+  document.getElementById('ner-text').innerHTML = html;
+  nerSel = null;   // offsets belong to the text just replaced
+  document.getElementById('ner-sel-info').textContent = '';
+
+  const ag = nerDoc.agreement || {};
+  document.getElementById('ner-agree').textContent = ag.reviewed_suggestions
+    ? `Reviewed ${ag.reviewed_suggestions} suggestions: kept ${ag.kept}, relabelled ${ag.relabelled}, rejected ${ag.rejected} (precision ${Math.round(ag.precision*100)}%)`
+    : `${(nerDoc.annotations||[]).length} spans; no tagger suggestion reviewed yet`;
+
+  const show = document.getElementById('ner-show').value;
+  const list = (nerDoc.annotations || []).filter(a => !show || a.reviewer_status === show);
+  const edit = canAnnotate();
+  document.getElementById('ner-spans').innerHTML = list.length ? list.map(a => `
+    <div class="border rounded p-2 mb-1 small" style="border-left:4px solid ${NER_COLORS[a.label]||'#ccc'} !important">
+      <div class="d-flex justify-content-between">
+        <strong>“${escHtml(a.text_span.slice(0, 80))}”</strong>
+        <span class="badge bg-${STATUS_CLS[a.reviewer_status]||'secondary'}">${escHtml(a.reviewer_status)}</span>
+      </div>
+      <div class="text-muted">${a.ai_suggested_label ? `tagger: ${escHtml(a.ai_suggested_label)} (${escHtml(a.suggestion_source)})` : 'added by hand'}
+        · chars ${a.start_char}–${a.end_char}</div>
+      ${edit ? `<div class="d-flex gap-1 mt-1">
+        <select class="form-select form-select-sm w-auto" id="ner-lbl-${a.id}">
+          ${NER_LABELS.map(l => `<option value="${l}" ${l===a.label?'selected':''}>${l.replace(/_/g,' ')}</option>`).join('')}
+        </select>
+        <button class="btn btn-sm btn-outline-success" onclick="reviewNer('${a.id}','REVIEWED')">Accept</button>
+        <button class="btn btn-sm btn-outline-danger" onclick="reviewNer('${a.id}','REJECTED')">Reject</button>
+      </div>` : ''}
+    </div>`).join('') : '<p class="text-muted">Nothing here.</p>';
+}
+
+async function reviewNer(annId, status) {
+  try {
+    const label = document.getElementById(`ner-lbl-${annId}`).value;
+    await API.patch(`/api/datasets/ner/${annId}/`, { label, reviewer_status: status });
+    await openNerDoc(nerDoc.document.id);
+    loadStats();
+  } catch (err) { showAlert(err.message); }
+}
+
+function selectionOffsets() {
+  const sel = window.getSelection();
+  const box = document.getElementById('ner-text');
+  if (!sel.rangeCount || sel.isCollapsed) return null;
+  const r = sel.getRangeAt(0);
+  if (!box.contains(r.startContainer) || !box.contains(r.endContainer)) return null;
+  const offsetOf = (node, off) => {
+    // Walk up to the span/mark that carries data-start, then count chars before `node` inside it.
+    let el = node.nodeType === 3 ? node.parentElement : node;
+    while (el && el !== box && !el.dataset.start) el = el.parentElement;
+    if (!el || el === box) return null;
+    if (el.tagName === 'SUP' ) return null;
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let n, count = 0;
+    while ((n = walker.nextNode())) {
+      if (n.parentElement.tagName === 'SUP') continue;   // label badge, not document text
+      if (n === node) return Number(el.dataset.start) + count + off;
+      count += n.textContent.length;
+    }
+    return null;
+  };
+  const s = offsetOf(r.startContainer, r.startOffset), e = offsetOf(r.endContainer, r.endOffset);
+  if (s === null || e === null || e <= s) return null;
+  return { start: s, end: e };
+}
+
+document.addEventListener('selectionchange', () => {
+  if (!nerDoc) return;
+  // Keep the last selection made inside the document text: pressing the
+  // Add button can clear the browser selection before the click fires.
+  const off = selectionOffsets();
+  if (!off) return;
+  nerSel = off;
+  document.getElementById('ner-sel-info').textContent =
+    `Selected: “${nerDoc.text.slice(nerSel.start, nerSel.end).slice(0, 50)}”`;
+});
+
+document.getElementById('btn-ner-add').addEventListener('click', async () => {
+  if (!nerDoc || !nerSel) { showAlert('Select some text in the document first.', 'warning'); return; }
+  if (!canAnnotate()) { showAlert('Research accounts are read-only.', 'warning'); return; }
+  try {
+    await API.post('/api/datasets/ner/', {
+      document_id: nerDoc.document.id, source_type: nerDoc.document.document_type,
+      start_char: nerSel.start, end_char: nerSel.end,
+      text_span: nerDoc.text.slice(nerSel.start, nerSel.end),
+      label: document.getElementById('ner-add-label').value,
+      reviewer_status: 'REVIEWED', annotation: 'Added by hand on the Datasets page.',
+    });
+    nerSel = null; window.getSelection().removeAllRanges();
+    document.getElementById('ner-sel-info').textContent = '';
+    await openNerDoc(nerDoc.document.id);
+    loadStats(); loadNER(document.getElementById('ner-filter-label').value);
+  } catch (err) { showAlert(err.message); }
+});
+
+document.getElementById('ner-doc-sel').addEventListener('change', function () { openNerDoc(this.value); });
+document.getElementById('btn-ner-suggest').addEventListener('click', () => {
+  const id = document.getElementById('ner-doc-sel').value; if (id) openNerDoc(id, true);
+});
+document.getElementById('ner-show').addEventListener('change', () => { if (nerDoc) renderNer(); });
+
+async function loadEvClaims() {
+  try {
+    const data = await API.get('/api/datasets/evidence-claims/');
+    const items = data.results ?? data;
+    const tbody = document.getElementById('evclaim-tbody');
+    if (!items.length) { tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-3">No relationships.</td></tr>'; return; }
+    tbody.innerHTML = items.slice(0,50).map(r => `
+      <tr><td><span class="badge bg-info small">${escHtml(r.relationship_label_display||r.relationship_label)}</span></td>
+      <td class="text-truncate" style="max-width:120px">${escHtml(String(r.claim_id).slice(0,8))}…</td>
+      <td class="text-truncate" style="max-width:120px">${escHtml(String(r.evidence_id).slice(0,8))}…</td>
+      <td class="text-truncate" style="max-width:150px">${escHtml(r.annotation_rationale||'')}</td>
+      <td><span class="badge bg-${STATUS_CLS[r.reviewer_status]||'secondary'} small">${r.reviewer_status_display||r.reviewer_status}</span></td></tr>`).join('');
+  } catch {}
+}
+
+const CONTRA_LABELS = {
+  DIRECT_CONTRADICTION: 'Direct contradiction',
+  POSSIBLE_INCONSISTENCY: 'Possible inconsistency',
+  CONSISTENT: 'Consistent',
+  DIFFERENT_CONTEXT: 'Different context',
+  INSUFFICIENT_INFORMATION: 'Insufficient information',
+};
+const CONTRA_CLS = {
+  DIRECT_CONTRADICTION: 'danger', POSSIBLE_INCONSISTENCY: 'warning text-dark',
+  CONSISTENT: 'success', DIFFERENT_CONTEXT: 'secondary', INSUFFICIENT_INFORMATION: 'light text-dark border',
+};
+const canAnnotate = () => (Auth.getUser()?.role || '') !== 'RESEARCH';
+
+async function loadContradictions() {
+  const tbody = document.getElementById('contradiction-tbody');
+  try {
+    const all = await fetchAll('/api/datasets/contradictions/');
+    // Summary over every example, so it does not depend on the filter
+    const reviewed = all.filter(c => c.reviewer_status === 'REVIEWED');
+    const agree = reviewed.filter(c => c.ai_relationship_label && c.ai_relationship_label === c.relationship_label);
+    document.getElementById('contra-summary').textContent =
+      `${reviewed.length} of ${all.length} reviewed` +
+      (reviewed.length ? ` · AI label kept in ${agree.length} of ${reviewed.length}` : '');
+
+    const want = document.getElementById('contra-filter').value;
+    const items = want ? all.filter(c => c.reviewer_status === want) : all;
+    if (!items.length) {
+      tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-3">No examples here.</td></tr>';
+      return;
+    }
+    const editable = canAnnotate();
+    tbody.innerHTML = items.map(c => {
+      const ai = c.ai_relationship_label || '';
+      const options = Object.entries(CONTRA_LABELS).map(([v, t]) =>
+        `<option value="${v}" ${v === c.relationship_label ? 'selected' : ''}>${t}</option>`).join('');
+      return `
+      <tr id="contra-${c.id}">
+        <td><div class="text-muted" style="font-size:.75rem">${escHtml(c.source_a || 'A')}</div>${escHtml(c.text_a)}</td>
+        <td><div class="text-muted" style="font-size:.75rem">${escHtml(c.source_b || 'B')}</div>${escHtml(c.text_b)}</td>
+        <td>${ai ? `<span class="badge bg-${CONTRA_CLS[ai] || 'secondary'}">${CONTRA_LABELS[ai] || ai}</span>` : '—'}
+            <div class="text-muted mt-1">${escHtml((c.explanation || '').replace(/^AI-GENERATED:\s*/, ''))}</div></td>
+        <td><select class="form-select form-select-sm" id="contra-label-${c.id}" ${editable ? '' : 'disabled'}>${options}</select></td>
+        <td><span class="badge bg-${STATUS_CLS[c.reviewer_status] || 'secondary'} small">${c.reviewer_status_display || c.reviewer_status}</span></td>
+        <td class="text-nowrap">${editable ? `
+          <button class="btn btn-sm btn-success py-0" onclick="reviewContradiction('${c.id}', 'REVIEWED')" title="Save this label as reviewed">
+            <i class="bi bi-check-lg"></i> Save</button>
+          <button class="btn btn-sm btn-outline-danger py-0" onclick="reviewContradiction('${c.id}', 'REJECTED')" title="Pair is unusable">
+            <i class="bi bi-x-lg"></i></button>` : ''}</td>
+      </tr>`;
+    }).join('');
+  } catch (err) {
+    tbody.innerHTML = `<tr><td colspan="6" class="text-center text-danger py-3">Could not load examples: ${escHtml(err.message || String(err))}</td></tr>`;
+  }
+}
+
+async function reviewContradiction(id, status) {
+  const body = { reviewer_status: status };
+  if (status === 'REVIEWED') body.relationship_label = document.getElementById(`contra-label-${id}`).value;
+  try {
+    await API.patch(`/api/datasets/contradictions/${id}/`, body);
+    await loadContradictions();
+    loadStats();
+  } catch (err) {
+    showAlert('Could not save: ' + err.message);
+  }
+}
+
+document.getElementById('contra-filter').addEventListener('change', loadContradictions);
+
+async function loadBenchmark() {
+  try {
+    const data = await API.get('/api/datasets/retrieval-benchmark/');
+    const items = data.results ?? data;
+    const tbody = document.getElementById('benchmark-tbody');
+    if (!items.length) { tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-3">No benchmark items.</td></tr>'; return; }
+    tbody.innerHTML = items.slice(0,50).map(b => `
+      <tr><td><strong>${escHtml(b.query_id)}</strong></td>
+      <td class="text-truncate" style="max-width:200px">${escHtml(b.user_query)}</td>
+      <td><span class="badge bg-light text-dark border small">${escHtml(b.query_type_display||b.query_type)}</span></td>
+      <td>${(b.relevant_source_ids||[]).length} source(s)</td>
+      <td><span class="badge bg-${STATUS_CLS[b.reviewer_status]||'secondary'} small">${b.reviewer_status_display||b.reviewer_status}</span></td></tr>`).join('');
+  } catch {}
+}
+
+document.getElementById('ner-filter-label').addEventListener('change', function() { loadNER(this.value); });
+
+loadStats(); loadNER(''); loadEvClaims(); loadContradictions(); loadBenchmark(); loadNerDocs();
+</script>
+{% endblock %}

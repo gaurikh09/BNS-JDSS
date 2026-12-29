@@ -1,0 +1,364 @@
+{% extends "frontend/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Submissions — BNS-JDSS" %}{% endblock %}
+{% block content %}
+<div class="page-header d-flex justify-content-between align-items-center">
+  <h4 class="mb-0"><i class="bi bi-chat-square-text me-2"></i>{% trans "Submissions" %}</h4>
+  <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal-new-sub">
+    <i class="bi bi-plus-circle me-1"></i>{% trans "File Submission" %}
+  </button>
+</div>
+
+<div class="row g-2 mb-3">
+  <div class="col-sm-5 col-md-4">
+    <select class="form-select form-select-sm" id="sub-case-sel">
+      <option value="">{% trans "— Select case —" %}</option>
+    </select>
+  </div>
+  <div class="col-auto">
+    <div class="btn-group btn-group-sm" id="sub-party-filter">
+      <button class="btn btn-outline-secondary active" data-party="">{% trans "All" %}</button>
+      <button class="btn btn-outline-primary"  data-party="PROSECUTION">{% trans "Prosecution" %}</button>
+      <button class="btn btn-outline-danger"   data-party="DEFENCE">{% trans "Defence" %}</button>
+    </div>
+  </div>
+  <div class="col-auto ms-auto">
+    <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-compare-link">
+      <i class="bi bi-arrows-expand me-1"></i>{% trans "Compare P vs D" %}
+    </button>
+  </div>
+</div>
+
+<div id="submissions-area">
+  <p class="text-muted small text-center py-4">{% trans "Select a case to view submissions." %}</p>
+</div>
+
+<!-- Comparison panel (shown when toggled) -->
+<div id="compare-panel" class="d-none mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-white fw-semibold d-flex justify-content-between">
+      <span><i class="bi bi-arrows-expand me-2"></i>{% trans "Prosecution vs Defence Comparison" %}</span>
+      <button class="btn btn-sm btn-outline-secondary" id="btn-hide-compare">{% trans "Hide" %}</button>
+    </div>
+    <div class="card-body" id="compare-body">{% trans "Loading…" %}</div>
+  </div>
+</div>
+
+<!-- New Submission Modal -->
+<div class="modal fade" id="modal-new-sub" tabindex="-1">
+  <div class="modal-dialog modal-lg"><div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title">{% trans "File Submission" %}</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+    </div>
+    <div class="modal-body">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label small">{% trans "Case" %} <span class="text-danger">*</span></label>
+          <select class="form-select form-select-sm" id="sub-form-case"></select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small">{% trans "Party" %}</label>
+          <select class="form-select form-select-sm" id="sub-party">
+            <option value="PROSECUTION">{% trans "Prosecution" %}</option>
+            <option value="DEFENCE">{% trans "Defence" %}</option>
+            <option value="COURT">{% trans "Court" %}</option>
+            <option value="AMICUS">{% trans "Amicus" %}</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small">{% trans "Type" %}</label>
+          <select class="form-select form-select-sm" id="sub-type">
+            <option value="WRITTEN_SUBMISSION">{% trans "Written Submission" %}</option>
+            <option value="PETITION">{% trans "Petition" %}</option>
+            <option value="ARGUMENT">{% trans "Argument" %}</option>
+            <option value="REPLY">{% trans "Reply" %}</option>
+            <option value="BAIL_APPLICATION">{% trans "Bail Application" %}</option>
+            <option value="CHARGE_SHEET">{% trans "Charge Sheet" %}</option>
+            <option value="OTHER">{% trans "Other" %}</option>
+          </select>
+        </div>
+        <div class="col-md-8">
+          <label class="form-label small">{% trans "Title" %}</label>
+          <input type="text" class="form-control form-control-sm" id="sub-title">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label small">{% trans "Filed Date" %}</label>
+          <input type="date" class="form-control form-control-sm" id="sub-date">
+        </div>
+        <div class="col-12">
+          <label class="form-label small">{% trans "Summary / Full Text" %}</label>
+          <textarea class="form-control form-control-sm" id="sub-summary" rows="5"
+                    placeholder="{% trans 'Enter full submission text. The AI will extract claims automatically.' %}"></textarea>
+        </div>
+      </div>
+      <div id="sub-error" class="alert alert-danger d-none mt-2 py-2 small"></div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+      <button type="button" class="btn btn-primary btn-sm" id="btn-save-sub">
+        <span id="btn-sub-txt">{% trans "File &amp; Analyse" %}</span>
+        <span id="btn-sub-spin" class="spinner-border spinner-border-sm ms-1 d-none"></span>
+      </button>
+    </div>
+  </div></div>
+</div>
+<!-- Submission claims modal -->
+<div class="modal fade" id="modal-sub" tabindex="-1">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title" id="sub-modal-title"></h5>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+    </div>
+    <div class="modal-body" id="sub-modal-body"></div>
+  </div></div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+'use strict';
+if (!Auth.isLoggedIn()) window.location.href = '/app/login/';
+let currentCaseId = '';
+let currentPartyFilter = '';
+
+async function loadCases() {
+  try {
+    const data  = await API.get('/api/cases/');
+    const cases = data.results ?? data;
+    if (!cases.length) {
+      showAlert('No cases found. Register a case first.', 'warning');
+      return;
+    }
+    const opts  = cases.map(c =>
+      `<option value="${c.id}">${escHtml(c.case_number)} — ${escHtml(c.title.slice(0,40))}</option>`
+    ).join('');
+    ['sub-case-sel','sub-form-case'].forEach(id => {
+      document.getElementById(id).innerHTML =
+        '<option value="">— Select case —</option>' + opts;
+    });
+
+    // Pre-select from query string in BOTH selectors
+    const cid = new URLSearchParams(window.location.search).get('case');
+    if (cid) {
+      document.getElementById('sub-case-sel').value  = cid;
+      document.getElementById('sub-form-case').value = cid;
+      currentCaseId = cid;
+      loadSubs();
+    }
+  } catch(err) {
+    showAlert('Could not load cases: ' + err.message);
+  }
+}
+
+async function loadSubs() {
+  if (!currentCaseId) return;
+  const url = `/api/submissions/?case=${currentCaseId}${currentPartyFilter ? '&party='+currentPartyFilter : ''}`;
+  try {
+    const data = await API.get(url);
+    const subs = data.results ?? data;
+    const area = document.getElementById('submissions-area');
+    document.getElementById('btn-compare-link').href = '#';
+    if (!subs.length) {
+      area.innerHTML = '<p class="text-muted small text-center py-4">No submissions filed.</p>';
+      return;
+    }
+    const PARTY_CLS = { PROSECUTION:'primary', DEFENCE:'danger', COURT:'dark', AMICUS:'secondary' };
+    area.innerHTML = `<div class="row g-3">${subs.map(s => `
+      <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+          <div class="card-header d-flex justify-content-between align-items-center bg-white py-2">
+            <span class="badge bg-${PARTY_CLS[s.party]||'secondary'}">${escHtml(s.party_display||s.party)}</span>
+            <span class="small text-muted">${fmtDate(s.filed_date)}</span>
+          </div>
+          <div class="card-body small">
+            <h6 class="card-title">${escHtml(s.title||s.submission_type_display||s.submission_type)}</h6>
+            <p class="text-muted mb-2">${escHtml(s.submission_type_display||s.submission_type)} v${s.version}</p>
+            <div class="d-flex gap-2 flex-wrap mb-2">
+              <span class="badge bg-light text-dark border">${s.claim_count} claims</span>
+              <span class="badge bg-light text-dark border">${s.citation_count} citations</span>
+              ${s.input_language === 'hi' ? '<span class="badge bg-info text-dark me-1">Hindi input</span>' : ''}${s.extraction_done ? '<span class="badge bg-success">Analysed</span>'
+                : '<span class="badge bg-secondary">Pending analysis</span>'}
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-primary"
+               onclick="viewSub('${s.id}')">View Claims</button>
+            ${!s.extraction_done ? `<button class="btn btn-sm btn-outline-secondary ms-1"
+              onclick="reanalyse('${s.id}')"><i class="bi bi-cpu me-1"></i>Analyse</button>` : ''}
+          </div>
+        </div>
+      </div>`).join('')}</div>`;
+  } catch(err) { showAlert(err.message); }
+}
+
+async function viewSub(subId) {
+  try {
+    const sub = await API.get(`/api/submissions/${subId}/`);
+    const claims = sub.claims || [];
+    const cits   = sub.citations || [];
+    const isHi = sub.input_language === 'hi';
+    const claimHtml = c => {
+      const hi = c.language === 'hi';
+      const unverified = hi && c.span_verified === false;
+      return `<div class="card mb-2"><div class="card-body small">
+        <span class="badge bg-warning text-dark me-1">${escHtml(_t('ALLEGATION'))}</span>
+        <strong>[${escHtml(c.claim_type)}]</strong>
+        ${hi ? `<span class="badge bg-info text-dark ms-1" lang="hi">हिंदी</span>` : ''}
+        ${unverified ? `<span class="badge bg-danger ms-1">${escHtml(_t('Not found in the original text'))}</span>` : ''}
+        <div class="${hi ? 'hindi-text' : ''} mt-1" ${hi ? 'lang="hi"' : ''}>${escHtml(c.claim_text)}</div>
+        ${c.claim_text_en ? `<div class="text-muted mt-1"><em>${escHtml(_t('English gloss (AI, unverified)'))}:</em> ${escHtml(c.claim_text_en)}</div>` : ''}
+        ${c.source_passage ? `<p class="text-muted mt-1 mb-0 ${hi ? 'hindi-text' : ''}" ${hi ? 'lang="hi"' : ''}><em>${escHtml(_t('Source'))}: ${escHtml(c.source_passage.slice(0,300))}</em></p>` : ''}
+        ${citedSectionsHtml((c.citations || []).map(x => x.cited_section).filter(Boolean))}
+      </div></div>`;
+    };
+    document.getElementById('sub-modal-title').textContent = sub.title || sub.submission_type;
+    document.getElementById('sub-modal-body').innerHTML = `
+      <div class="alert alert-warning small">${escHtml(_t('AI-GENERATED — All claims are ALLEGATIONS unless changed by court finding.'))}</div>
+      ${isHi && sub.extraction_warning ? `<div class="alert alert-danger small hindi-warning" role="alert">
+        <strong>${escHtml(_t('Hindi extraction warning'))}:</strong> ${escHtml(_t(sub.extraction_warning))}</div>` : ''}
+      <p class="text-muted small">${escHtml(sub.ai_summary_label || '')}</p>
+      <h6>${escHtml(_t('Claims'))} (${claims.length})</h6>
+      ${claims.map(claimHtml).join('') || `<p class="text-muted">${escHtml(_t('None extracted.'))}</p>`}
+      <h6>${escHtml(_t('Citations'))} (${cits.length})</h6>
+      ${cits.map(c => `<div class="mb-2 small">
+        <div class="d-flex gap-2 flex-wrap">
+          <span>${escHtml(c.act_code)} s.${escHtml(c.section_number)}</span>
+          <span class="badge bg-${c.verification_status==='VERIFIED_EXISTS'||c.verification_status==='VERIFIED_MATCH'?'success':c.verification_status==='NOT_FOUND'||c.verification_status==='HALLUCINATED'?'danger':'warning'} text-dark">${escHtml(c.verification_status)}</span>
+          ${c.citation_warning ? `<span class="text-danger">${escHtml(c.citation_warning)}</span>` : ''}
+        </div>${citedSectionsHtml(c.cited_section ? [c.cited_section] : [])}</div>`).join('') || `<p class="text-muted">${escHtml(_t('None.'))}</p>`}`;
+    new bootstrap.Modal(document.getElementById('modal-sub')).show();
+  } catch(err) { showAlert(err.message); }
+}
+
+async function reanalyse(subId) {
+  try {
+    const r = await API.post(`/api/submissions/${subId}/analyse/`);
+    showAlert(`${_t('Analysis done.')} ${_t('Claims')}: ${r.claims_found}, ${_t('Citations')}: ${r.citations_found}, ${_t('Contradictions')}: ${r.contradictions_found}`,
+      r.language === 'hi' ? 'warning' : 'success');
+    loadSubs();
+  } catch(err) { showAlert(err.message); }
+}
+
+// Party filter buttons
+document.getElementById('sub-party-filter').addEventListener('click', e => {
+  const btn = e.target.closest('[data-party]');
+  if (!btn) return;
+  document.querySelectorAll('#sub-party-filter .btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentPartyFilter = btn.dataset.party;
+  loadSubs();
+});
+
+document.getElementById('sub-case-sel').addEventListener('change', function() {
+  currentCaseId = this.value;
+  loadSubs();
+});
+
+// Compare
+document.getElementById('btn-compare-link').addEventListener('click', async e => {
+  e.preventDefault();
+  if (!currentCaseId) { showAlert('Select a case first.', 'warning'); return; }
+  try {
+    const panel = document.getElementById('compare-panel');
+    panel.classList.remove('d-none');
+    const body  = document.getElementById('compare-body');
+    body.innerHTML = 'Loading…';
+    const data  = await API.get(`/api/submissions/compare/?case=${currentCaseId}`);
+    const contra = data.contradictions || [];
+    body.innerHTML = `
+      <div class="row g-3">
+        <div class="col-md-6">
+          <h6 class="text-primary">Prosecution (${data.prosecution.length} submission(s))</h6>
+          ${data.prosecution.map(s=>`<div class="mb-2 small"><strong>${escHtml(s.title||s.submission_type)}</strong>
+            <span class="text-muted ms-2">${s.claims?.length||0} claims</span></div>`).join('')||'<p class="text-muted small">None.</p>'}
+        </div>
+        <div class="col-md-6">
+          <h6 class="text-danger">Defence (${data.defence.length} submission(s))</h6>
+          ${data.defence.map(s=>`<div class="mb-2 small"><strong>${escHtml(s.title||s.submission_type)}</strong>
+            <span class="text-muted ms-2">${s.claims?.length||0} claims</span></div>`).join('')||'<p class="text-muted small">None.</p>'}
+        </div>
+      </div>
+      <h6 class="mt-3">Contradiction Flags (${contra.length})</h6>
+      <div class="ai-label-strip mb-2">${data.note||''}</div>
+      ${contra.map(f=>`
+        <div class="alert alert-warning small py-2 mb-2">
+          <div class="ai-label-strip mb-1">AI-GENERATED — NOT a finding of fact</div>
+          <strong>[${f.severity}]</strong> ${escHtml(f.party_a)} vs ${escHtml(f.party_b)}<br>
+          A: <em>${escHtml(f.passage_a.slice(0,120))}</em><br>
+          B: <em>${escHtml(f.passage_b.slice(0,120))}</em>
+        </div>`).join('')||'<p class="text-muted small">No contradiction flags.</p>'}`;
+  } catch(err) { showAlert(err.message); }
+});
+
+document.getElementById('btn-hide-compare').addEventListener('click', () => {
+  document.getElementById('compare-panel').classList.add('d-none');
+});
+
+// Save new submission
+document.getElementById('btn-save-sub').addEventListener('click', async () => {
+  const errEl = document.getElementById('sub-error');
+  errEl.classList.add('d-none');
+
+  // Sync: if main case selector has a value but form selector is blank, use it
+  if (!document.getElementById('sub-form-case').value && currentCaseId) {
+    document.getElementById('sub-form-case').value = currentCaseId;
+  }
+
+  const payload = {
+    case:            document.getElementById('sub-form-case').value,
+    party:           document.getElementById('sub-party').value,
+    submission_type: document.getElementById('sub-type').value,
+    title:           document.getElementById('sub-title').value.trim(),
+    filed_date:      document.getElementById('sub-date').value || null,
+    summary:         document.getElementById('sub-summary').value.trim(),
+  };
+  if (!payload.case) {
+    errEl.textContent = 'Please select a case.';
+    errEl.classList.remove('d-none');
+    return;
+  }
+  if (!payload.summary) {
+    errEl.textContent = 'Submission text is required.';
+    errEl.classList.remove('d-none');
+    return;
+  }
+
+  const btnTxt = document.getElementById('btn-sub-txt');
+  const spin   = document.getElementById('btn-sub-spin');
+  const btn    = document.getElementById('btn-save-sub');
+  btnTxt.textContent = 'Filing…';
+  spin.classList.remove('d-none');
+  btn.disabled = true;
+  try {
+    const created = await API.post('/api/submissions/', payload);
+    bootstrap.Modal.getInstance(document.getElementById('modal-new-sub')).hide();
+    // Reset form
+    ['sub-title','sub-summary'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('sub-date').value = '';
+    showAlert('Submission filed and analysis triggered.', 'success');
+    try {
+      const done = await API.get(`/api/submissions/${created.id}/`);
+      if (done.input_language === 'hi') showAlert(done.extraction_warning, 'warning');
+    } catch {}
+    // Sync list selector and reload
+    document.getElementById('sub-case-sel').value = payload.case;
+    currentCaseId = payload.case;
+    loadSubs();
+  } catch(err) {
+    errEl.textContent = err.message;
+    errEl.classList.remove('d-none');
+  } finally {
+    btnTxt.textContent = 'File & Analyse';
+    spin.classList.add('d-none');
+    btn.disabled = false;
+  }
+});
+
+loadCases();
+
+// When modal opens, sync case selector from main filter and clear errors
+document.getElementById('modal-new-sub').addEventListener('show.bs.modal', () => {
+  if (currentCaseId) document.getElementById('sub-form-case').value = currentCaseId;
+  document.getElementById('sub-error').classList.add('d-none');
+});
+</script>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "frontend/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Profile — BNS-JDSS" %}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h4 class="mb-0"><i class="bi bi-person me-2"></i>{% trans "My Profile" %}</h4>
+</div>
+
+<div class="row justify-content-center mt-3">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body p-4" id="profile-block">
+        <p class="text-muted">{% trans "Loading…" %}</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+'use strict';
+if (!Auth.isLoggedIn()) window.location.href = '/app/login/';
+
+async function loadProfile() {
+  try {
+    const p = await API.get('/api/auth/profile/');
+    const ROLE_CLS = { ADMIN:'dark', PROSECUTION:'primary', DEFENCE:'danger',
+                       REVIEWER:'success', RESEARCH:'secondary' };
+    document.getElementById('profile-block').innerHTML = `
+      <div class="d-flex align-items-center mb-3">
+        <i class="bi bi-person-circle fs-1 me-3 text-primary"></i>
+        <div>
+          <h5 class="mb-0">${escHtml(p.first_name)} ${escHtml(p.last_name)}</h5>
+          <p class="text-muted mb-1">@${escHtml(p.username)}</p>
+          <span class="badge bg-${ROLE_CLS[p.role]||'secondary'}">${escHtml(p.role)}</span>
+        </div>
+      </div>
+      <hr>
+      <table class="table table-borderless table-sm">
+        <tr><td class="text-muted w-30">Email</td><td>${escHtml(p.email)}</td></tr>
+        <tr><td class="text-muted">Organisation</td><td>${escHtml(p.organisation||'—')}</td></tr>
+        <tr><td class="text-muted">Bar Registration</td><td>${escHtml(p.bar_registration||'—')}</td></tr>
+        <tr><td class="text-muted">Joined</td><td>${fmtDate(p.date_joined)}</td></tr>
+        <tr><td class="text-muted">Last Login</td><td>${fmtDateTime(p.last_login)}</td></tr>
+      </table>`;
+  } catch(err) { document.getElementById('profile-block').innerHTML = `<p class="text-danger">${err.message}</p>`; }
+}
+
+loadProfile();
+</script>
+{% endblock %}

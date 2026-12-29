@@ -1,0 +1,231 @@
+{% extends "frontend/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Analysis — BNS-JDSS" %}{% endblock %}
+{% block content %}
+<div class="page-header d-flex justify-content-between align-items-center">
+  <h4 class="mb-0"><i class="bi bi-cpu me-2"></i>{% trans "AI Analysis" %}</h4>
+</div>
+
+<div class="row g-2 mb-4">
+  <div class="col-sm-5 col-md-4">
+    <select class="form-select form-select-sm" id="ana-case-sel">
+      <option value="">{% trans "— Select case —" %}</option>
+    </select>
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-primary btn-sm" id="btn-run-ana">
+      <i class="bi bi-play-fill me-1"></i>{% trans "Run Analysis" %}
+      <span id="btn-ana-spin" class="spinner-border spinner-border-sm ms-1 d-none"></span>
+    </button>
+  </div>
+</div>
+
+<div class="alert alert-purple small py-2 bg-light border-start border-4 border-primary">
+  <i class="bi bi-robot me-1"></i>
+  <strong>{% trans "AI-GENERATED" %}</strong> {% trans "— All analysis findings require review by a qualified legal professional. The AI does not determine guilt, innocence, or admissibility." %}
+</div>
+
+<!-- Analysis list + detail -->
+<div class="row g-4" id="ana-main" style="display:none">
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold small">{% trans "Analysis Versions" %}</div>
+      <div class="list-group list-group-flush" id="ana-list"></div>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <div id="ana-detail-area">
+      <p class="text-muted small">{% trans "Select an analysis version." %}</p>
+    </div>
+  </div>
+</div>
+<div id="ana-empty" class="empty-state empty-state-card">
+  <i class="bi bi-cpu"></i>
+  <strong>{% trans "No analysis selected" %}</strong>
+  <span>{% trans "Select a case above, then run an analysis to see issues, evidence mapping and statutory findings." %}</span>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+'use strict';
+if (!Auth.isLoggedIn()) window.location.href = '/app/login/';
+let currentCaseId = '';
+
+async function loadCases() {
+  const data = await API.get('/api/cases/');
+  const cases = data.results ?? data;
+  document.getElementById('ana-case-sel').innerHTML =
+    '<option value="">— Select case —</option>' +
+    cases.map(c=>`<option value="${c.id}">${escHtml(c.case_number)} — ${escHtml(c.title.slice(0,40))}</option>`).join('');
+  const cid = new URLSearchParams(window.location.search).get('case');
+  if (cid) { document.getElementById('ana-case-sel').value = cid; currentCaseId = cid; loadAnalyses(cid); }
+}
+
+async function loadAnalyses(caseId) {
+  try {
+    const data = await API.get(`/api/analysis/?case=${caseId}`);
+    const items = data.results ?? data;
+    const list  = document.getElementById('ana-list');
+    if (!items.length) {
+      document.getElementById('ana-main').style.display = 'none';
+      document.getElementById('ana-empty').textContent = 'No analyses yet. Click Run Analysis.';
+      return;
+    }
+    document.getElementById('ana-main').style.display = 'flex';
+    document.getElementById('ana-empty').style.display = 'none';
+    list.innerHTML = items.map((a,i) => `
+      <button type="button" class="list-group-item list-group-item-action small text-start"
+         onclick="loadAnaDetail('${a.id}')">
+        <div class="d-flex justify-content-between">
+          <span class="fw-semibold">v${a.version}</span>
+          <span class="badge bg-${a.status==='COMPLETED'?'success':'secondary'}">${a.status}</span>
+        </div>
+        <small class="text-muted">${fmtDateTime(a.created_at)}</small><br>
+        <small>${escHtml(a.llm_model||'')} | ${a.finding_count||0} findings</small>
+      </button>`).join('');
+    if (items[0]) loadAnaDetail(items[0].id);
+  } catch(err) { showAlert(err.message); }
+}
+
+async function loadAnaDetail(anaId) {
+  const area = document.getElementById('ana-detail-area');
+  area.innerHTML = '<p class="text-muted small">Loading…</p>';
+  try {
+    const a = await API.get(`/api/analysis/${anaId}/`);
+    const FTYPE_CLS = { AGREED_FACT:'success', DISPUTED_FACT:'danger', LEGAL_INGREDIENT:'primary',
+      EXCEPTION:'info', UNCERTAINTY:'secondary', EVIDENCE_LINK:'warning',
+      PROCEDURAL_Q:'dark', MISSING_INFO:'secondary', COUNTERARGUMENT:'warning',
+      LEGAL_AUTHORITY:'primary' };
+    const byType = {};
+    (a.findings||[]).forEach(f => { (byType[f.finding_type] = byType[f.finding_type]||[]).push(f); });
+
+    area.innerHTML = `
+      <div class="card shadow-sm mb-3">
+        <div class="card-body small">
+          <div class="d-flex justify-content-between flex-wrap gap-2 mb-2">
+            <span><strong>v${a.version}</strong> — ${a.stage_at_analysis}</span>
+            <span class="badge bg-${a.status==='COMPLETED'?'success':'secondary'}">${a.status}</span>
+          </div>
+          <div class="row g-1 small text-muted">
+            <div class="col-6">Model: <strong>${escHtml(a.llm_model||'—')}</strong></div>
+            <div class="col-6">Sections retrieved: <strong>${a.sections_retrieved}</strong></div>
+            <div class="col-6">Template: <strong>${escHtml(a.template_version||'—')}</strong></div>
+            <div class="col-6">Findings: <strong>${(a.findings||[]).length}</strong></div>
+          </div>
+          ${a.version > 1 ? `<button type="button" class="btn btn-sm btn-outline-primary mt-2" onclick="showAnaDiff('${a.id}')">
+            <i class="bi bi-arrow-left-right me-1"></i>Compare with previous version</button>` : ''}
+          ${a.status === 'FAILED' && a.error_message ? `<div class="alert alert-danger small py-1 mt-2 mb-0">${escHtml(a.error_message)}</div>` : ''}
+          ${a.status === 'RUNNING' ? `<div class="alert alert-info small py-1 mt-2 mb-0">Running on the server… this page refreshes when it finishes.</div>` : ''}
+        </div>
+      </div>
+      <div id="ana-diff-area"></div>
+      ${a.executive_summary ? `
+        <div class="ai-label-strip mb-2">AI-GENERATED executive summary</div>
+        <div class="source-preview mb-3"><pre>${escHtml(a.executive_summary)}</pre></div>` : ''}
+      ${a.key_questions?.length ? `
+        <h6 class="mt-3">Key Questions for Reviewer</h6>
+        <ul class="small">${a.key_questions.map(q=>`<li>${escHtml(q)}</li>`).join('')}</ul>` : ''}
+      <h6 class="mt-3">Findings by Type</h6>
+      <div class="accordion" id="findings-accordion">
+      ${Object.entries(byType).map(([ftype, flist], idx) => `
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed py-2 small" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#acc-${idx}">
+              <span class="badge bg-${FTYPE_CLS[ftype]||'secondary'} me-2">${flist.length}</span>
+              ${escHtml(ftype.replace(/_/g,' '))}
+            </button>
+          </h2>
+          <div id="acc-${idx}" class="accordion-collapse collapse">
+            <div class="accordion-body p-2">
+              ${flist.map(f => `
+                <div class="card border-0 bg-light mb-2">
+                  <div class="card-body py-2 small">
+                    <div class="d-flex justify-content-between mb-1">
+                      <span class="fw-semibold">${escHtml(f.heading||'')}</span>
+                      <span>${statusBadge(f.review_status, REVIEW_MAP)}</span>
+                    </div>
+                    <div class="ai-label-strip mb-1">${escHtml(f.ai_label||'AI-GENERATED')}</div>
+                    <p class="mb-1">${escHtml(f.content.slice(0,400))}${f.content.length>400?'…':''}</p>
+                    ${citedSectionsHtml(f.cited_sections)}
+                    ${f.prosecution_position?`<p class="mb-0 text-muted"><strong>P:</strong> ${escHtml(f.prosecution_position.slice(0,150))}</p>`:''}
+                    ${f.defence_position?`<p class="mb-0 text-muted"><strong>D:</strong> ${escHtml(f.defence_position.slice(0,150))}</p>`:''}
+                  </div>
+                </div>`).join('')}
+            </div>
+          </div>
+        </div>`).join('')}
+      </div>
+      ${a.uncertainty_statement ? `
+        <div class="alert alert-warning small mt-3 py-2">
+          <strong>AI Uncertainty:</strong> ${escHtml(a.uncertainty_statement.slice(0,400))}
+        </div>` : ''}
+      <p class="small mt-3">${escHtml(a.disclaimer||'AI-GENERATED DECISION SUPPORT — NOT A JUDICIAL ORDER.')}</p>`;
+  } catch(err) { area.innerHTML = `<p class="text-danger small">${err.message}</p>`; }
+}
+
+async function showAnaDiff(anaId) {
+  const area = document.getElementById('ana-diff-area');
+  area.innerHTML = '<p class="text-muted small">Comparing…</p>';
+  try {
+    const d = await API.get(`/api/analysis/${anaId}/diff/`);
+    const li = (arr, cls) => arr.length
+      ? `<ul class="mb-2">${arr.map(f => `<li class="${cls}">[${escHtml(f.finding_type)}] ${escHtml(f.heading||'')}</li>`).join('')}</ul>`
+      : '<p class="text-muted mb-2">None.</p>';
+    area.innerHTML = `
+      <div class="card shadow-sm mb-3 border-primary">
+        <div class="card-header bg-white small d-flex justify-content-between">
+          <span><strong>v${d.old.version} → v${d.new.version}</strong>
+            (${escHtml(d.old.llm_model||'?')} → ${escHtml(d.new.llm_model||'?')}) · ${d.unchanged} findings unchanged</span>
+          <button class="btn-close btn-sm" onclick="document.getElementById('ana-diff-area').innerHTML=''"></button>
+        </div>
+        <div class="card-body small" style="max-height:460px;overflow:auto">
+          <table class="table table-sm mb-2"><thead><tr><th>Type</th><th>v${d.old.version}</th><th>v${d.new.version}</th></tr></thead>
+            <tbody>${d.counts.map(c => `<tr><td>${escHtml(c.finding_type.replace(/_/g,' '))}</td><td>${c.old}</td>
+              <td class="${c.new>c.old?'text-success':c.new<c.old?'text-danger':''}">${c.new}</td></tr>`).join('')}</tbody></table>
+          <div class="fw-semibold">New in v${d.new.version}</div>${li(d.only_in_new, 'text-success')}
+          <div class="fw-semibold">Dropped since v${d.old.version}</div>${li(d.only_in_old, 'text-danger')}
+          <div class="fw-semibold">Retrieved sections</div>
+          <p class="mb-2">Added: ${escHtml(d.sections_added.join(', ')||'none')}<br>Dropped: ${escHtml(d.sections_dropped.join(', ')||'none')}</p>
+          ${d.summary_diff.length ? `<div class="fw-semibold">Executive summary</div>
+            <pre class="small" style="white-space:pre-wrap">${d.summary_diff.map(l =>
+              `<div class="${l.startsWith('+')?'text-success':l.startsWith('-')?'text-danger':'text-muted'}">${escHtml(l)}</div>`).join('')}</pre>` : ''}
+        </div>
+      </div>`;
+  } catch(err) { area.innerHTML = `<p class="text-danger small">${escHtml(err.message)}</p>`; }
+}
+
+document.getElementById('ana-case-sel').addEventListener('change', function() {
+  currentCaseId = this.value; if (currentCaseId) loadAnalyses(currentCaseId);
+});
+
+document.getElementById('btn-run-ana').addEventListener('click', async () => {
+  if (!currentCaseId) { showAlert('Select a case first.', 'warning'); return; }
+  const btn  = document.getElementById('btn-run-ana');
+  const spin = document.getElementById('btn-ana-spin');
+  btn.disabled = true; spin.classList.remove('d-none');
+  try {
+    // Runs on the server in the background; poll until it finishes.
+    const started = await API.post('/api/analysis/run/',
+      { case: currentCaseId, trigger: 'MANUAL', background: true });
+    showAlert(`Analysis v${started.version} started. With the local LLM this takes a few minutes; you can leave this page.`, 'info');
+    loadAnalyses(currentCaseId);
+    const caseAtStart = currentCaseId;
+    const t0 = Date.now();
+    while (true) {
+      await new Promise(r => setTimeout(r, 5000));
+      const a = await API.get(`/api/analysis/${started.id}/`);
+      const secs = Math.round((Date.now() - t0) / 1000);
+      spin.title = `${secs}s`;
+      if (a.status === 'COMPLETED') { showAlert(`Analysis v${a.version} complete in ${secs}s.`, 'success'); break; }
+      if (a.status === 'FAILED') { showAlert(`Analysis failed: ${a.error_message || 'unknown error'}`); break; }
+    }
+    if (currentCaseId === caseAtStart) loadAnalyses(currentCaseId);
+  } catch(err) { showAlert(err.message); }
+  finally { btn.disabled = false; spin.classList.add('d-none'); }
+});
+
+loadCases();
+</script>
+{% endblock %}

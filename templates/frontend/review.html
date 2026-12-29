@@ -1,0 +1,163 @@
+{% extends "frontend/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Human Review — BNS-JDSS" %}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h4 class="mb-0"><i class="bi bi-check2-square me-2"></i>{% trans "Human Review" %}</h4>
+  <p class="text-muted small mb-0">{% trans "Accept, reject, edit or flag AI findings and report sections" %}</p>
+</div>
+
+<div class="row g-2 mb-4">
+  <div class="col-sm-5 col-md-4">
+    <select class="form-select form-select-sm" id="rev-case-sel">
+      <option value="">{% trans "— Select case —" %}</option>
+    </select>
+  </div>
+  <div class="col-auto">
+    <div class="btn-group btn-group-sm" id="rev-type-filter">
+      <button class="btn btn-outline-secondary active" data-type="findings">{% trans "Analysis Findings" %}</button>
+      <button class="btn btn-outline-secondary" data-type="sections">{% trans "Report Sections" %}</button>
+    </div>
+  </div>
+</div>
+
+<div class="alert alert-info small py-2 mb-3">
+  <i class="bi bi-person-check me-1"></i>
+  <strong>{% trans "Reviewer:" %}</strong> {% trans "You may accept, reject, edit, or flag each AI finding. Original AI content is always preserved separately. Accepted findings do not constitute legal determinations." %}
+</div>
+
+<div id="review-area">
+  <p class="text-muted small text-center py-4">{% trans "Select a case and review type." %}</p>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+'use strict';
+if (!Auth.isLoggedIn()) window.location.href = '/app/login/';
+const user = Auth.getUser();
+if (!user || !['REVIEWER','ADMIN'].includes(user.role)) {
+  document.getElementById('review-area').innerHTML =
+    '<div class="alert alert-danger">This page requires Reviewer or Admin role.</div>';
+}
+
+let reviewType = 'findings';
+let currentCaseId = '';
+
+async function loadCases() {
+  const data  = await API.get('/api/cases/');
+  const cases = data.results ?? data;
+  document.getElementById('rev-case-sel').innerHTML =
+    '<option value="">— Select case —</option>' +
+    cases.map(c=>`<option value="${c.id}">${escHtml(c.case_number)} — ${escHtml(c.title.slice(0,40))}</option>`).join('');
+}
+
+async function loadReviewItems() {
+  if (!currentCaseId) return;
+  const area = document.getElementById('review-area');
+  area.innerHTML = '<p class="text-muted small">Loading…</p>';
+  try {
+    if (reviewType === 'findings') {
+      const ana = await API.get(`/api/analysis/?case=${currentCaseId}&status=COMPLETED`);
+      const analyses = ana.results ?? ana;
+      if (!analyses.length) { area.innerHTML = '<p class="text-muted small">No completed analyses.</p>'; return; }
+      const latest = analyses[0];
+      const findings = await API.get(`/api/analysis/${latest.id}/findings/?review_status=PENDING`);
+      const flist = findings.results ?? findings;
+      area.innerHTML = `<h6 class="small text-muted mb-3">Analysis v${latest.version} — ${flist.length} pending findings</h6>` +
+        (flist.length ? flist.map(f => renderFindingCard(latest.id, f)).join('') :
+         '<p class="text-muted small">No pending findings.</p>');
+    } else {
+      const rpts = await API.get(`/api/reports/?case=${currentCaseId}`);
+      const reports = rpts.results ?? rpts;
+      if (!reports.length) { area.innerHTML = '<p class="text-muted small">No reports.</p>'; return; }
+      const latest = reports[0];
+      const rpt = await API.get(`/api/reports/${latest.id}/`);
+      const pending = (rpt.sections||[]).filter(s => s.status === 'PENDING');
+      area.innerHTML = `<h6 class="small text-muted mb-3">Report v${latest.version} — ${pending.length} pending sections</h6>` +
+        (pending.length ? pending.map(s => renderSectionCard(latest.id, s)).join('') :
+         '<p class="text-muted small">All sections reviewed.</p>');
+    }
+  } catch(err) { area.innerHTML = `<p class="text-danger small">${err.message}</p>`; }
+}
+
+function renderFindingCard(anaId, f) {
+  return `<div class="card shadow-sm mb-3" id="finding-${f.id}">
+    <div class="card-header d-flex justify-content-between bg-white py-2 small">
+      <span><span class="badge bg-secondary me-1">${escHtml(f.finding_type_display||f.finding_type)}</span>
+        ${escHtml(f.heading||'')}</span>
+      ${statusBadge(f.review_status, REVIEW_MAP)}
+    </div>
+    <div class="card-body small">
+      <div class="ai-label-strip mb-2">${escHtml(f.ai_label||'AI-GENERATED')}</div>
+      <p>${escHtml(f.content.slice(0,500))}${f.content.length>500?'…':''}</p>
+      <div class="d-flex gap-2 flex-wrap">
+        <button class="btn btn-sm btn-outline-success" onclick="reviewFinding('${anaId}','${f.id}','ACCEPTED')">Accept</button>
+        <button class="btn btn-sm btn-outline-danger"  onclick="reviewFinding('${anaId}','${f.id}','REJECTED')">Reject</button>
+        <button class="btn btn-sm btn-outline-warning text-dark" onclick="reviewFinding('${anaId}','${f.id}','FLAGGED_HALLUCINATION')">Flag Hallucination</button>
+        <button class="btn btn-sm btn-outline-secondary" onclick="reviewFinding('${anaId}','${f.id}','MARKED_UNCERTAIN')">Uncertain</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderSectionCard(rptId, s) {
+  return `<div class="card shadow-sm mb-3" id="section-${rptId}-${s.section_number}">
+    <div class="card-header d-flex justify-content-between bg-white py-2 small">
+      <span>§${s.section_number} ${escHtml(s.section_title)}</span>
+      ${statusBadge(s.status, {PENDING:{label:'Pending',cls:'secondary'},ACCEPTED:{label:'Accepted',cls:'success'},EDITED:{label:'Edited',cls:'info'},REJECTED:{label:'Rejected',cls:'danger'}})}
+    </div>
+    <div class="card-body small">
+      <div class="ai-label-strip mb-2">${escHtml(s.ai_label||'AI-GENERATED')}</div>
+      <div class="report-section-content mb-2" style="max-height:150px">${escHtml(s.active_content.slice(0,600))}…</div>
+      <div class="d-flex gap-2 flex-wrap">
+        <button class="btn btn-sm btn-outline-success" onclick="reviewSec('${rptId}',${s.section_number},'ACCEPTED')">Accept</button>
+        <button class="btn btn-sm btn-outline-danger"  onclick="reviewSec('${rptId}',${s.section_number},'REJECTED')">Reject</button>
+        <button class="btn btn-sm btn-outline-info"    onclick="editSec('${rptId}',${s.section_number})">Edit</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+async function reviewFinding(anaId, fId, newStatus) {
+  try {
+    await API.post(`/api/analysis/${anaId}/findings/${fId}/review/`, { review_status: newStatus });
+    document.getElementById(`finding-${fId}`)?.remove();
+    showAlert(`Finding marked: ${newStatus}.`, 'success');
+  } catch(err) { showAlert(err.message); }
+}
+
+async function reviewSec(rptId, secNum, newStatus) {
+  try {
+    await API.post(`/api/reports/${rptId}/sections/${secNum}/review/`, { status: newStatus });
+    document.getElementById(`section-${rptId}-${secNum}`)?.remove();
+    showAlert(`Section §${secNum} marked: ${newStatus}.`, 'success');
+  } catch(err) { showAlert(err.message); }
+}
+
+async function editSec(rptId, secNum) {
+  const text = prompt(`Enter corrected text for §${secNum}:`);
+  if (text === null) return;
+  try {
+    await API.post(`/api/reports/${rptId}/sections/${secNum}/review/`,
+      { status: 'EDITED', reviewed_content: text, reviewer_note: 'Reviewer correction via UI' });
+    showAlert(`Section §${secNum} edited.`, 'success');
+    loadReviewItems();
+  } catch(err) { showAlert(err.message); }
+}
+
+document.getElementById('rev-case-sel').addEventListener('change', function() {
+  currentCaseId = this.value; loadReviewItems();
+});
+document.getElementById('rev-type-filter').addEventListener('click', e => {
+  const btn = e.target.closest('[data-type]');
+  if (!btn) return;
+  document.querySelectorAll('#rev-type-filter .btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  reviewType = btn.dataset.type;
+  loadReviewItems();
+});
+
+loadCases();
+</script>
+{% endblock %}

@@ -1,0 +1,177 @@
+{% extends "frontend/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Configuration — BNS-JDSS" %}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h4 class="mb-0"><i class="bi bi-gear me-2"></i>{% trans "Administration &amp; Model Configuration" %}</h4>
+  <p class="text-muted small mb-0">{% trans "LLM backend, embedding model, legal KB, and system status" %}</p>
+</div>
+
+<div class="row g-4">
+
+  <!-- User management -->
+  <div class="col-lg-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-white fw-semibold small">
+        <i class="bi bi-people me-2"></i>{% trans "Registered Users" %}
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-sm small mb-0">
+            <thead class="table-light"><tr>
+              <th>{% trans "Username" %}</th><th>{% trans "Role" %}</th><th>{% trans "Email" %}</th><th class="text-end">{% trans "Joined" %}</th>
+            </tr></thead>
+            <tbody id="users-tbody">
+              <tr><td colspan="4" class="text-center text-muted py-2">{% trans "Loading…" %}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Model config -->
+  <div class="col-lg-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-white fw-semibold small">
+        <i class="bi bi-cpu me-2"></i>{% trans "LLM &amp; Embedding Configuration" %}
+      </div>
+      <div class="card-body small" id="model-config-block">
+        <p class="text-muted">{% trans "Loading…" %}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legal KB status -->
+  <div class="col-lg-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-white fw-semibold small">
+        <i class="bi bi-book me-2"></i>{% trans "Legal Knowledge Base Status" %}
+      </div>
+      <div class="card-body small" id="kb-config-block">
+        <p class="text-muted">{% trans "Loading…" %}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Retrieval index status -->
+  <div class="col-lg-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-white fw-semibold small">
+        <i class="bi bi-search me-2"></i>{% trans "Retrieval Index Status" %}
+      </div>
+      <div class="card-body small" id="ret-config-block">
+        <p class="text-muted">{% trans "Loading…" %}</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="alert alert-info small mt-4 py-2">
+  <i class="bi bi-info-circle me-1"></i>
+  {% trans "Configuration changes require editing the" %} <code>{% trans ".env" %}</code> {% trans "file and restarting the server. See" %} <code>{% trans ".env.example" %}</code> {% trans "for all available settings." %}
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+'use strict';
+if (!Auth.isLoggedIn()) window.location.href = '/app/login/';
+const user = Auth.getUser();
+if (!user || user.role !== 'ADMIN') {
+  document.body.innerHTML = '<div class="container py-5"><div class="alert alert-danger">Admin role required to view this page.</div></div>';
+}
+
+async function loadUsers() {
+  try {
+    const data = await API.get('/api/auth/users/');
+    const users = data.results ?? data;
+    const ROLE_CLS = { ADMIN:'dark', PROSECUTION:'primary', DEFENCE:'danger',
+                       REVIEWER:'success', RESEARCH:'secondary' };
+    document.getElementById('users-tbody').innerHTML = users.map(u => `
+      <tr>
+        <td class="fw-semibold">${escHtml(u.username)}</td>
+        <td><span class="badge bg-${ROLE_CLS[u.role]||'secondary'}">${u.role}</span></td>
+        <td class="text-muted text-truncate" style="max-width:140px">${escHtml(u.email)}</td>
+        <td class="text-end text-muted">${fmtDate(u.date_joined)}</td>
+      </tr>`).join('');
+  } catch {}
+}
+
+async function loadModelConfig() {
+  try {
+    const stat = await API.get('/api/retrieval/status/');
+    document.getElementById('model-config-block').innerHTML = `
+      <table class="table table-borderless table-sm mb-0">
+        <tr><td class="text-muted w-50">LLM Backend</td><td>${user ? 'mock' : 'unknown'} <span class="badge bg-secondary ms-1">(from settings)</span></td></tr>
+        <tr><td class="text-muted">LLM Model</td><td><code>${escHtml(stat.embedding_model || '—')}</code></td></tr>
+        <tr><td class="text-muted">Embedding Model</td><td><code>${escHtml(stat.embedding_model || '—')}</code></td></tr>
+        <tr><td class="text-muted">FAISS Index</td><td>${stat.faiss_index_ready
+          ? '<span class="badge bg-success">Ready ✓</span>'
+          : '<span class="badge bg-warning text-dark">Not built</span>'}</td></tr>
+        <tr><td class="text-muted">BM25 Index</td><td>${stat.bm25_index_ready
+          ? '<span class="badge bg-success">Ready ✓</span>'
+          : '<span class="badge bg-warning text-dark">Not built</span>'}</td></tr>
+        <tr><td class="text-muted">Index Path</td><td><code class="small">${escHtml(stat.index_path)}</code></td></tr>
+      </table>
+      <hr class="my-2">
+      <p class="text-muted mb-0 small">To change configuration, edit <code>.env</code> and restart:</p>
+      <pre class="small bg-light p-2 mt-1 rounded" style="font-size:.75rem">LLM_BACKEND=mock     # mock | api | local_gguf
+EMBEDDING_MODEL=      # BAAI/bge-m3 when ready
+USE_OCR=false         # true | false</pre>`;
+  } catch(err) { document.getElementById('model-config-block').innerHTML = `<p class="text-danger small">${err.message}</p>`; }
+}
+
+async function loadKBConfig() {
+  try {
+    const s = await API.get('/api/legal-sources/stats/');
+    document.getElementById('kb-config-block').innerHTML = `
+      <table class="table table-borderless table-sm mb-0">
+        <tr><td class="text-muted w-50">Acts loaded</td><td><strong>${s.acts}</strong></td></tr>
+        <tr><td class="text-muted">Total sections</td><td><strong>${s.sections?.total ?? 0}</strong></td></tr>
+        <tr><td class="text-muted">Human-reviewed</td><td><strong>${s.sections?.human_reviewed ?? 0}</strong></td></tr>
+        <tr><td class="text-muted">Extracted (unverified)</td><td><strong>${s.sections?.extracted ?? 0}</strong></td></tr>
+        <tr><td class="text-muted">Unverified</td><td><strong>${s.sections?.unverified ?? 0}</strong></td></tr>
+        <tr><td class="text-muted">Indexed</td><td><strong>${s.sections?.indexed ?? 0}</strong></td></tr>
+        <tr><td class="text-muted">Judgments</td><td><strong>${s.judgments?.total ?? 0}</strong></td></tr>
+      </table>
+      <hr class="my-2">
+      <div class="d-flex gap-2 flex-wrap">
+        <span class="badge bg-light text-dark border">BNS: ${(s.sections?.by_act||[]).filter(x=>x.act__code==='BNS').reduce((a,b)=>a+b.count,0)}</span>
+        <span class="badge bg-light text-dark border">BNSS: ${(s.sections?.by_act||[]).filter(x=>x.act__code==='BNSS').reduce((a,b)=>a+b.count,0)}</span>
+        <span class="badge bg-light text-dark border">BSA: ${(s.sections?.by_act||[]).filter(x=>x.act__code==='BSA').reduce((a,b)=>a+b.count,0)}</span>
+      </div>`;
+  } catch(err) { document.getElementById('kb-config-block').innerHTML = `<p class="text-danger small">${err.message}</p>`; }
+}
+
+async function loadRetrievalConfig() {
+  try {
+    const stat = await API.get('/api/retrieval/status/');
+    document.getElementById('ret-config-block').innerHTML = `
+      <table class="table table-borderless table-sm mb-0">
+        <tr><td class="text-muted w-50">FAISS index</td>
+            <td>${stat.faiss_index_ready
+              ? '<span class="badge bg-success">Built & Ready</span>'
+              : '<span class="badge bg-warning text-dark">Not built</span>'}</td></tr>
+        <tr><td class="text-muted">BM25 index</td>
+            <td>${stat.bm25_index_ready
+              ? '<span class="badge bg-success">Built & Ready</span>'
+              : '<span class="badge bg-warning text-dark">Not built</span>'}</td></tr>
+        <tr><td class="text-muted">Embedding model</td>
+            <td><code>${escHtml(stat.embedding_model)}</code></td></tr>
+        <tr><td class="text-muted">Sections in DB</td>
+            <td><strong>${stat.sections?.total ?? '—'}</strong></td></tr>
+        <tr><td class="text-muted">Sections indexed</td>
+            <td><strong>${stat.sections?.indexed ?? '—'}</strong></td></tr>
+      </table>
+      <div class="ai-label-strip mt-2 mb-0">${escHtml(stat.instructions||'')}</div>`;
+  } catch(err) { document.getElementById('ret-config-block').innerHTML = `<p class="text-danger small">${err.message}</p>`; }
+}
+
+loadUsers();
+loadModelConfig();
+loadKBConfig();
+loadRetrievalConfig();
+</script>
+{% endblock %}

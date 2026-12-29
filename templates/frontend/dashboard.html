@@ -1,0 +1,178 @@
+{% extends "frontend/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Dashboard — BNS-JDSS" %}{% endblock %}
+
+{% block content %}
+<div class="page-header d-flex justify-content-between align-items-center">
+  <div>
+    <h4 class="mb-0"><i class="bi bi-grid-1x2 me-2"></i>{% trans "Dashboard" %}</h4>
+    <p class="text-muted small mb-0" id="dash-welcome">{% trans "Welcome back" %}</p>
+  </div>
+  <a href="/app/cases/new/" class="btn btn-primary btn-sm">
+    <i class="bi bi-plus-circle me-1"></i>{% trans "Register Case" %}
+  </a>
+</div>
+
+<!-- Stats row -->
+<div class="row g-3 mb-4" id="stat-row">
+  <div class="col-6 col-lg-3">
+    <div class="stat-card stat-navy">
+      <div class="stat-value" id="stat-cases">—</div>
+      <div class="stat-label"><i class="bi bi-folder2-open"></i>{% trans "Cases" %}</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card stat-green">
+      <div class="stat-value" id="stat-sections">—</div>
+      <div class="stat-label"><i class="bi bi-book"></i>{% trans "Legal Sections" %}</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card stat-brass">
+      <div class="stat-value" id="stat-analyses">—</div>
+      <div class="stat-label"><i class="bi bi-cpu"></i>{% trans "Analyses Run" %}</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card stat-teal">
+      <div class="stat-value" id="stat-reports">—</div>
+      <div class="stat-label"><i class="bi bi-file-richtext"></i>{% trans "Reports" %}</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <!-- Recent cases -->
+  <div class="col-lg-8">
+    <div class="card shadow-sm h-100">
+      <div class="card-header d-flex justify-content-between align-items-center bg-white">
+        <span class="fw-semibold"><i class="bi bi-folder me-2 text-primary"></i>{% trans "Recent Cases" %}</span>
+        <a href="/app/cases/" class="btn btn-outline-primary btn-sm">{% trans "View all" %}</a>
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0 small">
+            <thead class="table-light">
+              <tr>
+                <th>{% trans "Case No." %}</th><th>{% trans "Title" %}</th><th>{% trans "Stage" %}</th>
+                <th>{% trans "Category" %}</th><th class="text-end">{% trans "Updated" %}</th>
+              </tr>
+            </thead>
+            <tbody id="recent-cases-tbody">
+              <tr><td colspan="5" class="text-center text-muted py-3">{% trans "Loading…" %}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick actions + KB status -->
+  <div class="col-lg-4">
+    <div class="card shadow-sm mb-3">
+      <div class="card-header bg-white fw-semibold">
+        <i class="bi bi-lightning me-2 text-warning"></i>{% trans "Quick Actions" %}
+      </div>
+      <div class="card-body quick-actions">
+        <a href="/app/cases/new/" class="quick-action primary">
+          <i class="bi bi-folder-plus"></i>{% trans "Register New Case" %}<i class="bi bi-chevron-right chev"></i>
+        </a>
+        <a href="/app/documents/" class="quick-action nav-action-upload">
+          <i class="bi bi-upload"></i>{% trans "Upload Document" %}<i class="bi bi-chevron-right chev"></i>
+        </a>
+        <a href="/app/evidence/" class="quick-action nav-action-upload">
+          <i class="bi bi-shield-check"></i>{% trans "Register Evidence" %}<i class="bi bi-chevron-right chev"></i>
+        </a>
+        <a href="/app/witnesses/" class="quick-action nav-action-upload">
+          <i class="bi bi-person-lines-fill"></i>{% trans "Register Witness" %}<i class="bi bi-chevron-right chev"></i>
+        </a>
+        <a href="/app/submissions/" class="quick-action nav-action-upload">
+          <i class="bi bi-chat-square-text"></i>{% trans "File Submission" %}<i class="bi bi-chevron-right chev"></i>
+        </a>
+        <a href="/app/legal-search/" class="quick-action">
+          <i class="bi bi-search"></i>{% trans "Search Legal Sources" %}<i class="bi bi-chevron-right chev"></i>
+        </a>
+        <a href="/app/analysis/" class="quick-action">
+          <i class="bi bi-cpu"></i>{% trans "Run Analysis" %}<i class="bi bi-chevron-right chev"></i>
+        </a>
+        <a href="/app/reports/" class="quick-action">
+          <i class="bi bi-file-richtext"></i>{% trans "Generate Report" %}<i class="bi bi-chevron-right chev"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold">
+        <i class="bi bi-book me-2 text-success"></i>{% trans "Legal KB Status" %}
+      </div>
+      <div class="card-body small" id="kb-status-block">
+        <p class="text-muted">{% trans "Loading…" %}</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+'use strict';
+if (!Auth.isLoggedIn()) window.location.href = '/app/login/';
+
+const user = Auth.getUser();
+if (user) {
+  document.getElementById('dash-welcome').textContent =
+    `Welcome back, ${user.display_name || user.username} (${user.role})`;
+}
+
+async function loadDashboard() {
+  try {
+    // Cases
+    const casesData = await API.get('/api/cases/?format=json');
+    const cases = casesData.results || casesData;
+    document.getElementById('stat-cases').textContent = casesData.count ?? cases.length;
+
+    // Recent cases table
+    const tbody = document.getElementById('recent-cases-tbody');
+    if (cases.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-3">No cases yet. <a href="/app/cases/new/">Register one</a>.</td></tr>';
+    } else {
+      tbody.innerHTML = cases.slice(0,8).map(c => `
+        <tr class="cursor-pointer" onclick="window.location='/app/cases/${c.id}/'">
+          <td><a href="/app/cases/${c.id}/" class="fw-semibold">${escHtml(c.case_number)}</a>
+              ${c.is_synthetic ? '<span class="badge badge-synthetic ms-1">Demo</span>' : ''}</td>
+          <td class="text-truncate" style="max-width:160px">${escHtml(c.title)}</td>
+          <td>${statusBadge(c.stage, STAGE_MAP)}</td>
+          <td class="d-none d-md-table-cell">${escHtml(c.category_display || c.category)}</td>
+          <td class="text-end text-muted">${fmtDate(c.updated_at)}</td>
+        </tr>`).join('');
+    }
+
+    // KB stats
+    const kb = await API.get('/api/legal-sources/stats/');
+    document.getElementById('stat-sections').textContent = kb.sections?.total ?? '—';
+    document.getElementById('kb-status-block').innerHTML = `
+      <div class="kv-list">
+        <div><span>Acts loaded</span><strong>${kb.acts}</strong></div>
+        <div><span>Sections total</span><strong>${kb.sections?.total ?? 0}</strong></div>
+        <div><span>Indexed</span><strong>${kb.sections?.indexed ?? 0}</strong></div>
+        <div><span>Judgments</span><strong>${kb.judgments?.total ?? 0}</strong></div>
+      </div>`;
+
+    // Analyses count
+    const analyses = await API.get('/api/analysis/?format=json');
+    document.getElementById('stat-analyses').textContent =
+      analyses.count ?? (analyses.results || analyses).length;
+
+    // Reports count
+    const reports = await API.get('/api/reports/?format=json');
+    document.getElementById('stat-reports').textContent =
+      reports.count ?? (reports.results || reports).length;
+
+  } catch(err) {
+    showAlert('Dashboard data load error: ' + err.message);
+  }
+}
+
+loadDashboard();
+</script>
+{% endblock %}

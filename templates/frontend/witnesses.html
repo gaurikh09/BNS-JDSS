@@ -1,0 +1,294 @@
+{% extends "frontend/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Witnesses — BNS-JDSS" %}{% endblock %}
+{% block content %}
+<div class="page-header d-flex justify-content-between align-items-center">
+  <h4 class="mb-0"><i class="bi bi-person-lines-fill me-2"></i>{% trans "Witness Management" %}</h4>
+  <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal-add-wit">
+    <i class="bi bi-plus-circle me-1"></i>{% trans "Register Witness" %}
+  </button>
+</div>
+
+<div class="row g-2 mb-3">
+  <div class="col-sm-5 col-md-4">
+    <select class="form-select form-select-sm" id="wit-case-sel">
+      <option value="">{% trans "— Select case —" %}</option>
+    </select>
+  </div>
+</div>
+
+<div class="alert alert-info small py-2">
+  <i class="bi bi-info-circle me-1"></i>
+  {% trans "The system does not assess witness credibility. Credibility and reliability determinations belong exclusively to the appropriate human decision-maker." %}
+</div>
+
+<div class="row g-3" id="witnesses-grid">
+  <div class="col-12 text-muted small text-center py-3">{% trans "Select a case to view witnesses." %}</div>
+</div>
+
+<!-- Witness detail modal -->
+<div class="modal fade modal-lg" id="modal-wit-detail" tabindex="-1">
+  <div class="modal-dialog modal-lg"><div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title" id="wit-detail-title">{% trans "Witness" %}</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+    </div>
+    <div class="modal-body" id="wit-detail-body"></div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-sm btn-outline-danger" id="btn-detect-inc">
+        <i class="bi bi-robot me-1"></i>{% trans "Detect Inconsistencies (AI)" %}
+      </button>
+      <button type="button" class="btn-close-modal btn btn-secondary btn-sm" data-bs-dismiss="modal">{% trans "Close" %}</button>
+    </div>
+  </div></div>
+</div>
+
+<!-- Add Witness Modal -->
+<div class="modal fade" id="modal-add-wit" tabindex="-1">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title">{% trans "Register Witness" %}</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+    </div>
+    <div class="modal-body">
+      <div class="row g-3">
+        <div class="col-12">
+          <label class="form-label small">{% trans "Case" %} <span class="text-danger">*</span></label>
+          <select class="form-select form-select-sm" id="wit-form-case"></select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label small">{% trans "Full Name" %} <span class="text-danger">*</span></label>
+          <input type="text" class="form-control form-control-sm" id="wit-name">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small">{% trans "Age" %}</label>
+          <input type="number" class="form-control form-control-sm" id="wit-age" min="1" max="120">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small">{% trans "Role" %}</label>
+          <select class="form-select form-select-sm" id="wit-role">
+            <option value="EYEWITNESS">{% trans "Eyewitness" %}</option>
+            <option value="EXPERT">{% trans "Expert" %}</option>
+            <option value="INVESTIGATING_OFFICER">{% trans "IO" %}</option>
+            <option value="MEDICAL">{% trans "Medical" %}</option>
+            <option value="CHARACTER">{% trans "Character" %}</option>
+            <option value="OTHER">{% trans "Other" %}</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label small">{% trans "Party Alignment" %}</label>
+          <select class="form-select form-select-sm" id="wit-alignment">
+            <option value="UNDETERMINED">{% trans "Undetermined" %}</option>
+            <option value="PROSECUTION">{% trans "Prosecution" %}</option>
+            <option value="DEFENCE">{% trans "Defence" %}</option>
+            <option value="COURT">{% trans "Court" %}</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label small">{% trans "Alias (if protected)" %}</label>
+          <input type="text" class="form-control form-control-sm" id="wit-alias"
+                 placeholder="{% trans 'e.g. Witness A' %}">
+        </div>
+        <div class="col-12">
+          <label class="form-label small">{% trans "Relationship to Case" %}</label>
+          <textarea class="form-control form-control-sm" id="wit-rel" rows="2"></textarea>
+        </div>
+        <div class="col-12">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="wit-protected">
+            <label class="form-check-label small" for="wit-protected">{% trans "Protected witness (identity restricted)" %}</label>
+          </div>
+        </div>
+      </div>
+      <div id="wit-error" class="alert alert-danger d-none mt-2 py-2 small"></div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+      <button type="button" class="btn btn-primary btn-sm" id="btn-save-wit">{% trans "Register" %}</button>
+    </div>
+  </div></div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+'use strict';
+if (!Auth.isLoggedIn()) window.location.href = '/app/login/';
+let currentWitId = null;
+
+async function loadCases() {
+  try {
+    const data  = await API.get('/api/cases/');
+    const cases = data.results ?? data;
+    if (!cases.length) {
+      showAlert('No cases found. Register a case first.', 'warning');
+      return;
+    }
+    const opts  = cases.map(c =>
+      `<option value="${c.id}">${escHtml(c.case_number)} — ${escHtml(c.title.slice(0,40))}</option>`
+    ).join('');
+    document.getElementById('wit-case-sel').innerHTML  = '<option value="">— Select case —</option>' + opts;
+    document.getElementById('wit-form-case').innerHTML = '<option value="">— Select case —</option>' + opts;
+
+    // Pre-select from query string in BOTH selectors
+    const cid = new URLSearchParams(window.location.search).get('case');
+    if (cid) {
+      document.getElementById('wit-case-sel').value  = cid;
+      document.getElementById('wit-form-case').value = cid;
+      loadWitnesses(cid);
+    }
+  } catch(err) {
+    showAlert('Could not load cases: ' + err.message);
+  }
+}
+
+async function loadWitnesses(caseId) {
+  try {
+    const data = await API.get(`/api/witnesses/?case=${caseId}`);
+    const wits = data.results ?? data;
+    const grid = document.getElementById('witnesses-grid');
+    if (!wits.length) {
+      grid.innerHTML = '<div class="col-12 text-muted small text-center py-3">No witnesses registered.</div>';
+      return;
+    }
+    const ALIGN_CLS = { PROSECUTION:'primary', DEFENCE:'danger', COURT:'dark', UNDETERMINED:'secondary' };
+    grid.innerHTML = wits.map(w => `
+      <div class="col-md-4 col-lg-3">
+        <div class="card card-hover shadow-sm h-100" onclick="openWitDetail('${w.id}')">
+          <div class="card-body">
+            <div class="d-flex justify-content-between mb-2">
+              <span class="badge bg-${ALIGN_CLS[w.party_alignment]||'secondary'} small">
+                ${escHtml(w.party_alignment_display||w.party_alignment)}</span>
+              ${w.is_protected ? '<span class="badge bg-dark small">Protected</span>' : ''}
+            </div>
+            <h6 class="card-title mb-1">
+              <i class="bi bi-person-circle me-1 text-primary"></i>${escHtml(w.name)}
+            </h6>
+            <p class="small text-muted mb-1">${escHtml(w.role_display||w.role)}</p>
+            <p class="small mb-0"><i class="bi bi-file-text me-1"></i>${w.statement_count} statement(s)</p>
+          </div>
+        </div>
+      </div>`).join('');
+  } catch(err) { showAlert(err.message); }
+}
+
+async function openWitDetail(witId) {
+  currentWitId = witId;
+  try {
+    const w = await API.get(`/api/witnesses/${witId}/`);
+    document.getElementById('wit-detail-title').textContent = w.name + (w.is_protected ? ' [Protected]' : '');
+    const stmts = await API.get(`/api/witnesses/${witId}/statements/`);
+    const sList = stmts.results ?? stmts;
+    const incs  = await API.get(`/api/witnesses/${witId}/inconsistencies/`);
+    const iList = incs.results ?? incs;
+    const EXAM  = { SECTION_161:'§161 BNSS', SECTION_164:'§164 BNSS',
+                    EXAMINATION_IN_CHIEF:'Chief', CROSS_EXAMINATION:'Cross',
+                    RE_EXAMINATION:'Re-exam', WRITTEN_STATEMENT:'Written' };
+    document.getElementById('wit-detail-body').innerHTML = `
+      <div class="row g-3 mb-3">
+        <div class="col-md-6 small">
+          <strong>Role:</strong> ${escHtml(w.role_display||w.role)}<br>
+          <strong>Party:</strong> ${escHtml(w.party_alignment_display||w.party_alignment)}<br>
+          ${w.age ? `<strong>Age:</strong> ${w.age}<br>` : ''}
+          ${w.occupation ? `<strong>Occupation:</strong> ${escHtml(w.occupation)}<br>` : ''}
+          ${w.relationship_to_case ? `<strong>Relationship:</strong> ${escHtml(w.relationship_to_case.slice(0,120))}` : ''}
+        </div>
+      </div>
+      <h6>Statements (${sList.length})</h6>
+      ${sList.length ? sList.map(s => `
+        <div class="card mb-2 border-0 bg-light">
+          <div class="card-body py-2 small">
+            <div class="d-flex justify-content-between mb-1">
+              <span class="fw-semibold">${EXAM[s.examination_type]||s.examination_type} v${s.version_number}</span>
+              <span class="text-muted">${fmtDate(s.statement_date)}</span>
+            </div>
+            <div class="ai-label-strip mb-1">${escHtml(s.ai_observations_label||'AI observations label')}</div>
+            <div class="source-preview" style="max-height:100px"><pre>${escHtml(s.statement_text.slice(0,500))}${s.statement_text.length>500?'…':''}</pre></div>
+          </div>
+        </div>`).join('') : '<p class="text-muted small">No statements.</p>'}
+      <h6 class="mt-3">Inconsistency Flags (${iList.length})</h6>
+      ${iList.length ? iList.map(i => `
+        <div class="alert alert-warning small py-2 mb-2">
+          <div class="ai-label-strip mb-1">${escHtml(i.ai_label||'AI-GENERATED')}</div>
+          <strong>[${i.severity_hint}]</strong> ${escHtml(i.ai_explanation.slice(0,200))}…
+          <span class="badge ms-1 bg-${i.resolution==='UNRESOLVED'?'danger':'success'}">${i.resolution}</span>
+        </div>`).join('') : '<p class="text-muted small">No inconsistency flags.</p>'}`;
+    new bootstrap.Modal(document.getElementById('modal-wit-detail')).show();
+  } catch(err) { showAlert(err.message); }
+}
+
+// Detect inconsistencies
+document.getElementById('btn-detect-inc').addEventListener('click', async () => {
+  if (!currentWitId) return;
+  try {
+    const r = await API.post(`/api/witnesses/${currentWitId}/detect-inconsistencies/`);
+    showAlert(`Detection complete. New flags: ${r.new_inconsistencies}. Total: ${r.total_inconsistencies}. ${r.note}`, 'info');
+    openWitDetail(currentWitId);
+  } catch(err) { showAlert(err.message); }
+});
+
+document.getElementById('wit-case-sel').addEventListener('change', function() { loadWitnesses(this.value); });
+
+document.getElementById('btn-save-wit').addEventListener('click', async () => {
+  const errEl = document.getElementById('wit-error');
+  errEl.classList.add('d-none');
+
+  // Sync: if filter selector has a case but form selector is blank, use it
+  const filterCase = document.getElementById('wit-case-sel').value;
+  if (!document.getElementById('wit-form-case').value && filterCase) {
+    document.getElementById('wit-form-case').value = filterCase;
+  }
+
+  const payload = {
+    case:                document.getElementById('wit-form-case').value,
+    name:                document.getElementById('wit-name').value.trim(),
+    age:                 document.getElementById('wit-age').value || null,
+    role:                document.getElementById('wit-role').value,
+    party_alignment:     document.getElementById('wit-alignment').value,
+    alias:               document.getElementById('wit-alias').value.trim(),
+    relationship_to_case:document.getElementById('wit-rel').value.trim(),
+    is_protected:        document.getElementById('wit-protected').checked,
+  };
+  if (!payload.case) {
+    errEl.textContent = 'Please select a case.';
+    errEl.classList.remove('d-none');
+    return;
+  }
+  if (!payload.name) {
+    errEl.textContent = 'Witness full name is required.';
+    errEl.classList.remove('d-none');
+    return;
+  }
+  const btn = document.getElementById('btn-save-wit');
+  btn.disabled = true;
+  btn.textContent = 'Saving…';
+  try {
+    await API.post('/api/witnesses/', payload);
+    bootstrap.Modal.getInstance(document.getElementById('modal-add-wit')).hide();
+    // Reset form
+    ['wit-name','wit-alias','wit-rel'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('wit-age').value       = '';
+    document.getElementById('wit-protected').checked = false;
+    showAlert('Witness registered successfully.', 'success');
+    // Sync list selector and reload
+    document.getElementById('wit-case-sel').value = payload.case;
+    loadWitnesses(payload.case);
+  } catch(err) {
+    errEl.textContent = err.message;
+    errEl.classList.remove('d-none');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Register';
+  }
+});
+
+loadCases();
+
+// When modal opens, sync case selector from filter dropdown
+document.getElementById('modal-add-wit').addEventListener('show.bs.modal', () => {
+  const filterCase = document.getElementById('wit-case-sel').value;
+  if (filterCase) document.getElementById('wit-form-case').value = filterCase;
+  document.getElementById('wit-error').classList.add('d-none');
+});
+</script>
+{% endblock %}

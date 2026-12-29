@@ -1,0 +1,117 @@
+{% extends "frontend/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Cases — BNS-JDSS" %}{% endblock %}
+{% block content %}
+<div class="page-header d-flex justify-content-between align-items-center">
+  <h4 class="mb-0"><i class="bi bi-folder me-2"></i>{% trans "Cases" %}</h4>
+  <a href="/app/cases/new/" class="btn btn-primary btn-sm">
+    <i class="bi bi-plus-circle me-1"></i>{% trans "Register Case" %}
+  </a>
+</div>
+
+<!-- Filters -->
+<div class="row g-2 mb-3">
+  <div class="col-sm-4 col-md-3">
+    <input type="text" class="form-control form-control-sm" id="filter-search"
+           placeholder="{% trans 'Search case number or title…' %}">
+  </div>
+  <div class="col-sm-3 col-md-2">
+    <select class="form-select form-select-sm" id="filter-stage">
+      <option value="">{% trans "All stages" %}</option>
+      <option value="FIR_REGISTERED">{% trans "FIR Registered" %}</option>
+      <option value="INVESTIGATION">{% trans "Investigation" %}</option>
+      <option value="CHARGE_FRAMING">{% trans "Charge Framing" %}</option>
+      <option value="TRIAL">{% trans "Trial" %}</option>
+      <option value="JUDGMENT">{% trans "Judgment" %}</option>
+    </select>
+  </div>
+  <div class="col-auto">
+    <div class="form-check form-check-inline mt-1">
+      <input class="form-check-input" type="checkbox" id="filter-synthetic">
+      <label class="form-check-label small" for="filter-synthetic">{% trans "Demo only" %}</label>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0 small cases-table">
+        <thead class="table-light">
+          <tr>
+            <th>{% trans "Case No." %}</th><th>{% trans "Title" %}</th><th>{% trans "Stage" %}</th>
+            <th class="d-none d-md-table-cell">{% trans "Court" %}</th>
+            <th class="d-none d-md-table-cell">{% trans "Incident" %}</th>
+            <th class="text-end">{% trans "Updated" %}</th>
+          </tr>
+        </thead>
+        <tbody id="cases-tbody">
+          <tr><td colspan="6" class="text-center py-4 text-muted">{% trans "Loading…" %}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card-footer bg-white d-flex justify-content-between align-items-center small text-muted" id="cases-footer">
+    <span id="cases-count"></span>
+    <div id="cases-pagination"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+'use strict';
+if (!Auth.isLoggedIn()) window.location.href = '/app/login/';
+
+let allCases = [];
+
+async function loadCases() {
+  try {
+    const data = await API.get('/api/cases/');
+    allCases = data.results ?? data;
+    renderTable(allCases);
+    document.getElementById('cases-count').textContent =
+      `${allCases.length} case(s) loaded`;
+  } catch(err) { showAlert(err.message); }
+}
+
+function renderTable(list) {
+  const tbody = document.getElementById('cases-tbody');
+  if (!list.length) {
+    tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-muted">No cases found.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = list.map(c => `
+    <tr onclick="window.location='/app/cases/${c.id}/'" style="cursor:pointer">
+      <td>
+        <a href="/app/cases/${c.id}/" class="fw-semibold text-decoration-none">${escHtml(c.case_number)}</a>
+        ${c.is_synthetic ? '<span class="badge badge-synthetic ms-1" style="font-size:.65rem">Demo</span>' : ''}
+      </td>
+      <td class="case-title-cell" title="${escHtml(c.title)}">${escHtml(c.title)}</td>
+      <td>${statusBadge(c.stage, STAGE_MAP)}</td>
+      <td class="d-none d-md-table-cell text-muted">${escHtml(c.court_name || '—')}</td>
+      <td class="d-none d-md-table-cell text-muted">${fmtDate(c.incident_date)}</td>
+      <td class="text-end text-muted">${fmtDate(c.updated_at)}</td>
+    </tr>`).join('');
+}
+
+// Live filter
+function applyFilters() {
+  const q     = document.getElementById('filter-search').value.toLowerCase();
+  const stage = document.getElementById('filter-stage').value;
+  const synth = document.getElementById('filter-synthetic').checked;
+  const filtered = allCases.filter(c =>
+    (!q     || c.case_number.toLowerCase().includes(q) || c.title.toLowerCase().includes(q)) &&
+    (!stage || c.stage === stage) &&
+    (!synth || c.is_synthetic)
+  );
+  renderTable(filtered);
+  document.getElementById('cases-count').textContent = `${filtered.length} case(s)`;
+}
+document.getElementById('filter-search').addEventListener('input', applyFilters);
+document.getElementById('filter-stage').addEventListener('change', applyFilters);
+document.getElementById('filter-synthetic').addEventListener('change', applyFilters);
+
+loadCases();
+</script>
+{% endblock %}

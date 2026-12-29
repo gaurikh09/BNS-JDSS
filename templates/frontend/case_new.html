@@ -1,0 +1,210 @@
+{% extends "frontend/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Register Case — BNS-JDSS" %}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <nav aria-label="{% trans 'breadcrumb' %}"><ol class="breadcrumb small mb-1">
+    <li class="breadcrumb-item"><a href="/app/cases/">{% trans "Cases" %}</a></li>
+    <li class="breadcrumb-item active">{% trans "Register New Case" %}</li>
+  </ol></nav>
+  <h4 class="mb-0"><i class="bi bi-folder-plus me-2"></i>{% trans "Register New Case" %}</h4>
+</div>
+
+<div class="row justify-content-center">
+<div class="col-lg-8">
+<div class="card shadow-sm">
+<div class="card-body p-4">
+<form id="form-new-case" novalidate>
+  <div class="row g-3">
+    <div class="col-md-5">
+      <label class="form-label fw-semibold">{% trans "Case Number" %} <span class="text-danger">*</span></label>
+      <input type="text" class="form-control" id="case-number" placeholder="{% trans 'e.g. FIR/2024/001' %}" required>
+    </div>
+    <div class="col-md-7">
+      <label class="form-label fw-semibold">{% trans "Title" %} <span class="text-danger">*</span></label>
+      <input type="text" class="form-control" id="case-title" placeholder="{% trans 'State vs. Accused' %}" required>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label fw-semibold">{% trans "Category" %}</label>
+      <select class="form-select" id="case-category">
+        <option value="OTHER">{% trans "Other" %}</option>
+        <option value="COGNIZABLE">{% trans "Cognizable" %}</option>
+        <option value="NON_BAILABLE" selected>{% trans "Non-Bailable" %}</option>
+        <option value="SESSIONS">{% trans "Sessions Trial" %}</option>
+        <option value="MAGISTRATE">{% trans "Magistrate Trial" %}</option>
+      </select>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label fw-semibold">{% trans "Stage" %}</label>
+      <select class="form-select" id="case-stage">
+        <option value="FIR_REGISTERED" selected>{% trans "FIR Registered" %}</option>
+        <option value="INVESTIGATION">{% trans "Investigation" %}</option>
+        <option value="CHARGE_FRAMING">{% trans "Charge Framing" %}</option>
+        <option value="TRIAL">{% trans "Trial" %}</option>
+      </select>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label fw-semibold">{% trans "Incident Date" %}</label>
+      <input type="date" class="form-control" id="case-incident-date">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label fw-semibold">{% trans "Court Name" %}</label>
+      <input type="text" class="form-control" id="case-court" placeholder="{% trans 'e.g. Sessions Court, Delhi' %}">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label fw-semibold">{% trans "District" %}</label>
+      <input type="text" class="form-control" id="case-district">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label fw-semibold">{% trans "State" %}</label>
+      <input type="text" class="form-control" id="case-state" value="Delhi">
+    </div>
+    <div class="col-12">
+      <label class="form-label fw-semibold">{% trans "Incident Location" %}</label>
+      <input type="text" class="form-control" id="case-location" placeholder="{% trans 'Street / locality' %}">
+    </div>
+    <div class="col-12">
+      <label class="form-label fw-semibold">{% trans "Incident Summary" %}</label>
+      <textarea class="form-control" id="case-summary" rows="3"
+                placeholder="{% trans 'Brief factual summary of the alleged incident' %}"></textarea>
+    </div>
+    <div class="col-12">
+      <label class="form-label fw-semibold">{% trans "Applicable Acts" %}</label>
+      <div class="d-flex gap-3 flex-wrap">
+        <div class="form-check"><input class="form-check-input" type="checkbox" id="act-bns" value="BNS" checked>
+          <label class="form-check-label" for="act-bns">{% trans "BNS 2023" %}</label></div>
+        <div class="form-check"><input class="form-check-input" type="checkbox" id="act-bnss" value="BNSS" checked>
+          <label class="form-check-label" for="act-bnss">{% trans "BNSS 2023" %}</label></div>
+        <div class="form-check"><input class="form-check-input" type="checkbox" id="act-bsa" value="BSA" checked>
+          <label class="form-check-label" for="act-bsa">{% trans "BSA 2023" %}</label></div>
+      </div>
+    </div>
+    <div class="col-12">
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="case-synthetic">
+        <label class="form-check-label" for="case-synthetic">
+          {% trans "Mark as synthetic / demo case (development &amp; testing only)" %}
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Parties section -->
+  <hr class="my-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h6 class="mb-0"><i class="bi bi-people me-2"></i>{% trans "Parties" %}</h6>
+    <button type="button" class="btn btn-outline-secondary btn-sm" id="btn-add-party">
+      <i class="bi bi-plus me-1"></i>{% trans "Add Party" %}
+    </button>
+  </div>
+  <div id="parties-container"></div>
+
+  <div id="form-error" class="alert alert-danger d-none mt-3"></div>
+  <div class="mt-4 d-flex gap-2">
+    <button type="submit" class="btn btn-primary" id="btn-submit-case">
+      <i class="bi bi-check2 me-1"></i>{% trans "Register Case" %}
+    </button>
+    <a href="/app/cases/" class="btn btn-outline-secondary">{% trans "Cancel" %}</a>
+  </div>
+</form>
+</div></div>
+</div></div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+'use strict';
+if (!Auth.isLoggedIn()) window.location.href = '/app/login/';
+
+let partyCount = 0;
+
+document.getElementById('btn-add-party').addEventListener('click', () => {
+  partyCount++;
+  const div = document.createElement('div');
+  div.className = 'row g-2 mb-2 align-items-end party-row';
+  div.dataset.idx = partyCount;
+  div.innerHTML = `
+    <div class="col-md-3">
+      <select class="form-select form-select-sm party-role">
+        <option value="ACCUSED">Accused</option>
+        <option value="COMPLAINANT">Complainant</option>
+        <option value="STATE">State</option>
+        <option value="VICTIM">Victim</option>
+        <option value="OTHER">Other</option>
+      </select>
+    </div>
+    <div class="col-md-4">
+      <input type="text" class="form-control form-control-sm party-name" placeholder="Full name">
+    </div>
+    <div class="col-md-4">
+      <input type="text" class="form-control form-control-sm party-repr"
+             placeholder="Representative (counsel)">
+    </div>
+    <div class="col-auto">
+      <button type="button" class="btn btn-outline-danger btn-sm"
+              onclick="this.closest('.party-row').remove()">
+        <i class="bi bi-x"></i>
+      </button>
+    </div>`;
+  document.getElementById('parties-container').appendChild(div);
+});
+
+// Auto-add prosecution + accused
+document.getElementById('btn-add-party').click();
+document.querySelector('.party-role').value = 'STATE';
+document.querySelector('.party-name').value = 'State';
+document.getElementById('btn-add-party').click();
+const rows = document.querySelectorAll('.party-row');
+rows[1].querySelector('.party-role').value = 'ACCUSED';
+
+document.getElementById('form-new-case').addEventListener('submit', async e => {
+  e.preventDefault();
+  const errEl = document.getElementById('form-error');
+  errEl.classList.add('d-none');
+
+  const acts = ['bns','bnss','bsa']
+    .filter(id => document.getElementById('act-'+id).checked)
+    .map(id => id.toUpperCase());
+
+  const parties = [...document.querySelectorAll('.party-row')]
+    .map(row => ({
+      role: row.querySelector('.party-role').value,
+      name: row.querySelector('.party-name').value.trim(),
+      representative_name: row.querySelector('.party-repr').value.trim(),
+    })).filter(p => p.name);
+
+  const payload = {
+    case_number:       document.getElementById('case-number').value.trim(),
+    title:             document.getElementById('case-title').value.trim(),
+    category:          document.getElementById('case-category').value,
+    stage:             document.getElementById('case-stage').value,
+    incident_date:     document.getElementById('case-incident-date').value || null,
+    court_name:        document.getElementById('case-court').value.trim(),
+    jurisdiction_district: document.getElementById('case-district').value.trim(),
+    jurisdiction_state: document.getElementById('case-state').value.trim(),
+    incident_location: document.getElementById('case-location').value.trim(),
+    incident_summary:  document.getElementById('case-summary').value.trim(),
+    applicable_acts:   acts,
+    is_synthetic:      document.getElementById('case-synthetic').checked,
+    parties,
+  };
+
+  if (!payload.case_number || !payload.title) {
+    errEl.textContent = 'Case number and title are required.';
+    errEl.classList.remove('d-none');
+    return;
+  }
+
+  const btn = document.getElementById('btn-submit-case');
+  btn.disabled = true; btn.textContent = 'Registering…';
+  try {
+    const c = await API.post('/api/cases/', payload);
+    window.location.href = `/app/cases/${c.id}/`;
+  } catch(err) {
+    errEl.textContent = err.message;
+    errEl.classList.remove('d-none');
+    btn.disabled = false; btn.innerHTML = '<i class="bi bi-check2 me-1"></i>Register Case';
+  }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,256 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f1b33">
+  <meta name="description" content="BNS-JDSS: an educational research prototype for source-cited, human-reviewed decision support in criminal cases under BNS, BNSS and BSA 2023.">
+  <title>{% trans "BNS-JDSS — Decision Support for Criminal Cases" %}</title>
+  <link rel="stylesheet" href="/static/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/static/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/static/css/bns-jdss.css?v={{ asset_version }}">
+  <style>.lp-body section[id] { scroll-margin-top: 72px; }</style>
+</head>
+<body class="lp-body">
+  <script>document.documentElement.classList.add('lp-js');</script>
+  <a class="skip-link" href="#main-content">{% trans "Skip to content" %}</a>
+
+  <header class="lp-header">
+    <div class="lp-wrap">
+      <a class="lp-brand" href="/" aria-label="{% trans 'BNS-JDSS home' %}">
+        <span class="brand-mark"><i class="bi bi-bank2" aria-hidden="true"></i></span>
+        <span class="brand-text">
+          <span class="brand-name">{% trans "BNS-JDSS" %}</span>
+          <span class="brand-sub">{% trans "Decision Support" %}</span>
+        </span>
+      </a>
+      <nav class="lp-nav" aria-label="{% trans 'Page sections' %}">
+        <a href="#how">{% trans "How it works" %}</a>
+        <a href="#features">{% trans "Features" %}</a>
+        <a href="#results">{% trans "Results" %}</a>
+        <a href="#team">{% trans "Team" %}</a>
+      </nav>
+      {% include "frontend/_lang_toggle.html" %}
+      <a class="lp-btn lp-btn-brass lp-btn-sm" id="lp-cta-header" href="/app/login/">{% trans "Sign in" %}</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- Hero -->
+    <section class="lp-hero" aria-labelledby="lp-title">
+      <div class="lp-wrap">
+        <div>
+          <p class="lp-eyebrow">{% trans "GLA University · Department of CSE" %}</p>
+          <h1 id="lp-title">{% trans "Decision support for criminal cases under the" %} <em>{% trans "new Sanhitas" %}</em></h1>
+          <p class="lp-sub">{% trans "BNS-JDSS organises case material, retrieves statutory text from BNS, BNSS and BSA 2023, and drafts source-cited analysis for human review." %}</p>
+          <div class="lp-cta-row">
+            <a class="lp-btn lp-btn-ink" id="lp-cta-hero" href="/app/login/"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i><span>{% trans "Sign in" %}</span></a>
+            <a class="lp-btn lp-btn-line" href="#how">{% trans "How it works" %} <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+          </div>
+          <p class="lp-notice" role="note">
+            <i class="bi bi-shield-exclamation" aria-hidden="true"></i>
+            <span>{% trans "Educational research prototype · AI output is decision support, not a judicial order." %}</span>
+          </p>
+        </div>
+
+        <div class="lp-card-mock" aria-hidden="true">
+          <article class="lp-paper">
+            <div class="lp-paper-head">
+              <span class="lp-tag-ai">{% trans "AI-GENERATED" %}</span>
+              <span class="lp-paper-no">{% trans "Finding · illustrative layout" %}</span>
+            </div>
+            <h3>{% trans "Legal ingredients, each tied to a source" %}</h3>
+            <p>{% trans "Every ingredient in a finding must cite a retrieved provision. Unverified citations are flagged for the reviewer." %}</p>
+            <ul class="lp-ingredients">
+              <li><span class="lp-ing-label">{% trans "Dishonest intention" %}</span><span class="lp-cite">{% trans "BNS s.303" %}</span></li>
+              <li><span class="lp-ing-label">{% trans "Movable property taken" %}</span><span class="lp-cite">{% trans "BNS s.303" %}</span></li>
+              <li class="lp-ing-missing"><span class="lp-ing-label"><i class="bi bi-flag-fill" aria-hidden="true"></i> {% trans "Missing information" %}</span><span class="lp-cite lp-cite-unv">{% trans "Unverified" %}</span></li>
+            </ul>
+            <div class="lp-paper-foot">
+              <span class="lp-chip-pending"><i class="bi bi-hourglass-split"></i> {% trans "Pending review" %}</span>
+              <small>{% trans "Accept · Reject · Edit · Flag" %}</small>
+            </div>
+            <span class="lp-stamp-note">{% trans "HUMAN REVIEW REQUIRED" %}</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Three Acts -->
+    <section class="lp-acts" aria-labelledby="lp-acts-title">
+      <div class="lp-wrap">
+        <h2 id="lp-acts-title" class="visually-hidden">{% trans "Statutes in the knowledge base" %}</h2>
+        <div class="lp-acts-grid">
+          <div class="lp-act">
+            <span class="lp-act-code">{% trans "BNS" %}</span>
+            <span class="lp-act-name">{% trans "Bharatiya Nyaya Sanhita, 2023" %}</span>
+            <span class="lp-act-num">358<small>{% trans "sections" %}</small></span>
+          </div>
+          <div class="lp-act">
+            <span class="lp-act-code">{% trans "BNSS" %}</span>
+            <span class="lp-act-name">{% trans "Bharatiya Nagarik Suraksha Sanhita, 2023" %}</span>
+            <span class="lp-act-num">531<small>{% trans "sections" %}</small></span>
+          </div>
+          <div class="lp-act">
+            <span class="lp-act-code">{% trans "BSA" %}</span>
+            <span class="lp-act-name">{% trans "Bharatiya Sakshya Adhiniyam, 2023" %}</span>
+            <span class="lp-act-num">170<small>{% trans "sections" %}</small></span>
+          </div>
+        </div>
+        <p class="lp-acts-note"><strong>{% trans "1,059 sections in total." %}</strong> {% trans "All machine-extracted from the official PDFs. Status: extracted, not yet human-verified." %}</p>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="lp-section" id="how" aria-labelledby="how-title">
+      <div class="lp-wrap">
+        <div class="lp-how-grid">
+        <div class="lp-how-intro">
+        <p class="lp-eyebrow">{% trans "How a case moves" %}</p>
+        <h2 class="lp-h2" id="how-title">{% trans "From registration to a reviewed report" %}</h2>
+        <p class="lp-lead">{% trans "Each step is recorded. AI content and the judicial decision are stored separately, and every change goes into an append-only audit log." %}</p>
+        </div>
+        <ol class="lp-steps">
+          <li class="lp-reveal"><h3>{% trans "Register the case" %}</h3><p>{% trans "Create the case and assign counsel." %}</p></li>
+          <li class="lp-reveal"><h3>{% trans "Upload documents" %}</h3><p>{% trans "PDF or DOCX, with OCR for scans and a prompt-injection scan on every file." %}</p></li>
+          <li class="lp-reveal"><h3>{% trans "Add evidence and witnesses" %}</h3><p>{% trans "Record the material each side relies on." %}</p></li>
+          <li class="lp-reveal"><h3>{% trans "File submissions" %}</h3><p>{% trans "An LLM extracts claims, citations are checked against the knowledge base, and contradictions are labelled." %}</p></li>
+          <li class="lp-reveal"><h3>{% trans "Run the analysis" %}</h3><p>{% trans "Hybrid retrieval plus a local LLM, run as a background job." %}</p></li>
+          <li class="lp-reveal"><h3>{% trans "Read the 18-section report" %}</h3><p>{% trans "Available as HTML and PDF, with source citations." %}</p></li>
+          <li class="lp-reveal"><h3>{% trans "Human review" %}</h3><p>{% trans "Accept, reject, edit, or flag a hallucination." %}</p></li>
+          <li class="lp-reveal"><h3>{% trans "Record the decision" %}</h3><p>{% trans "The judicial decision is stored apart from AI content, with a full audit trail." %}</p></li>
+        </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="lp-section lp-features-bg" id="features" aria-labelledby="feat-title">
+      <div class="lp-wrap">
+        <p class="lp-eyebrow">{% trans "Features" %}</p>
+        <h2 class="lp-h2" id="feat-title">{% trans "Built so every claim can be checked" %}</h2>
+        <div class="lp-feat-grid">
+          <div class="lp-feat lp-reveal"><span class="lp-feat-icon"><i class="bi bi-search" aria-hidden="true"></i></span><div><h3>{% trans "Hybrid retrieval" %}</h3><p>{% trans "BM25 and BGE-M3 dense search, followed by a cross-encoder re-ranker." %}</p></div></div>
+          <div class="lp-feat lp-reveal"><span class="lp-feat-icon"><i class="bi bi-translate" aria-hidden="true"></i></span><div><h3>{% trans "Hindi and Hinglish queries" %}</h3><p>{% trans "A glossary of 43 legal concepts expands romanised Hindi queries." %}</p></div></div>
+          <div class="lp-feat lp-reveal"><span class="lp-feat-icon"><i class="bi bi-journal-check" aria-hidden="true"></i></span><div><h3>{% trans "Source-cited findings" %}</h3><p>{% trans "Each legal ingredient must cite a retrieved provision." %}</p></div></div>
+          <div class="lp-feat lp-reveal"><span class="lp-feat-icon"><i class="bi bi-arrow-left-right" aria-hidden="true"></i></span><div><h3>{% trans "Contradiction labelling" %}</h3><p>{% trans "Five labels, of which only two raise a flag." %}</p></div></div>
+          <div class="lp-feat lp-reveal"><span class="lp-feat-icon"><i class="bi bi-bug" aria-hidden="true"></i></span><div><h3>{% trans "Prompt-injection safeguards" %}</h3><p>{% trans "Uploaded documents are scanned before their text reaches the model." %}</p></div></div>
+          <div class="lp-feat lp-reveal"><span class="lp-feat-icon"><i class="bi bi-people" aria-hidden="true"></i></span><div><h3>{% trans "Role-based access" %}</h3><p>{% trans "Prosecution, Defence, Reviewer, Admin and Research roles, with counsel assignment." %}</p></div></div>
+          <div class="lp-feat lp-reveal"><span class="lp-feat-icon"><i class="bi bi-layers" aria-hidden="true"></i></span><div><h3>{% trans "Versioned analyses and reports" %}</h3><p>{% trans "Keep every run and compare versions side by side." %}</p></div></div>
+          <div class="lp-feat lp-reveal"><span class="lp-feat-icon"><i class="bi bi-database" aria-hidden="true"></i></span><div><h3>{% trans "Datasets" %}</h3><p>{% trans "Reviewer labels sit beside machine labels for NER and contradictions." %}</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="lp-section lp-results" id="results" aria-labelledby="res-title">
+      <div class="lp-wrap">
+        <p class="lp-eyebrow">{% trans "Measured results" %}</p>
+        <h2 class="lp-h2" id="res-title">{% trans "What we measured" %}</h2>
+        <p class="lp-lead">{% trans "Figures come from small, author-written benchmarks." %}</p>
+        <p class="lp-caveat"><i class="bi bi-info-circle" aria-hidden="true"></i> {% trans "Indicative only, not a formal evaluation." %}</p>
+        <div class="lp-res-grid">
+          <div class="lp-res lp-reveal"><div class="lp-res-num">0.86<small>{% trans "MRR" %}</small></div><h3>{% trans "Hybrid retrieval" %}</h3><p>{% trans "34 held-out English queries. Recall@5 is 1.00. BM25 alone scores 0.62." %}</p></div>
+          <div class="lp-res lp-reveal"><div class="lp-res-num">0.90<small>{% trans "MRR" %}</small></div><h3>{% trans "With cross-encoder re-ranker" %}</h3><p>{% trans "Held-out queries." %}</p></div>
+          <div class="lp-res lp-reveal"><div class="lp-res-num">{% trans "&lt; 0.4" %}<small>{% trans "s" %}</small></div><h3>{% trans "Search with re-ranking" %}</h3><p>{% trans "Measured on a laptop GPU." %}</p></div>
+          <div class="lp-res lp-reveal"><div class="lp-res-num">0.10 → 0.61<small>{% trans "MRR" %}</small></div><h3>{% trans "Romanised Hindi queries" %}</h3><p>{% trans "Before and after glossary expansion." %}</p></div>
+          <div class="lp-res lp-reveal"><div class="lp-res-num">82–211<small>{% trans "s" %}</small></div><h3>{% trans "Analysis per case" %}</h3><p>{% trans "Local qwen2.5 7B on an 8 GB laptop GPU." %}</p></div>
+          <div class="lp-res lp-reveal"><div class="lp-res-num">641</div><h3>{% trans "Automated tests" %}</h3><p>{% trans "Run with pytest." %}</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Safety -->
+    <section class="lp-section" aria-labelledby="safe-title">
+      <div class="lp-wrap lp-safety-grid">
+        <div>
+          <p class="lp-eyebrow">{% trans "Safety principles" %}</p>
+          <h2 class="lp-h2" id="safe-title">{% trans "Support, never a verdict" %}</h2>
+          <p class="lp-lead">{% trans "The system is designed to inform a human reader. It is not designed to decide." %}</p>
+        </div>
+        <ul class="lp-safety-list">
+          <li class="lp-reveal"><i class="bi bi-slash-circle" aria-hidden="true"></i><span>{% trans "Never decides guilt or innocence." %}</span></li>
+          <li class="lp-reveal"><i class="bi bi-chat-quote" aria-hidden="true"></i><span>{% trans "Allegations stay allegations." %}</span></li>
+          <li class="lp-reveal"><i class="bi bi-distribute-vertical" aria-hidden="true"></i><span>{% trans "Both sides get the same depth of analysis." %}</span></li>
+          <li class="lp-reveal"><i class="bi bi-flag" aria-hidden="true"></i><span>{% trans "Unverified citations are flagged." %}</span></li>
+          <li class="lp-reveal"><i class="bi bi-person-check" aria-hidden="true"></i><span>{% trans "Human review is required." %}</span></li>
+          <li class="lp-reveal"><i class="bi bi-exclamation-octagon" aria-hidden="true"></i><span>{% trans "Not for use in actual proceedings." %}</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="lp-section lp-team-bg" id="team" aria-labelledby="team-title">
+      <div class="lp-wrap">
+        <p class="lp-eyebrow">{% trans "Team" %}</p>
+        <h2 class="lp-h2" id="team-title">{% trans "Built at GLA University" %}</h2>
+        <div class="lp-team-grid">
+          <div class="lp-member"><span class="lp-avatar" aria-hidden="true">{% trans "AG" %}</span><div><strong>{% trans "Aryan Gupta" %}</strong></div></div>
+          <div class="lp-member"><span class="lp-avatar" aria-hidden="true">{% trans "GK" %}</span><div><strong>{% trans "Gauri Khandelwal" %}</strong></div></div>
+          <div class="lp-member"><span class="lp-avatar" aria-hidden="true">{% trans "AA" %}</span><div><strong>{% trans "Ayush Agrawal" %}</strong></div></div>
+          <div class="lp-member"><span class="lp-avatar" aria-hidden="true">{% trans "DM" %}</span><div><strong>{% trans "Devang Mittal" %}</strong></div></div>
+        </div>
+        <p class="lp-guide">{% trans "Under the guidance of" %} <strong>{% trans "Dr. Rahul Moriwal" %}</strong>{% trans ", Department of Computer Science and Engineering, GLA University." %}</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lp-footer">
+    <div class="lp-wrap">
+      <div>
+        <a class="lp-brand" href="/" aria-label="{% trans 'BNS-JDSS home' %}">
+          <span class="brand-mark"><i class="bi bi-bank2" aria-hidden="true"></i></span>
+          <span class="brand-text"><span class="brand-name">{% trans "BNS-JDSS" %}</span><span class="brand-sub">{% trans "Decision Support" %}</span></span>
+        </a>
+        <p>{% trans "Educational research prototype. AI-generated output is decision-support material for review by a qualified legal professional. Not a judicial order and not for use in actual legal proceedings." %}</p>
+      </div>
+      <ul class="lp-foot-links" aria-label="{% trans 'Footer links' %}">
+        <li><a href="/app/login/" id="lp-cta-footer">{% trans "Sign in" %}</a></li>
+        <li><a href="/api/docs/">{% trans "API docs" %}</a></li>
+      </ul>
+      <p class="lp-copy">{% trans "© 2026 BNS-JDSS" %}</p>
+    </div>
+  </footer>
+
+  <script src="/static/js/api.js?v={{ asset_version }}"></script>
+  <script>
+  'use strict';
+  (function () {
+    // CTA depends on stored login state
+    var loggedIn = false;
+    try { loggedIn = (typeof Auth !== 'undefined' && Auth.isLoggedIn()); } catch (e) {}
+    if (loggedIn) {
+      var h = document.getElementById('lp-cta-header');
+      h.textContent = 'Open workspace'; h.href = '/app/';
+      var hero = document.getElementById('lp-cta-hero');
+      hero.href = '/app/';
+      hero.querySelector('span').textContent = 'Open workspace';
+      hero.querySelector('i').className = 'bi bi-grid-1x2';
+      var f = document.getElementById('lp-cta-footer');
+      f.textContent = 'Open workspace'; f.href = '/app/';
+    }
+
+    // Gentle fade-up on scroll
+    var items = document.querySelectorAll('.lp-reveal');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('lp-in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('lp-in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.01, rootMargin: '0px 0px -4% 0px' });
+    // Safety net: never leave content hidden if the observer does not fire
+    setTimeout(function () { items.forEach(function (el) { el.classList.add('lp-in'); }); }, 2500);
+    items.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight) { el.classList.add('lp-in'); } else { io.observe(el); }
+    });
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+{% extends "frontend/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Reports — BNS-JDSS" %}{% endblock %}
+{% block content %}
+<div class="page-header d-flex justify-content-between align-items-center">
+  <h4 class="mb-0"><i class="bi bi-file-richtext me-2"></i>{% trans "Decision-Support Reports" %}</h4>
+</div>
+
+<div class="row g-2 mb-4">
+  <div class="col-sm-5 col-md-4">
+    <select class="form-select form-select-sm" id="rpt-case-sel">
+      <option value="">{% trans "— Select case —" %}</option>
+    </select>
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-primary btn-sm" id="btn-gen-rpt">
+      <i class="bi bi-file-richtext me-1"></i>{% trans "Generate Report" %}
+      <span id="btn-rpt-spin" class="spinner-border spinner-border-sm ms-1 d-none"></span>
+    </button>
+  </div>
+</div>
+
+<div class="report-notice small mb-3">
+  <i class="bi bi-info-circle"></i>
+  <span><strong>{% trans "AI-generated decision support, not a judicial order." %}</strong> {% trans "This report requires review by a qualified legal professional." %}</span>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-3">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold small">{% trans "Report Versions" %}</div>
+      <div class="list-group list-group-flush small" id="rpt-list">
+        <p class="text-muted small p-3">{% trans "Select a case." %}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-9" id="rpt-detail-area">
+    <p class="text-muted small">{% trans "Select a report version." %}</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+'use strict';
+if (!Auth.isLoggedIn()) window.location.href = '/app/login/';
+let currentCaseId = '';
+const user = Auth.getUser();
+const isReviewer = user && (user.role === 'REVIEWER' || user.role === 'ADMIN');
+
+async function loadCases() {
+  const data  = await API.get('/api/cases/');
+  const cases = data.results ?? data;
+  document.getElementById('rpt-case-sel').innerHTML =
+    '<option value="">— Select case —</option>' +
+    cases.map(c=>`<option value="${c.id}">${escHtml(c.case_number)} — ${escHtml(c.title.slice(0,40))}</option>`).join('');
+  const cid = new URLSearchParams(window.location.search).get('case');
+  if (cid) { document.getElementById('rpt-case-sel').value = cid; currentCaseId = cid; loadReports(cid); }
+}
+
+async function loadReports(caseId) {
+  try {
+    const data  = await API.get(`/api/reports/?case=${caseId}`);
+    const items = data.results ?? data;
+    const list  = document.getElementById('rpt-list');
+    if (!items.length) {
+      list.innerHTML = '<p class="text-muted small p-3">No reports yet.</p>';
+      return;
+    }
+    const STATUS_CLS = { DRAFT:'secondary', REVIEWED:'info', FINALISED:'success', SUPERSEDED:'light' };
+    list.innerHTML = items.map(r => `
+      <button type="button" class="list-group-item list-group-item-action small text-start"
+         onclick="loadRptDetail('${r.id}')">
+        <div class="d-flex justify-content-between">
+          <span class="fw-semibold">v${r.version}</span>
+          <span class="badge bg-${STATUS_CLS[r.status]||'secondary'} text-dark">${r.status}</span>
+        </div>
+        <small class="text-muted">${fmtDate(r.generated_at)}</small><br>
+        <small>${r.section_count} sections | ${r.sections_reviewed} reviewed</small>
+      </button>`).join('');
+    loadRptDetail(items[0].id);
+  } catch(err) { showAlert(err.message); }
+}
+
+async function loadRptDetail(rptId) {
+  const area = document.getElementById('rpt-detail-area');
+  area.innerHTML = '<p class="text-muted small">Loading…</p>';
+  try {
+    const r = await API.get(`/api/reports/${rptId}/`);
+    const STATUS_CLS = { DRAFT:'secondary', REVIEWED:'info', FINALISED:'success', SUPERSEDED:'light' };
+    area.innerHTML = `
+      <div class="card shadow-sm mb-3">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+            <div>
+              <h5 class="mb-1 report-title">${escHtml(r.report_title)}</h5>
+              <span class="badge bg-${STATUS_CLS[r.status]||'secondary'}">${r.status_display||r.status}</span>
+              <span class="ms-2 text-muted small">v${r.version} | Stage: ${escHtml(r.stage_at_report)}</span>
+            </div>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-sm btn-outline-secondary"
+                      onclick="API.openHtml('/api/reports/${rptId}/export/html/?lang=' + document.getElementById('pdf-lang').value)">
+                <i class="bi bi-printer me-1"></i>Export HTML
+              </button>
+              <select id="pdf-lang" class="form-select form-select-sm w-auto" style="min-width:8rem"
+                      aria-label="Report language for cited provisions">
+                <option value="both" selected>English + हिंदी</option>
+                <option value="en">English</option>
+                <option value="hi">हिंदी</option>
+              </select>
+              <button type="button" class="btn btn-sm btn-outline-danger"
+                      onclick="API.download('/api/reports/${rptId}/export/pdf/?lang=' + document.getElementById('pdf-lang').value, 'report_v${r.version}.pdf')">
+                <i class="bi bi-file-earmark-pdf me-1"></i>Export PDF
+              </button>
+              ${r.version > 1 ? `
+                <button type="button" class="btn btn-sm btn-outline-primary" onclick="showRptDiff('${rptId}')">
+                  <i class="bi bi-arrow-left-right me-1"></i>Compare with previous
+                </button>` : ''}
+              ${isReviewer && r.status !== 'FINALISED' ? `
+                <button class="btn btn-sm btn-success" onclick="finalise('${rptId}')">
+                  <i class="bi bi-check2-all me-1"></i>Finalise
+                </button>` : ''}
+            </div>
+          </div>
+          <p class="small text-muted mt-2 mb-0 report-summary">${escHtml(r.top_label||r.ai_disclaimer)}</p>
+        </div>
+      </div>
+      <div id="rpt-diff-area"></div>
+      <div class="accordion" id="sections-accordion">
+      ${(r.sections||[]).map((s, idx) => `
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed py-2 small" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#rpt-sec-${idx}">
+              <span class="me-2 text-muted" style="min-width:28px">§${s.section_number}</span>
+              <span class="flex-grow-1">${escHtml(s.section_title)}</span>
+              <span class="badge ms-2 me-3 bg-${s.status==='ACCEPTED'?'success':s.status==='EDITED'?'info':s.status==='REJECTED'?'danger':'secondary'} text-${s.status==='PENDING'?'dark':'white'}">${s.status}</span>
+            </button>
+          </h2>
+          <div id="rpt-sec-${idx}" class="accordion-collapse collapse">
+            <div class="accordion-body p-3 small">
+              <div class="ai-label-strip mb-2">${escHtml(s.ai_label||'AI-GENERATED')}</div>
+              <div class="report-section-content mb-2">${escHtml(s.active_content)}</div>
+              ${citedSectionsHtml(s.cited_sections)}
+              ${s.reviewer_note ? `<p class="text-muted mb-1"><strong>Reviewer note:</strong> ${escHtml(s.reviewer_note)}</p>` : ''}
+              ${isReviewer && r.status !== 'FINALISED' ? `
+                <div class="mt-2 d-flex gap-2 flex-wrap">
+                  <button class="btn btn-sm btn-outline-success"
+                    onclick="reviewSection('${rptId}', ${s.section_number}, 'ACCEPTED')">Accept</button>
+                  <button class="btn btn-sm btn-outline-danger"
+                    onclick="reviewSection('${rptId}', ${s.section_number}, 'REJECTED')">Reject</button>
+                  <button class="btn btn-sm btn-outline-info"
+                    onclick="editSection('${rptId}', ${s.section_number})">Edit</button>
+                </div>` : ''}
+            </div>
+          </div>
+        </div>`).join('')}
+      </div>`;
+  } catch(err) { area.innerHTML = `<p class="text-danger small">${err.message}</p>`; }
+}
+
+function diffLinesHtml(lines) {
+  return lines.map(l => {
+    const cls = l.startsWith('+') ? 'text-success' : l.startsWith('-') ? 'text-danger' : 'text-muted';
+    return `<div class="${cls}">${escHtml(l)}</div>`;
+  }).join('');
+}
+
+async function showRptDiff(rptId) {
+  const area = document.getElementById('rpt-diff-area');
+  area.innerHTML = '<p class="text-muted small">Comparing…</p>';
+  try {
+    const d = await API.get(`/api/reports/${rptId}/diff/`);
+    const changed = d.sections.filter(s => s.changed);
+    area.innerHTML = `
+      <div class="card shadow-sm mb-3 border-primary">
+        <div class="card-header bg-white small d-flex justify-content-between">
+          <span><strong>v${d.old.version} → v${d.new.version}</strong>: ${d.changed_sections} of ${d.sections.length} sections changed</span>
+          <button class="btn-close btn-sm" onclick="document.getElementById('rpt-diff-area').innerHTML=''"></button>
+        </div>
+        <div class="card-body small" style="max-height:420px;overflow:auto">
+          ${changed.length ? changed.map(s => `
+            <div class="mb-3">
+              <div class="fw-semibold">§${s.section_number}. ${escHtml(s.section_title)}
+                <span class="text-muted fw-normal">(similarity ${(s.similarity*100).toFixed(1)}%, ${s.old_status||'—'} → ${s.new_status||'—'})</span></div>
+              <pre class="mb-0 small" style="white-space:pre-wrap">${diffLinesHtml(s.diff)}</pre>
+            </div>`).join('') : '<p class="text-muted mb-0">No section text changed.</p>'}
+        </div>
+      </div>`;
+  } catch(err) { area.innerHTML = `<p class="text-danger small">${escHtml(err.message)}</p>`; }
+}
+
+async function reviewSection(rptId, secNum, newStatus) {
+  try {
+    await API.post(`/api/reports/${rptId}/sections/${secNum}/review/`, { status: newStatus });
+    showAlert(`Section ${secNum} marked ${newStatus}.`, 'success');
+    loadRptDetail(rptId);
+  } catch(err) { showAlert(err.message); }
+}
+
+async function editSection(rptId, secNum) {
+  const text = prompt('Enter corrected text for section ' + secNum + ':');
+  if (text === null) return;
+  try {
+    await API.post(`/api/reports/${rptId}/sections/${secNum}/review/`,
+      { status: 'EDITED', reviewed_content: text, reviewer_note: 'Edited via UI' });
+    showAlert(`Section ${secNum} edited.`, 'success');
+    loadRptDetail(rptId);
+  } catch(err) { showAlert(err.message); }
+}
+
+async function finalise(rptId) {
+  if (!confirm('Finalise this report? It will be locked for further review.')) return;
+  try {
+    await API.post(`/api/reports/${rptId}/finalise/`);
+    showAlert('Report finalised.', 'success');
+    loadReports(currentCaseId);
+  } catch(err) { showAlert(err.message); }
+}
+
+document.getElementById('rpt-case-sel').addEventListener('change', function() {
+  currentCaseId = this.value; if (currentCaseId) loadReports(currentCaseId);
+});
+
+document.getElementById('btn-gen-rpt').addEventListener('click', async () => {
+  if (!currentCaseId) { showAlert('Select a case first.', 'warning'); return; }
+  const btn  = document.getElementById('btn-gen-rpt');
+  const spin = document.getElementById('btn-rpt-spin');
+  btn.disabled = true; spin.classList.remove('d-none');
+  try {
+    await API.post('/api/reports/generate/', { case: currentCaseId });
+    showAlert('Report generated.', 'success');
+    loadReports(currentCaseId);
+  } catch(err) { showAlert(err.message); }
+  finally { btn.disabled = false; spin.classList.add('d-none'); }
+});
+
+loadCases();
+</script>
+{% endblock %}

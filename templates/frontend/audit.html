@@ -1,0 +1,140 @@
+{% extends "frontend/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Audit Log — BNS-JDSS" %}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h4 class="mb-0"><i class="bi bi-clock-history me-2"></i>{% trans "Audit Log" %}</h4>
+  <p class="text-muted small mb-0">{% trans "Immutable record of all model changes" %}</p>
+</div>
+
+<div class="alert alert-info small py-2 mb-3">
+  <i class="bi bi-info-circle me-1"></i>
+  {% trans "The audit log is append-only. No entries can be modified or deleted. This view shows a simplified activity log; the full audit trail is stored in the database." %}
+</div>
+
+<div class="row g-2 mb-3">
+  <div class="col-sm-5 col-md-4">
+    <select class="form-select form-select-sm" id="audit-case-sel">
+      <option value="">{% trans "— All cases —" %}</option>
+    </select>
+  </div>
+  <div class="col-sm-3 col-md-2">
+    <select class="form-select form-select-sm" id="audit-limit">
+      <option value="20">{% trans "Last 20" %}</option>
+      <option value="50" selected>{% trans "Last 50" %}</option>
+      <option value="100">{% trans "Last 100" %}</option>
+    </select>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-sm table-hover align-middle mb-0 small">
+        <thead class="table-light">
+          <tr>
+            <th class="ps-3" style="width:130px">{% trans "Time" %}</th>
+            <th>{% trans "Action" %}</th>
+            <th>{% trans "Resource" %}</th>
+            <th class="d-none d-md-table-cell">{% trans "User" %}</th>
+            <th class="text-end pe-3">{% trans "Details" %}</th>
+          </tr>
+        </thead>
+        <tbody id="audit-tbody">
+          <tr><td colspan="5" class="text-center py-4 text-muted">{% trans "Loading…" %}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+'use strict';
+if (!Auth.isLoggedIn()) window.location.href = '/app/login/';
+const user = Auth.getUser();
+if (!user || user.role !== 'ADMIN') {
+  document.getElementById('audit-tbody').innerHTML =
+    '<tr><td colspan="5" class="text-center text-danger py-3">Admin role required.</td></tr>';
+}
+
+// Build a simplified activity log from API data we can access
+async function loadCases() {
+  const data  = await API.get('/api/cases/');
+  const cases = data.results ?? data;
+  document.getElementById('audit-case-sel').innerHTML =
+    '<option value="">— All cases —</option>' +
+    cases.map(c=>`<option value="${c.id}">${escHtml(c.case_number)}</option>`).join('');
+  loadAuditLog();
+}
+
+async function loadAuditLog() {
+  const tbody = document.getElementById('audit-tbody');
+  const caseId  = document.getElementById('audit-case-sel').value;
+  const limit   = parseInt(document.getElementById('audit-limit').value);
+  tbody.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-muted">Loading…</td></tr>';
+
+  const entries = [];
+  try {
+    // Gather activity from accessible APIs
+    if (caseId) {
+      // Cases
+      const c = await API.get(`/api/cases/${caseId}/`);
+      entries.push({time: c.created_at, action: 'Case created', resource: c.case_number,
+                     user: c.created_by_username || '—', detail: c.title});
+      // Documents
+      const docs = await fetchAll(`/api/documents/?case=${caseId}`);
+      docs.forEach(d => entries.push({time: d.uploaded_at, action: 'Document uploaded',
+        resource: d.original_filename, user: d.uploader_username||'—',
+        detail: `${d.page_count} pages, ${d.extraction_status}`}));
+      // Submissions
+      const subs = await fetchAll(`/api/submissions/?case=${caseId}`);
+      subs.forEach(s => entries.push({time: s.created_at, action: 'Submission filed',
+        resource: s.title||s.submission_type, user: s.filed_by_username||'—',
+        detail: `${s.party} v${s.version}, ${s.claim_count||0} claims`}));
+      // Analyses
+      const anas = await fetchAll(`/api/analysis/?case=${caseId}`);
+      anas.forEach(a => entries.push({time: a.created_at, action: 'Analysis run',
+        resource: `Analysis v${a.version}`, user: a.created_by_username||'—',
+        detail: `${a.finding_count||0} findings, ${a.sections_retrieved||0} sections retrieved`}));
+      // Reports
+      const rpts = await fetchAll(`/api/reports/?case=${caseId}`);
+      rpts.forEach(r => entries.push({time: r.generated_at, action: 'Report generated',
+        resource: `Report v${r.version}`, user: r.generated_by_name||'—',
+        detail: `${r.section_count} sections, ${r.status}`}));
+    }
+
+    // Sort by time descending, limit
+    entries.sort((a,b) => new Date(b.time) - new Date(a.time));
+    const display = entries.slice(0, limit);
+
+    if (!display.length) {
+      tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-3">No activity recorded.</td></tr>';
+      return;
+    }
+
+    const ACTION_CLS = {
+      'Case created':'primary', 'Document uploaded':'info',
+      'Submission filed':'warning', 'Analysis run':'secondary',
+      'Report generated':'success',
+    };
+    tbody.innerHTML = display.map(e => `
+      <tr>
+        <td class="ps-3 text-muted" style="white-space:nowrap">${fmtDateTime(e.time)}</td>
+        <td><span class="badge bg-${ACTION_CLS[e.action]||'secondary'}">${e.action}</span></td>
+        <td class="text-truncate" style="max-width:200px">${escHtml(e.resource||'')}</td>
+        <td class="d-none d-md-table-cell">${escHtml(e.user)}</td>
+        <td class="text-end pe-3 text-muted small text-truncate" style="max-width:200px">${escHtml(e.detail||'')}</td>
+      </tr>`).join('');
+  } catch(err) {
+    tbody.innerHTML = `<tr><td colspan="5" class="text-danger py-3">${err.message}</td></tr>`;
+  }
+}
+
+document.getElementById('audit-case-sel').addEventListener('change', loadAuditLog);
+document.getElementById('audit-limit').addEventListener('change', loadAuditLog);
+
+loadCases();
+</script>
+{% endblock %}
